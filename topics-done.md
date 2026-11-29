@@ -26,3 +26,4 @@
 - Cher Ami (WW1 pigeon)
 - Simon, HMS Amethyst's ship's cat (1949)
 - The Bat Bomb (Project X-Ray, 1943 Carlsbad fire)
+- Tirpitz the pig (swam from SMS Dresden to HMS Glasgow, 1915)
