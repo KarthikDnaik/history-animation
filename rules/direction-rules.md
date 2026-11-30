@@ -36,3 +36,13 @@
 - English narration, Qwen3-TTS speaker Aiden: smooth, warm, subtle, relaxed — no breathiness or gasps; no speed-up.
 - NO background music. NO background voices/crowd chatter.
 - Effects and beds quiet, well under the voice (mix: effects at voice − 17 LU, ducked under speech).
+
+## House style since 30 Nov 2026 (Karthik approved the coffee-experiment sample: "use same from now on")
+Copy the reference "money haircut" short exactly; do not mix in the earlier editing rules above where they conflict.
+- Look: flat 2D cartoon cast (bean bodies, round heads, sleepy lidded eyes, noodle arms, thick dark-plum outlines) in
+  warm, detailed, hand-painted 3D rooms with grime, candles and shallow depth of field.
+- Editing: hard cuts ~every 2 s on sentence starts; object close-ups with blurred backgrounds; locked cameras with slow
+  drift; one 3-frame fade-from-white on a change of place. NO captions, header, CTA pill, whip/spin/glitch, impact cards,
+  name tags. Loop not required.
+- Audio: one smooth VoiceDesign narrator in one pass (~160 wpm, 0.5–0.9 s sentence pauses, breaths gated); real recorded
+  CC0 foley only (never synthetic), quiet; a soft plucked guitar/piano bed ~15 LU under the voice, dropped for the joke.

@@ -1,5 +1,5 @@
 #!/usr/bin/env bash
-# Scaffold a new short from the latest finished one.  usage: scripts/new-video.sh <slug> <Component> [template=cherami]
+# Scaffold a new short from the latest finished one.  usage: scripts/new-video.sh <slug> <Component> [template=coffee]
 set -euo pipefail
 cd /home/claude/shorts
 slug=$1; comp=$2; tpl=${3:-simon}; Tpl=$(ls src/videos/$tpl/*.tsx | xargs -n1 basename | grep -v captions | head -1 | sed 's/.tsx//')
