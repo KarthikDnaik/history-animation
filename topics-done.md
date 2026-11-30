@@ -29,3 +29,4 @@
 - Tirpitz the pig (swam from SMS Dresden to HMS Glasgow, 1915)
 - Gustav III's coffee experiment on twins (Sweden, 1770s) — made as the style sample, 30 Nov 2026
 - Jack the signalman baboon (Uitenhage railway, 1881-1890)
+- The rats of Autun put on trial (Chassenée, 1500s) (in progress, 08:00 slot, 2026-12-01)
