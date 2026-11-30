@@ -3,7 +3,7 @@
 This repo lets a fresh, unattended session make and post the channel's videos with no help from Karthik.
 Read all of this before starting. Karthik does not supply anything manual and does not want to be asked for permission.
 
-- **Four Shorts a day** (since 1 Dec 2026), one scheduled run per slot: **10:00, 13:00, 16:00, 19:00 IST**. Every Short goes to Instagram (`6b0bcb2a8541f09ecbe07cfd`, reel, slot + 5 min); only the **13:00 and 19:00** ones go to YouTube (Buffer allows 2 YouTube posts/day; on Sundays the 13:00 one skips YouTube because the 11:00 long-form uses it). Runs overlap, so claim a topic in `topics-done.md` (push) before making it.
+- **Five Shorts a day** (from 1 Dec 2026), one scheduled run per slot: **08:00, 11:00, 14:00, 19:00, 22:00 IST**. Every Short goes to Instagram (`6b0bcb2a8541f09ecbe07cfd`, reel, slot + 5 min); only the **14:00 and 19:00** ones go to YouTube (Buffer allows 2 YouTube posts/day; on Sundays the 14:00 one skips YouTube because the 11:00 long-form uses it). Runs overlap, so claim a topic in `topics-done.md` (push) before making it.
 - **Weekly long-form (Sunday 11 am IST)** — a 5–6 minute 16:9 compilation of that week's Shorts, posted at **11:00 IST**.
 
 Buffer: organisation `6b056e5720c50a222653dd91` ("My organization"), YouTube channel **Nuke In Action**
