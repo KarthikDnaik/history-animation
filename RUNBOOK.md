@@ -84,6 +84,12 @@ Look at every sheet and fix framing/occlusion until each shot reads. Render in t
 hits the timeout loses its chunk, so keep each call under 2 h. Assemble: trim each chunk to `seg/sNN.mp4` (crf 12,
 yuvj420p), concat + `mix.wav`, `-vf "scale=in_range=pc:out_range=tv,format=yuv420p" -c:v libx264 -preset slow -crf 20
 -r 30 -c:a aac -b:a 256k -movflags +faststart -shortest`. Check frame count = TOTAL, the chunk seam and −14 LUFS.
+**Broken frames (seen 1 Dec 2026):** with `--concurrency=2` about 1 in 4 frames came out as a stretched, tiled close-up of a
+wall (single frames scattered through every chunk). Before publishing, look at a grid of EVERY frame (36×64 thumbnails), not
+just one still per shot. Fix: re-render only the bad frames with `scripts/bridge-stills-png.mjs` (fresh page per frame,
+always clean; two processes in parallel) and splice them in with `scripts/patch_assemble.py` (byron short), or render
+with `CONC=1 scripts/<slug>-render.sh` (concurrency 1 was clean in tests). Also: the shared `still()` camera in cams.ts
+no longer goes through Theatre (coffee + byron patched).
 Known glitch (1 Dec 2026): at SCALE 1.333 ~20% of rendered frames can come out as the top 1/8 strip tiled down the frame.
 After each chunk run `python3 scripts/badframes.py <chunk.mp4> <first frame>`; re-render those frames as stills
 (`scripts/<slug>-stills-hq.sh out/<slug>/fix/f <list> 1.3333333333333333`, clean every time) and splice them in with

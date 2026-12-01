@@ -81,8 +81,12 @@ void CR; void D; void W;
 
 // Reference camera grammar: locked-off setups with a slow, steady drift (a few cm/s), hard cuts on sentence starts, object
 // close-ups with a heavily blurred background between character shots. No push-ins to faces.
-const still = (id: number, pos: V3, look: V3, fov: number, end: { pos?: V3; look?: V3; fov?: number } = {}) =>
-  tc(id, [{ t: 0, pos, look, fov }, { t: sh(id) + 0.5, pos: end.pos ?? pos, look: end.look ?? look, fov: end.fov ?? fov, ease: "lin" }]);
+// direct linear drift (no Theatre: its object values went stale when one render tab crossed shot boundaries)
+const still = (id: number, pos: V3, look: V3, fov: number, end: { pos?: V3; look?: V3; fov?: number } = {}) => {
+  const f0 = S(id), T = sh(id) + 0.5, ep = end.pos ?? pos, el = end.look ?? look, ef = end.fov ?? fov;
+  return (f: number): Shot => { const u = Math.max(0, Math.min(1, (f - f0) / FPS / T)); return { pos: lerp3(pos, ep, u), look: lerp3(look, el, u), fov: fov + (ef - fov) * u, roll: 0 }; };
+};
+void tc;
 const nudge = (p: V3, d: V3): V3 => [p[0] + d[0], p[1] + d[1], p[2] + d[2]];
 // PALACE
 seq(1, [[S(1), still(1, [0.7, 1.4, 3.3], [0.15, 1.0, -1.3], 42, { pos: [0.55, 1.39, 3.05] }), 2.6, [0.05, 1.2, -1.55]]]);
