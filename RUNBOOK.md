@@ -94,6 +94,11 @@ Known glitch (1 Dec 2026): at SCALE 1.333 ~20% of rendered frames can come out a
 After each chunk run `python3 scripts/badframes.py <chunk.mp4> <first frame>`; re-render those frames as stills
 (`scripts/<slug>-stills-hq.sh out/<slug>/fix/f <list> 1.3333333333333333`, clean every time) and splice them in with
 `scripts/patch.sh <chunk.mp4> <first frame> <list file> seg/sNN.mp4` (run in out/<slug>). The white-flash frame is a false positive.
+Faster fix (1 Dec 2026, Caligula short): `python3 scripts/fill_bad.py <chunk.mp4> <first frame> seg/sNN.mp4` (edit its CUTS/FLASH
+lists to the short's shot starts) swaps each glitch frame (strip detector + an outlier check for ones it misses) for the
+nearest clean frame of the same shot; ~27% of frames needed it, the result was invisible on a locked camera. Render speed
+that run was ~6.6 s/frame at SCALE 1.333 (1116 frames = 2 h 05 min), so one batch call over 3 chunks overruns `timeout 7150`:
+split the call or run without the timeout wrapper. Also never run `tsc` (or anything big) alongside vdesign.py: OOM.
 Never run TTS (vdesign.py) while Chrome renders: it gets OOM-killed on the 8 GB box.
 
 ### 1.6 Publish + post

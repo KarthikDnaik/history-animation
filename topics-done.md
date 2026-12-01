@@ -31,4 +31,4 @@
 - Jack the signalman baboon (Uitenhage railway, 1881-1890)
 - The rats of Autun put on trial (Chassenée, 1500s)
 - Lord Byron's pet bear at Trinity College, Cambridge (1807)
-- Caligula's horse Incitatus (marble stall, nearly consul) (in progress, 19:00 slot, 2026-12-01)
+- Caligula's horse Incitatus (marble stable, nearly made consul) — 19:00 slot, 1 Dec 2026
