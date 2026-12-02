@@ -129,3 +129,7 @@ title modelled on the most-viewed compilation titles for that week's topics (e.g
 ## 3. If something blocks
 Usage limit: resume automatically when it resets. A missing dependency: install it. Never post a broken or unchecked
 video — if QA fails and can't be fixed in time, post it the next day and say so in the run summary.
+**2 Dec 2026 (Hanno, 19:00):** an elephant toon card (`fxHanno` in `src/videos/hanno/sets.ts`: kneel, trunk up/curl/droop, bow,
+parade caparison, pained eye) and a 1962 cellar set (stone room, tin AC duct, dug pit) are reusable. Take 1 of vdesign ran away
+again (>10 min) — take 0 alone was fine (match 0.92 only because whisper hears "Hano"; map it in nums.json). Render 6.5-7.3 s/frame
+at SCALE 1.333 CONC 2 (430-frame chunks = 46-51 min each). `scripts/fill_bad_hanno.py` + EXTRA for 2-5 frame strip runs.
