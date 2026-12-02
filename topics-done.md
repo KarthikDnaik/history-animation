@@ -33,3 +33,4 @@
 - Lord Byron's pet bear at Trinity College, Cambridge (1807)
 - Caligula's horse Incitatus (marble stable, nearly made consul) — 19:00 slot, 1 Dec 2026
 - Mozart's pet starling (sang his concerto, got a note wrong, got a funeral, 1784-87) — 11:00 slot, 2 Dec 2026
+- Hanno, Pope Leo X's pet elephant (1514-1516, died of a gold-laced laxative) (in progress, 19:00 slot, 2 Dec 2026)
