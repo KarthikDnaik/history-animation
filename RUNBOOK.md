@@ -29,9 +29,25 @@ downloads `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` (~4 GB; check `df -h` first) an
   to `topics-done.md` in the same commit as the video.
 - Title: take it from the **most-viewed existing videos/articles on the topic** (search YouTube/web), never invent.
 
+### 1.1b Growth rules from YouTube's own analysis of the channel (2 Dec 2026 — apply to EVERY Short)
+Data: Shorts stall at ~1k views; the ones opening "In 1949… / In 1784… / In 1917…" lose over half the viewers in
+3 s (31-41% stayed-to-watch). Breakout history Shorts open on conflict/stakes/a visual shock.
+- **Hook**: the FIRST sentence is the most bizarre or high-stakes moment of the story (conflict, danger, absurd claim),
+  shown on screen in the first frame. **Never open with a year or setup.** Give the year/context in second 5-6.
+  e.g. not "In 1807, Cambridge banned dogs…" but "Lord Byron walked into Cambridge with a live bear."
+- **Topics — alternate the two daily slots**: 11:00 = high-stakes military/war story with wide curiosity appeal
+  (unbelievable survival, bizarre weapons/engineering, wartime deception and traps, tactical blunders, daring rescues);
+  19:00 = an animal or absurd-history story. Keep animal stories in the mix, but not every day in both slots.
+  Military stories need outdoor/battle sets: build them in the same painted 2D-cast-in-3D style (warm light, grime,
+  depth of field) — trenches, airfields, decks, deserts — reusing older sets in engine/src/videos (cherami forest,
+  smoky airfield, simon deck…) where they fit.
+- **Length 35-50 s**, end IMMEDIATELY on the climax/punchline: no epilogue, no "years later…", no wrap-up line.
+- **Titles**: concrete and specific (who did what impossible thing), modelled on the most-viewed videos on the topic.
+  Never vague ("watch what happens"), and no #shorts/#foryou in the title (put hashtags in the description only).
+
 ### 1.2 Script + voice  (house style since 30 Nov 2026 — Karthik approved the "coffee experiment" sample: "use same from now on")
-- 6–10 sentences, **30–45 s**, English, dry deadpan humour like the reference "money haircut" short: hook line first
-  (curiosity + emotion), short punchy sentences, a twist/punchline last. **No CTA line, no captions** (reference has none).
+- 6–11 sentences, **35–50 s**, English, dry deadpan humour like the reference "money haircut" short: the stakes/shock
+  line first (see 1.1b — never a year first), short punchy sentences, the twist/punchline LAST and nothing after it. **No CTA line, no captions** (reference has none).
   Write it to `/home/claude/<slug>/tts/script.txt`, one sentence group per row (= story line numbers); spell numbers out.
   Put whisper's digit forms in `nums.json` (e.g. `{"1700s": ["seventeen","hundreds"], "83": ["eighty","three"]}`).
 - Voice: **Qwen3-TTS VoiceDesign**, the whole script in ONE pass per take (one consistent, smooth voice, natural rhythm

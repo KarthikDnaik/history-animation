@@ -46,3 +46,10 @@ Copy the reference "money haircut" short exactly; do not mix in the earlier edit
   name tags. Loop not required.
 - Audio: one smooth VoiceDesign narrator in one pass (~160 wpm, 0.5–0.9 s sentence pauses, breaths gated); real recorded
   CC0 foley only (never synthetic), quiet; a soft plucked guitar/piano bed ~15 LU under the voice, dropped for the joke.
+
+## Growth rules (2 Dec 2026, from YouTube's analysis of the channel — Shorts stuck at ~1k views)
+- Open on the most bizarre/high-stakes moment, never "In 19xx…"; year/context at 5-6 s.
+- Alternate: 11:00 slot = high-stakes military (survival, bizarre weapons/engineering, deception, blunders);
+  19:00 slot = animal/absurd history.
+- 35-50 s; end right on the punchline — no epilogue.
+- Concrete titles from the most-viewed videos on the topic; no #shorts/#foryou or vague teasers in titles.
