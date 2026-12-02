@@ -100,6 +100,13 @@ nearest clean frame of the same shot; ~27% of frames needed it, the result was i
 that run was ~6.6 s/frame at SCALE 1.333 (1116 frames = 2 h 05 min), so one batch call over 3 chunks overruns `timeout 7150`:
 split the call or run without the timeout wrapper. Also never run `tsc` (or anything big) alongside vdesign.py: OOM.
 Never run TTS (vdesign.py) while Chrome renders: it gets OOM-killed on the 8 GB box.
+**2 Dec 2026 (Mozart starling):** Hugging Face rate-limited this box (429) and transformers 4.57 calls the HF API even for a
+cached repo id, so vdesign.py now loads the local snapshot when present. If `/home/claude/qwenenv` already exists but
+`import numpy` fails, setup.sh skips the pip install: run its pip lines by hand. One take ran away (>15 min, never
+finished): if a take passes ~10 min, kill it and use the takes you have. Shot glitches the detector misses (runs of 2-3
+strip frames) show up on the every-frame grid: pass them by hand with `EXTRA=605,606 python3 scripts/fill_bad_starling.py ...`.
+To fix one shot after the render, re-render just its frames with `CONC=1 scripts/<slug>-render.sh patch.mp4 1.333 --frames=a-b`
+(clean, ~6 s/frame) and splice with `scripts/splice_starling.py`. Render speed this run: ~5.5 s/frame at SCALE 1.333, CONC 2.
 
 ### 1.6 Publish + post
 ```bash

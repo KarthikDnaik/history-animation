@@ -8,7 +8,11 @@ INS = ("A male narrator in his early thirties with a warm, smooth, mid-low voice
        "Relaxed, conversational storytelling with dry, deadpan humour, like a witty history YouTuber explaining something absurd to a friend. "
        "Steady medium pace, clean articulation, short natural pauses between sentences. Smooth and effortless, no breathiness, no rasp, no gasps.")
 def toks(s): return re.sub(r"[^a-z0-9 ]", " ", s.lower().replace("-"," ")).split()   # whisper digits lower the match a little; read the hyp
-m = Qwen3TTSModel.from_pretrained("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign", device_map="cpu", dtype=torch.bfloat16)
+import os, glob
+# load from the local HF cache when present: transformers 4.57 calls the HF API for repo ids and HF rate-limits (429) this box's IP
+_loc = glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--Qwen--Qwen3-TTS-12Hz-1.7B-VoiceDesign/snapshots/*/model.safetensors"))
+MID = os.path.dirname(_loc[0]) if _loc else "Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign"
+m = Qwen3TTSModel.from_pretrained(MID, device_map="cpu", dtype=torch.bfloat16)
 import os; os.makedirs("vd", exist_ok=True)
 import torchaudio; from faster_whisper import WhisperModel
 sq = torchaudio.pipelines.SQUIM_OBJECTIVE.get_model(); wm = WhisperModel("small.en", device="cpu", compute_type="int8")
