@@ -149,3 +149,9 @@ video — if QA fails and can't be fixed in time, post it the next day and say s
 parade caparison, pained eye) and a 1962 cellar set (stone room, tin AC duct, dug pit) are reusable. Take 1 of vdesign ran away
 again (>10 min) — take 0 alone was fine (match 0.92 only because whisper hears "Hano"; map it in nums.json). Render 6.5-7.3 s/frame
 at SCALE 1.333 CONC 2 (430-frame chunks = 46-51 min each). `scripts/fill_bad_hanno.py` + EXTRA for 2-5 frame strip runs.
+**3 Dec 2026 (Alkemade, 11:00 military slot):** reusable outdoor/military pieces in `src/videos/alkemade/sets.ts`: a 3D Lancaster
+(camo texture, turret group that swings, prop discs), a night cloud deck, a rear-fuselage interior, a snowy pine wood with a
+bomber wreck, a 1940s office, 2D fire/tracer/Ju 88/snowfall cards and an RAF leather flying helmet (`hat: "flyer"` in toon.ts).
+A card's `roll` pivots on its FEET, so a big roll swings the character out of frame (keep |roll| < 0.3 near the lens).
+The first vdesign run was OOM-killed while setup.sh was still cloning the sound libraries: wait for "setup ok" first.
+Render 5.9-6.3 s/frame at SCALE 1.333 CONC 2; fill_bad missed two 3-4 frame strip runs (spotted on the every-frame grid, EXTRA=...).
