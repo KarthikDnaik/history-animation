@@ -19,7 +19,7 @@ sq = torchaudio.pipelines.SQUIM_OBJECTIVE.get_model(); wm = WhisperModel("small.
 n = int(sys.argv[1]); res = []
 for k in range(n):
     t0 = time.time(); torch.manual_seed(500 + k)
-    w, sr = m.generate_voice_design(text=TEXT, instruct=INS, language="English", max_new_tokens=2048)
+    w, sr = m.generate_voice_design(text=TEXT, instruct=INS, language="English", max_new_tokens=900)
     a = w[0].astype(np.float32); a, _ = librosa.effects.trim(a, top_db=40)
     y16 = librosa.resample(a, orig_sr=sr, target_sr=16000)
     hyp = " ".join(s.text for s in wm.transcribe(y16, language="en")[0])

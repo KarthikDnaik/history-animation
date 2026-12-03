@@ -155,3 +155,12 @@ bomber wreck, a 1940s office, 2D fire/tracer/Ju 88/snowfall cards and an RAF lea
 A card's `roll` pivots on its FEET, so a big roll swings the character out of frame (keep |roll| < 0.3 near the lens).
 The first vdesign run was OOM-killed while setup.sh was still cloning the sound libraries: wait for "setup ok" first.
 Render 5.9-6.3 s/frame at SCALE 1.333 CONC 2; fill_bad missed two 3-4 frame strip runs (spotted on the every-frame grid, EXTRA=...).
+**3 Dec 2026 (Napoleon's rabbits, 19:00):** this box's bash cgroup is capped near 6 GB: vdesign.py was OOM-killed twice (TTS +
+whisper + SQUIM in one process, and a runaway take). Use `voice/design/gen1.py <seed>` (TTS model only, max 800 tokens, ~8 min
+per take on 2 CPUs) and score/time with words.py afterwards; vdesign.py now caps max_new_tokens at 900. Start long jobs with
+`setsid nohup ... &` — a timed-out foreground tool call killed a plain background job. `voice/design/tighten.py` shortens
+sentence pauses > 0.55 s (52 s -> 50 s take, no re-generation). Reusable in `src/videos/rabbits/sets.ts`: a rabbit toon card
+(`fxRab`: side/front view, stare/smug/chew) with a `herd()` swarm helper, a summer meadow with deciduous trees, rabbit crates
+with swinging wire doors, a 3D carriage with spinning wheels and a window you can seat a character behind, a bay carriage horse
+card, a striped campaign tent; `hat: "bicorne"` (Napoleon, French cockade) in toon.ts. Render 6.1-7.3 s/frame at SCALE 1.333
+CONC 2 (376-frame chunks 38-46 min); fill_bad missed 2-6 frame strip runs in 3 of 4 chunks (every-frame grid + EXTRA).
