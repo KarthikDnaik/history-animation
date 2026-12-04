@@ -36,4 +36,4 @@
 - Hanno, Pope Leo X's pet elephant (1514-1516, died of a gold-laced laxative) — 19:00 slot, 2 Dec 2026
 - Nicholas Alkemade, RAF tail gunner who fell 18,000 ft without a parachute and lived (1944) — 11:00 slot, 3 Dec 2026
 - Napoleon attacked by 3,000 rabbits at Berthier's hunt (July 1807) — 19:00 slot, 3 Dec 2026
-- The Ghost Army's inflatable tanks (four GIs 'lifted' a Sherman, 1944) (in progress, 11:00 slot, 4 Dec 2026)
+- The Ghost Army's inflatable tanks (four GIs 'lifted' a Sherman, 1944) — 11:00 slot, 4 Dec 2026

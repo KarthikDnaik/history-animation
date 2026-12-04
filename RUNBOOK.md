@@ -164,3 +164,12 @@ sentence pauses > 0.55 s (52 s -> 50 s take, no re-generation). Reusable in `src
 with swinging wire doors, a 3D carriage with spinning wheels and a window you can seat a character behind, a bay carriage horse
 card, a striped campaign tent; `hat: "bicorne"` (Napoleon, French cockade) in toon.ts. Render 6.1-7.3 s/frame at SCALE 1.333
 CONC 2 (376-frame chunks 38-46 min); fill_bad missed 2-6 frame strip runs in 3 of 4 chunks (every-frame grid + EXTRA).
+**4 Dec 2026 (Ghost Army, 11:00 military slot):** reusable in `src/videos/ghost/sets.ts`: a 3D M4 Sherman built from boxes (olive
+painted texture, white stars, optional inflation valve; do NOT use ExtrudeGeometry for hulls: one side's normals came out inverted
+and that flank always rendered in shade), a GMC truck, field gun, Willys jeep, a sonic half-track with loudspeaker horns, an air
+compressor, bicycles with a baguette, an easel with a painting, olive squad tents, Normandy bocage hedges (`hedge()`: earth bank
++ clumps, scales down for low hedges), a far church, `grp()` for props that squash/inflate (`inflScale`), sound-ring and
+binocular cards, `beret` Frenchmen and `stahl` Germans. Camera-relative sun: SUN_SHOT az < ~60 puts the sun BEHIND the subject
+(faces toward the lens go into shade); use az ~110-120 to light a close-up. The TTS model was not cached on a fresh box: gen1.py
+needs `snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign")` first (~4.3 GB, 2 min). Render 5.2-5.7 s/frame at SCALE 1.333
+CONC 2 (406-frame chunks 35-39 min); fill_bad missed glitch frames ON shot cuts and 2-5 frame runs (every-frame grid + EXTRA).
