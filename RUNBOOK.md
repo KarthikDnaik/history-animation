@@ -173,3 +173,10 @@ binocular cards, `beret` Frenchmen and `stahl` Germans. Camera-relative sun: SUN
 (faces toward the lens go into shade); use az ~110-120 to light a close-up. The TTS model was not cached on a fresh box: gen1.py
 needs `snapshot_download("Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign")` first (~4.3 GB, 2 min). Render 5.2-5.7 s/frame at SCALE 1.333
 CONC 2 (406-frame chunks 35-39 min); fill_bad missed glitch frames ON shot cuts and 2-5 frame runs (every-frame grid + EXTRA).
+**4 Dec 2026 (Pickles, 19:00):** reusable in `src/videos/pickles/sets.ts`: a 1960s London street (brick semis `semi()`, garden wall +
+privet hedge `gardenWall()`, lamp posts, a rounded 1960s saloon `car60()`), the Jules Rimet trophy `trophy()`, a newspaper parcel
+tied with string `parcel()`, a 1966 World Cup poster, a stamp-show hall (stamp boards, glass case on a plinth, rope barrier), a
+banquet corner with bunting and dog-food tins, a study/police corner (ransom note of cut-out letters, suitcase of scrap paper,
+POLICE sign). toon.ts: `hat: "bobby"` (British police custodian helmet) and `asCollie()` (draws dogSide in black-and-white
+collie colours). Render 4.7-5.5 s/frame at SCALE 1.333 CONC 2 (354-frame chunks 28-33 min). fill_bad again missed 2-5 frame strip
+runs in every chunk (every-frame grid + EXTRA, global frame numbers). Rendering with `| tail -40` shows no progress until a chunk ends.
