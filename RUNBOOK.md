@@ -195,3 +195,13 @@ fxBoom + rolling smoke + dust at a muzzle. Gun-blast sound = recorded Kenney hea
 low-passed, with a decaying tail (`boom()` in voice/gustav/gustav_sound.py). gen1.py take 0 (42 s) was fine first time; the TTS model
 needed snapshot_download on this box. Render 4.2-5.1 s/frame at SCALE 1.333 CONC 2 (440-frame chunks 31-37 min). fill_bad missed
 1-2 frame strip runs in the last chunk only (every-frame grid + EXTRA).
+**5 Dec 2026 (Tsavo man-eaters, 19:00):** reusable in `src/videos/tsavo/`: a maneless lion card `lionSide` in toon.ts (walk / crouch /
+rear-at-the-bars / stand; eyes dot, smug, angry, shock, stare, blink; `roar` opens the mouth) drawn through `lion()` in sets.ts (shrinks
+it 0.82 so it fits the 600-wide card), `fxOwl` (flying) + `owlSit`, a goat card, flat-topped `acacia()`, dry `grass()`, a thorn `boma()`
+ring, a straight `track()`, a trap of sleepers + rails with a falling rail door and a blow-off bar, a rickety watching `platform()`, white
+ridge tents, an 1890s steam loco + open wagons, a bungalow study with a lion-skin rug, a museum glass case + lab bench + report sheet.
+Night was too violet for wood: lights.ts night `lit` warmed to [1.0, 0.88, 0.92]. gen1.py with max_new_tokens 1050 silently TRUNCATED an
+84 s take (12.5 tokens/s): keep scripts at ~200 words and raise the cap to 1200 (5.3 GB, fine). words.py lost sync after ~70 s on a long
+take: `voice/design/words2.py` runs whisper on ~25 s pieces cut at silences (0 missing). Render 4.8-5.1 s/frame at SCALE 1.333 CONC 2
+(750-frame chunks ~61-63 min); fill_bad missed one glitch frame on a shot cut (EXTRA). No lion roar in the libraries: a slowed,
+low-passed Oculus `CREAMnstr_CreatureCreepy` growl works; rifle = Kenney heavy punch + metal hit (`shot()` in voice/tsavo/tsavo_sound.py).

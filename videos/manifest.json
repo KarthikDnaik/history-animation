@@ -20,31 +20,31 @@
  {
   "slug": "bat-bomb",
   "file": "bat-bomb.mp4",
-  "title": "The Bat Bomb That Burned Down Its Own Base \ud83e\udd2f",
+  "title": "The Bat Bomb That Burned Down Its Own Base 🤯",
   "date": "2026-11-28"
  },
  {
   "slug": "tirpitz-pig",
   "file": "tirpitz-pig.mp4",
-  "title": "The Pig That Jumped Ship in World War I \ud83d\udc37",
+  "title": "The Pig That Jumped Ship in World War I 🐷",
   "date": "2026-11-29"
  },
  {
   "slug": "jack-baboon-signalman",
   "file": "jack-baboon-signalman.mp4",
-  "title": "The Baboon That Controlled a Railway for 9 Years \ud83d\udc12",
+  "title": "The Baboon That Controlled a Railway for 9 Years 🐒",
   "date": "2026-11-30"
  },
  {
   "slug": "autun-rats-trial",
   "file": "autun-rats-trial.mp4",
-  "title": "The Rats That Were Put On Trial \ud83d\udc00",
+  "title": "The Rats That Were Put On Trial 🐀",
   "date": "2026-12-01"
  },
  {
   "slug": "byron-bear-trinity",
   "file": "byron-bear-trinity.mp4",
-  "title": "Lord Byron Couldn't Bring His Dog to College, So He Brought a Bear \ud83d\udc3b",
+  "title": "Lord Byron Couldn't Bring His Dog to College, So He Brought a Bear 🐻",
   "date": "2026-12-01"
  },
  {
@@ -93,6 +93,12 @@
   "slug": "schwerer-gustav-railway-gun",
   "file": "videos/schwerer-gustav-railway-gun.mp4",
   "title": "Schwerer Gustav: The 1,350-Ton Gun That Needed 4,000 Men to Fire",
+  "date": "2026-12-05"
+ },
+ {
+  "slug": "tsavo-man-eaters",
+  "file": "videos/tsavo-man-eaters.mp4",
+  "title": "The Man-Eating Lions of Tsavo Stopped a Whole Railway",
   "date": "2026-12-05"
  }
 ]
