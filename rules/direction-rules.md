@@ -53,3 +53,5 @@ Copy the reference "money haircut" short exactly; do not mix in the earlier edit
   19:00 slot = animal/absurd history.
 - 35-50 s; end right on the punchline — no epilogue.
 - Concrete titles from the most-viewed videos on the topic; no #shorts/#foryou or vague teasers in titles.
+- (5 Dec 2026 update) Length is now 65-80 s with 2-3 twists building suspense (breakouts were 72-85 s, 68-79% stayed).
+  End abruptly on the last twist; NEVER a "send this to…" CTA line. First 2 s = the peak moment of tension/action.

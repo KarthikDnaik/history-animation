@@ -41,12 +41,18 @@ Data: Shorts stall at ~1k views; the ones opening "In 1949… / In 1784… / In 
   Military stories need outdoor/battle sets: build them in the same painted 2D-cast-in-3D style (warm light, grime,
   depth of field) — trenches, airfields, decks, deserts — reusing older sets in engine/src/videos (cherami forest,
   smoky airfield, simon deck…) where they fit.
-- **Length 35-50 s**, end IMMEDIATELY on the climax/punchline: no epilogue, no "years later…", no wrap-up line.
+- **Length 65-80 s** (updated 5 Dec 2026 — the breakout Shorts were 72-85 s with 68-79% stayed-to-watch and 48-62 s average
+  view duration; the 35-59 s ones only got 20-39 s watched): a deep-dive with 2-3 twists that build suspense, e.g. a stray
+  dog becomes a sergeant AND catches a spy. End IMMEDIATELY on the final twist: no epilogue, no "years later…", and NEVER a
+  "send this to…" / call-to-action line (in the voiceover or on screen) — it tells viewers the story is over and they swipe.
+  Abrupt endings make people rewatch.
+- **First 2 seconds**: open on the peak moment of tension or action, e.g. not "In 1514, the Pope got a white elephant…"
+  but "Workers digging beneath the Vatican uncovered the skeleton of a royal elephant…".
 - **Titles**: concrete and specific (who did what impossible thing), modelled on the most-viewed videos on the topic.
   Never vague ("watch what happens"), and no #shorts/#foryou in the title (put hashtags in the description only).
 
 ### 1.2 Script + voice  (house style since 30 Nov 2026 — Karthik approved the "coffee experiment" sample: "use same from now on")
-- 6–11 sentences, **35–50 s**, English, dry deadpan humour like the reference "money haircut" short: the stakes/shock
+- 6–11 sentences, **65–80 s** (2-3 twists), English, dry deadpan humour like the reference "money haircut" short: the stakes/shock
   line first (see 1.1b — never a year first), short punchy sentences, the twist/punchline LAST and nothing after it. **No CTA line, no captions** (reference has none).
   Write it to `/home/claude/<slug>/tts/script.txt`, one sentence group per row (= story line numbers); spell numbers out.
   Put whisper's digit forms in `nums.json` (e.g. `{"1700s": ["seventeen","hundreds"], "83": ["eighty","three"]}`).
