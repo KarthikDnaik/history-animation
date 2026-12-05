@@ -52,7 +52,7 @@ Data: Shorts stall at ~1k views; the ones opening "In 1949… / In 1784… / In 
   Never vague ("watch what happens"), and no #shorts/#foryou in the title (put hashtags in the description only).
 
 ### 1.2 Script + voice  (house style since 30 Nov 2026 — Karthik approved the "coffee experiment" sample: "use same from now on")
-- 6–11 sentences, **65–80 s** (2-3 twists), English, dry deadpan humour like the reference "money haircut" short: the stakes/shock
+- 14–20 sentences, **65–80 s** (2-3 twists), English, dry deadpan humour like the reference "money haircut" short: the stakes/shock
   line first (see 1.1b — never a year first), short punchy sentences, the twist/punchline LAST and nothing after it. **No CTA line, no captions** (reference has none).
   Write it to `/home/claude/<slug>/tts/script.txt`, one sentence group per row (= story line numbers); spell numbers out.
   Put whisper's digit forms in `nums.json` (e.g. `{"1700s": ["seventeen","hundreds"], "83": ["eighty","three"]}`).
