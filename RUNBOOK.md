@@ -180,3 +180,12 @@ banquet corner with bunting and dog-food tins, a study/police corner (ransom not
 POLICE sign). toon.ts: `hat: "bobby"` (British police custodian helmet) and `asCollie()` (draws dogSide in black-and-white
 collie colours). Render 4.7-5.5 s/frame at SCALE 1.333 CONC 2 (354-frame chunks 28-33 min). fill_bad again missed 2-5 frame strip
 runs in every chunk (every-frame grid + EXTRA, global frame numbers). Rendering with `| tail -40` shows no progress until a chunk ends.
+**5 Dec 2026 (Schwerer Gustav, 11:00 military slot):** reusable in `src/videos/gustav/sets.ts`: the 80 cm Krupp railway gun (`gunBase` +
+`barrelParts`, barrel group pivots/recoils, name plate, 40 axles on two tracks, shunters), a Crimean steppe set with curved
+railway tracks (`arcTrack`: torus rails + sleepers + ballast ring along an arc), gantry cranes, an 80 cm shell on a trolley, crates
+with stencils (`crateTex`), a staff table with a painted map of France/Maginot Line, a toy tank and a newspaper; a Sevastopol bay
+(chalk cliffs, fort parapet) and a cross-section cutaway (sea column, rock, concrete-shelled store, depth gauge). `blast()` =
+fxBoom + rolling smoke + dust at a muzzle. Gun-blast sound = recorded Kenney heavy impacts + a metal hit played an octave down,
+low-passed, with a decaying tail (`boom()` in voice/gustav/gustav_sound.py). gen1.py take 0 (42 s) was fine first time; the TTS model
+needed snapshot_download on this box. Render 4.2-5.1 s/frame at SCALE 1.333 CONC 2 (440-frame chunks 31-37 min). fill_bad missed
+1-2 frame strip runs in the last chunk only (every-frame grid + EXTRA).

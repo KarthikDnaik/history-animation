@@ -38,4 +38,4 @@
 - Napoleon attacked by 3,000 rabbits at Berthier's hunt (July 1807) — 19:00 slot, 3 Dec 2026
 - The Ghost Army's inflatable tanks (four GIs 'lifted' a Sherman, 1944) — 11:00 slot, 4 Dec 2026
 - Pickles the dog found the stolen World Cup under a hedge (London, March 1966) — 19:00 slot, 4 Dec 2026
-- Schwerer Gustav, the 1,350-ton railway gun built for the Maginot Line (finished after France fell; Sevastopol 1942) (in progress, 11:00 slot, 2026-12-05)
+- Schwerer Gustav, the 1,350-ton railway gun built for the Maginot Line (finished after France fell; Sevastopol 1942) — 11:00 slot, 5 Dec 2026
