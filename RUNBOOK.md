@@ -205,3 +205,13 @@ Night was too violet for wood: lights.ts night `lit` warmed to [1.0, 0.88, 0.92]
 take: `voice/design/words2.py` runs whisper on ~25 s pieces cut at silences (0 missing). Render 4.8-5.1 s/frame at SCALE 1.333 CONC 2
 (750-frame chunks ~61-63 min); fill_bad missed one glitch frame on a shot cut (EXTRA). No lion roar in the libraries: a slowed,
 low-passed Oculus `CREAMnstr_CreatureCreepy` growl works; rifle = Kenney heavy punch + metal hit (`shot()` in voice/tsavo/tsavo_sound.py).
+**7 Dec 2026 (Garbo, 11:00 military slot):** a set can now be borrowed from another short without copying it: `import { BUILD as GHOST } from
+"../ghost/sets"` and map `kent: GHOST.field as any` (the engines are identical apart from toon/lights/world; the `as any` silences the
+private-field Batch type clash). Reusable in `src/videos/garbo/sets.ts`: a 1940s Lisbon room with a window onto terracotta roofs (`house()`),
+a Spanish farmyard with hens (`henSide` from toon.ts at scale 0.55), an MI5 office (radio set + morse key `radioSet()`, wall clock card, Union
+flag, a 27-agent "?" board, a crate whose lid flies off), a German war room (Channel map table with `mapP(u, v)`, wall map of Britain, radio
+desk), Iron Cross / MBE medal cards, a REJECTED rubber stamp card, Z's for a sleeping operator; Pujol = fedora outfit `PUJ`; German officers
+`hat: "peaked"`. Indoor night now has its own warm-dim preset (world.ts NIGHTIN). TTS: gen1.py with max_new_tokens 1200 gave a full 79 s take
+(209 words) in ~16 min; tighten.py with MAX 0.8 trimmed it to 77 s. Render 4.4-4.8 s/frame at SCALE 1.333 CONC 2 (778-frame chunks 57-62 min).
+The first frames of a new outdoor shot came out as 5-9 frame strip runs (missed by fill_bad): fill them by EXTRA, and never list a whole
+run longer than 8 frames or the middle frames find no donor.
