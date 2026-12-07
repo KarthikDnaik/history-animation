@@ -215,3 +215,13 @@ desk), Iron Cross / MBE medal cards, a REJECTED rubber stamp card, Z's for a sle
 (209 words) in ~16 min; tighten.py with MAX 0.8 trimmed it to 77 s. Render 4.4-4.8 s/frame at SCALE 1.333 CONC 2 (778-frame chunks 57-62 min).
 The first frames of a new outdoor shot came out as 5-9 frame strip runs (missed by fill_bad): fill them by EXTRA, and never list a whole
 run longer than 8 frames or the middle frames find no donor.
+**7 Dec 2026 (Operation Cat Drop, 19:00):** reusable in `src/videos/catdrop/sets.ts`: a Bornean highland village (`vil`: a Kelabit longhouse on
+stilts with a thatched gable roof `thatchRoof()`, front veranda at y 1.6, notched log ladder, a rice barn whose roof group `dyn.barnRoof` caves in,
+paddies with earth bunds + rice-clump cones, a white drop-zone X, broadleaf jungle `tree()` + palms, a ring of forested cone mountains), a longhouse
+interior (`hut`: plank walls, rafters, rice baskets, hearth) and a colonial office (`off`: Sarawak wall map, telegram "SEND CATS", radio). 2D cards:
+`paraCat` (parachute + wicker basket + cat peeking, reuses `catSide`), `paraCrate`, `landed` basket, a side-view RAF Blackburn Beverley `beverley()`
+(rear doors open option), mosquito / wasp / caterpillar / lizard / DDT tank cards. Kelabit villagers `KEL(v)`/`KELW(v)`. LESSON: `hills()` with a big
+h makes hills 100-180 m wide, so a ring at R 160 swallowed the whole set (frames were solid teal): use small h or the cone mountains here. Outdoor
+wood read purple until SUN_SHOT az 115 was set for every outdoor shot and the plank texture was brightened. TTS: a 209-word script came out at 94.7 s
+(0.45 s/word with this voice), so ~175 words for 75 s. Render 6.2-7.1 s/frame at SCALE 1.333 CONC 2 (760-frame chunks 79-89 min); fill_bad missed
+2-5 frame strip runs inside the first outdoor shot after a close-up (EXTRA). Plane drone = Oculus car-engine loop pitched -10 semitones + low-pass.
