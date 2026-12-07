@@ -41,3 +41,4 @@
 - Schwerer Gustav, the 1,350-ton railway gun built for the Maginot Line (finished after France fell; Sevastopol 1942) — 11:00 slot, 5 Dec 2026
 - The Tsavo man-eaters (two maneless lions vs the Uganda Railway, 1898; Patterson's trap; 35 not 135) — 19:00 slot, 5 Dec 2026
 - Juan Pujol 'Garbo', the double agent who fooled Hitler with 27 imaginary spies (D-Day, 1944) — 11:00 slot, 7 Dec 2026
+- Operation Cat Drop (RAF parachuted cats into Sarawak, Borneo, 1960, after DDT killed the cats) (in progress, 19:00 slot, 7 Dec 2026)
