@@ -225,3 +225,14 @@ h makes hills 100-180 m wide, so a ring at R 160 swallowed the whole set (frames
 wood read purple until SUN_SHOT az 115 was set for every outdoor shot and the plank texture was brightened. TTS: a 209-word script came out at 94.7 s
 (0.45 s/word with this voice), so ~175 words for 75 s. Render 6.2-7.1 s/frame at SCALE 1.333 CONC 2 (760-frame chunks 79-89 min); fill_bad missed
 2-5 frame strip runs inside the first outdoor shot after a close-up (EXTRA). Plane drone = Oculus car-engine loop pitched -10 semitones + low-pass.
+**8 Dec 2026 (Castle Itter, 11:00 military slot):** reusable in `src/videos/itter/sets.ts`: a castle set `cas` (curtain wall with a walk at y 3.2 and
+crenels at `CR(j)` so defenders stand IN the crenels at z -0.75, a gate tower with a dark arched gate, keep + hall wing with hip roofs `hipRoof()`,
+a bell tower, cobbled courtyard, a road to +z, a pine/broadleaf tree line, Alpine chalets `chalet()`, pines `pine()`, snow-capped Alps ring, a grey
+Kübelwagen with a white flag `kubel()`, an ammo box), a stone dining hall `hall` (window onto painted Alps, tapestry, wall calendar with day cells
+`calP(d)` for X/O marks, HITLER DEAD newspaper, radio desk). toon.ts props `"racket"` (tennis racket) and `"wflag"` (white flag). ghost/sets.ts now
+exports sherman/tree/bike/sandbags/grassTex/dirtTex. A sherman grp can carry a painted name plane (BESOTTEN JENNY). Rifle fire = `flashAt()` star
+bursts in sync with `volley()` in voice/itter/itter_sound.py (same hh() hash). LESSONS: big Alp cones (r up to 1.5 h at d 170) swallowed the village
+at z 40 — keep r < d - 120. "golden" light outdoors in this set read blue/violet; use "day" with SUN_SHOT az 115. A second setup inside one shot =
+`seq(id, [[S(id), still(..)], [W(line, word), still(..)]])` (add the inner cut to fill_bad CUTS). TTS: 185 words -> 79.7 s (gen1 take 0), tighten MAX
+0.8 -> 77.3 s. Render 4.5-5.0 s/frame at SCALE 1.333 CONC 2 (782-frame chunks 59-65 min). The container restarted mid-render and killed the last
+chunk: re-run only that chunk (`itter-batch.sh 1564-2345`); chunks already on disk survive.

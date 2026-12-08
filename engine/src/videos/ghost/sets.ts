@@ -168,7 +168,7 @@ const stool = (b: Batch, x: number, z: number) => {
 
 // ---------------- painted textures for this short ----------------
 /** Normandy pasture: warm greens, blade strokes, sun-dried patches, tyre-flattened tracks */
-const grassTex = () => ctex("grassG", 1024, 1024, (g, r) => {
+export const grassTex = () => ctex("grassG", 1024, 1024, (g, r) => {
   g.fillStyle = "#7a9844"; g.fillRect(0, 0, 1024, 1024);
   for (let i = 0; i < 80; i++) blot(g, r() * 1024, r() * 1024, U2(r, 60, 240), r() < 0.5 ? "70,96,34" : "196,182,96", U2(r, 0.08, 0.22));
   for (let k = 0; k < 5000; k++) { const x = 1024 * r(), y = 1024 * r(), L = U2(r, 6, 18); g.strokeStyle = ["rgba(60,90,30,0.55)", "rgba(150,170,70,0.5)", "rgba(100,130,46,0.6)"][k % 3]; g.lineWidth = U2(r, 1, 2.2); g.beginPath(); g.moveTo(x, y); g.lineTo(x + U2(r, -3, 3), y - L); g.stroke(); }
@@ -176,7 +176,7 @@ const grassTex = () => ctex("grassG", 1024, 1024, (g, r) => {
 });
 const GRASS = () => lam("grassMG", () => ({ map: rep(grassTex(), 8, 8) }));
 /** muddy farm lane */
-const dirtTex = () => ctex("dirtG", 1024, 512, (g, r) => {
+export const dirtTex = () => ctex("dirtG", 1024, 512, (g, r) => {
   g.fillStyle = "#8a6c4a"; g.fillRect(0, 0, 1024, 512);
   for (let i = 0; i < 70; i++) blot(g, r() * 1024, r() * 512, U2(r, 30, 160), r() < 0.6 ? "70,50,30" : "200,170,120", U2(r, 0.08, 0.24));
   for (const y of [150, 360]) for (let k = 0; k < 6; k++) { g.strokeStyle = `rgba(60,40,24,${U2(r, 0.1, 0.25)})`; g.lineWidth = U2(r, 8, 22); g.beginPath(); g.moveTo(0, y + U2(r, -20, 20)); for (let x = 0; x <= 1024; x += 64) g.lineTo(x, y + 10 * Math.sin(x / 120 + k) + U2(r, -6, 6)); g.stroke(); }
@@ -234,7 +234,7 @@ const CANV = () => lam("canvM", () => ({ map: canvasTex(), side: THREE.DoubleSid
 
 // ---------------- 3D props (local coords: nose / muzzle toward +x, ground y 0) ----------------
 /** M4 Sherman (the inflatable decoy looks exactly like it): soft bevelled hull, tracks, turret, 75 mm gun, white stars */
-const sherman = (b: Batch, m: THREE.Matrix4, valve = false) => {
+export const sherman = (b: Batch, m: THREE.Matrix4, valve = false) => {
   const T = OD(), Tk = C("#34322c"), Wh = C("#4c5236");
   b.add(boxGeo(V(-2.85, 0.62, -1.12), V(2.3, 1.84, 1.12)), T, m);
   b.add(boxGeo(V(2.3, 0.62, -1.12), V(2.62, 1.45, 1.12)), T, m);
@@ -331,7 +331,7 @@ const compressor = (b: Batch, m: THREE.Matrix4) => {
   b.add(new THREE.CylinderGeometry(0.1, 0.1, 0.04, 14).rotateX(Math.PI / 2).translate(0.2, 0.95, 0.31), C("#e8e2c8"), m); // gauge
 };
 /** a bicycle, front toward +x, with a baguette in the basket */
-const bike = (b: Batch, m: THREE.Matrix4, col = "#2a4a3a") => {
+export const bike = (b: Batch, m: THREE.Matrix4, col = "#2a4a3a") => {
   const F = C(col), Dk = C("#1a1a1c"), Bs = C("#a07a40");
   for (const x of [-0.52, 0.52]) { b.add(new THREE.TorusGeometry(0.33, 0.028, 6, 26).translate(x, 0.35, 0), Dk, m); b.add(new THREE.CylinderGeometry(0.02, 0.02, 0.06, 6).rotateX(Math.PI / 2).translate(x, 0.35, 0), Dk, m); }
   const P = (x: number, y: number) => V(x, y, 0);
@@ -369,7 +369,7 @@ const hedge = (b: Batch, x0: number, z0: number, x1: number, z1: number, h = 2.2
   }
 };
 /** a deciduous tree: bark trunk, clumps of painted foliage */
-const tree = (b: Batch, x: number, z: number, H: number, seed: number) => {
+export const tree = (b: Batch, x: number, z: number, H: number, seed: number) => {
   b.add(new THREE.CylinderGeometry(0.09 * H / 5, 0.16 * H / 5, H * 0.55, 8).translate(x, H * 0.275, z), W_("barkG", "#5a4028"));
   for (let k = 0; k < 7; k++) {
     const a = seed * 1.7 + k * 0.9, rr = H * (0.13 + 0.06 * hh(seed + k, 1)), d = k ? H * 0.16 : 0;
@@ -451,7 +451,7 @@ const german = (s: SetBuild) => {
   const h = handMesh(); h.visible = false; s.root.add(h); s.dyn.hand = h;
 };
 /** a low wall of sandbags (capsules) from x0 to x1 */
-const sandbags = (b: Batch, x0: number, z0: number, x1: number, z1: number, rows = 2) => {
+export const sandbags = (b: Batch, x0: number, z0: number, x1: number, z1: number, rows = 2) => {
   const S = lam("sandbagG", () => ({ color: "#b9a676" })), S2 = lam("sandbagG2", () => ({ color: "#a9966a" }));
   for (let r = 0; r < rows; r++) for (let x = x0 + (r % 2) * 0.3; x < x1; x += 0.62) {
     const z = z0 + (z1 - z0) * ((x - x0) / (x1 - x0));

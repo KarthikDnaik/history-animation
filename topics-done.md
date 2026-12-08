@@ -42,4 +42,4 @@
 - The Tsavo man-eaters (two maneless lions vs the Uganda Railway, 1898; Patterson's trap; 35 not 135) — 19:00 slot, 5 Dec 2026
 - Juan Pujol 'Garbo', the double agent who fooled Hitler with 27 imaginary spies (D-Day, 1944) — 11:00 slot, 7 Dec 2026
 - Operation Cat Drop (RAF parachuted 23 cats into Bario, Sarawak, 1960, after DDT killed the village cats; legend says 14,000) — 19:00 slot, 7 Dec 2026
-- Battle for Castle Itter (Americans, Wehrmacht defectors and French VIP prisoners defended a castle against the SS, 5 May 1945) (in progress, 11:00 slot, 2026-12-08)
+- Battle for Castle Itter (Americans, Wehrmacht defectors and French VIP prisoners defended a castle against the SS, 5 May 1945) — 11:00 slot, 8 Dec 2026
