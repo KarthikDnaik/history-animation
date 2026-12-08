@@ -20,31 +20,31 @@
  {
   "slug": "bat-bomb",
   "file": "bat-bomb.mp4",
-  "title": "The Bat Bomb That Burned Down Its Own Base 🤯",
+  "title": "The Bat Bomb That Burned Down Its Own Base \ud83e\udd2f",
   "date": "2026-11-28"
  },
  {
   "slug": "tirpitz-pig",
   "file": "tirpitz-pig.mp4",
-  "title": "The Pig That Jumped Ship in World War I 🐷",
+  "title": "The Pig That Jumped Ship in World War I \ud83d\udc37",
   "date": "2026-11-29"
  },
  {
   "slug": "jack-baboon-signalman",
   "file": "jack-baboon-signalman.mp4",
-  "title": "The Baboon That Controlled a Railway for 9 Years 🐒",
+  "title": "The Baboon That Controlled a Railway for 9 Years \ud83d\udc12",
   "date": "2026-11-30"
  },
  {
   "slug": "autun-rats-trial",
   "file": "autun-rats-trial.mp4",
-  "title": "The Rats That Were Put On Trial 🐀",
+  "title": "The Rats That Were Put On Trial \ud83d\udc00",
   "date": "2026-12-01"
  },
  {
   "slug": "byron-bear-trinity",
   "file": "byron-bear-trinity.mp4",
-  "title": "Lord Byron Couldn't Bring His Dog to College, So He Brought a Bear 🐻",
+  "title": "Lord Byron Couldn't Bring His Dog to College, So He Brought a Bear \ud83d\udc3b",
   "date": "2026-12-01"
  },
  {
@@ -117,6 +117,12 @@
   "slug": "castle-itter",
   "file": "videos/castle-itter.mp4",
   "title": "The Day Americans and Germans Fought TOGETHER Against the SS",
+  "date": "2026-12-08"
+ },
+ {
+  "slug": "project-pigeon",
+  "file": "videos/project-pigeon.mp4",
+  "title": "B.F. Skinner Trained Pigeons to Steer Missiles in WW2",
   "date": "2026-12-08"
  }
 ]

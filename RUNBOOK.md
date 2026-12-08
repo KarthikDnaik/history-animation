@@ -236,3 +236,16 @@ at z 40 — keep r < d - 120. "golden" light outdoors in this set read blue/viol
 `seq(id, [[S(id), still(..)], [W(line, word), still(..)]])` (add the inner cut to fill_bad CUTS). TTS: 185 words -> 79.7 s (gen1 take 0), tighten MAX
 0.8 -> 77.3 s. Render 4.5-5.0 s/frame at SCALE 1.333 CONC 2 (782-frame chunks 59-65 min). The container restarted mid-render and killed the last
 chunk: re-run only that chunk (`itter-batch.sh 1564-2345`); chunks already on disk survive.
+**8 Dec 2026 (Project Pigeon, 19:00):** reusable in `src/videos/pigeon/sets.ts`: a 1940s lab `lab` (bench with an open plywood pecking box
+`peckBox()` + tilted target-screen card `screenDraw()` (ship drifts via sx, peck marks, hit ring), a tally counter card, an electronic box with
+glowing valves `eBox()`, wire pigeon cages `cage()`, chalkboard PIGEON GUIDANCE, JUNE 1943 calendar, clock card `clockDraw()`, committee
+table with seated officials), a missile nose interior `cone` (three stacked cubbies in a riveted olive half-tube; DoubleSide back-half
+cylinder trick: CylinderGeometry(.., thetaStart PI/2, thetaLength PI).rotateZ(PI/2)), and a `sea` set (scrolling painted sea plane, grey
+warship `warship()`, an olive glide missile `missile()` with three nose lenses; chase cams on `MISS(t, id)` in story.ts). A side-view pigeon
+card `pigeonDraw()` (peck 0..1, eyes dot/lid/stern/wide/shut/side, canvas vest, preen, fat). LESSONS: flat cards (`flat: true`) viewed from
+the -z side read rotated 180 deg: draw them with `g.translate(W, H); g.scale(-1, -1)`. gen1.py with max_new_tokens 1200 TRUNCATED a
+188-word script (the take ended before the last line; whisper "missing" words at the end are the tell): 1450 gave the full 103 s take, then
+tighten MAX 0.42 -> 82 s. Keep scripts ~170 words. words2.py zero-length words (e.g. a line's first word) break lineStart() cues: re-time them
+from the silence gaps (librosa.effects.split). nums.json keys must be NORMALISED (digits only: "25000", "bf"). Render 4.6-5.0 s/frame at SCALE
+1.333 CONC 2 (820-frame chunks 63-68 min); fill_bad missed a 2-frame strip run twice in the cone close-up (EXTRA). In the grid from
+`scripts/grid_every_frame.py <seg.mp4> <first frame> <out.jpg>` the frame label sits UNDER its row.

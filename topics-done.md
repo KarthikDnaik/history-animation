@@ -43,4 +43,4 @@
 - Juan Pujol 'Garbo', the double agent who fooled Hitler with 27 imaginary spies (D-Day, 1944) — 11:00 slot, 7 Dec 2026
 - Operation Cat Drop (RAF parachuted 23 cats into Bario, Sarawak, 1960, after DDT killed the village cats; legend says 14,000) — 19:00 slot, 7 Dec 2026
 - Battle for Castle Itter (Americans, Wehrmacht defectors and French VIP prisoners defended a castle against the SS, 5 May 1945) — 11:00 slot, 8 Dec 2026
-- Project Pigeon (B.F. Skinner's pigeon-guided missile, 1943-44; revived as Project Orcon) (in progress, 19:00 slot, 2026-12-08)
+- Project Pigeon (B.F. Skinner's pigeon-guided missile, 1943-44; revived as Project Orcon 1948) — 19:00 slot, 8 Dec 2026
