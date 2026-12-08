@@ -83,18 +83,26 @@ env = np.ones(N, np.float32); i0, i1, f = int(d0 * SR), int(d1 * SR), int(0.08 *
 env[i0:i1] = 0; env[i0 - f:i0] = np.linspace(1, 0, f); env[i1:i1 + f] = np.linspace(0, 1, f)
 end = int((T - 0.6) * SR); env[end:] = np.linspace(1, 0, N - end)
 bed *= env
+# REAL MUSIC (growth rules, 9 Dec 2026): if MUSIC is set, a real composed track replaces the sampled bed — picked with
+# voice/music/pick.py (Kevin MacLeod, incompetech.com, CC BY 4.0: put the credit line in every description).
+import os
+MUSIC = os.environ.get("MUSIC")
+if MUSIC:
+    mus, _ = librosa.load(MUSIC, sr=SR, mono=True, offset=float(os.environ.get("MUSIC_OFF", "0")), duration=T + 1)
+    bed = np.zeros(N, np.float32); bed[:min(N, len(mus))] = mus[:N]
+    bed *= env
 # light room reverb on the bed + foley (short exponential IR), so they sit in the same warm space
 ir = (np.random.default_rng(3).standard_normal(int(0.45 * SR)) * np.exp(-np.arange(int(0.45 * SR)) / (0.09 * SR))).astype(np.float32) * 0.05
-bed = bed + ss.fftconvolve(bed, ir)[:N]; sfx = sfx + 0.6 * ss.fftconvolve(sfx, ir)[:N]
+bed = bed + (0 if MUSIC else ss.fftconvolve(bed, ir)[:N]); sfx = sfx + 0.6 * ss.fftconvolve(sfx, ir)[:N]
 # levels: bed ~15 LU under the voice and ducked a further 3 dB while he speaks
 import pyloudnorm as pyln
 meter = pyln.Meter(SR)
 Lv = meter.integrated_loudness(voice); Lb = meter.integrated_loudness(bed)
-bed *= 10 ** ((Lv - 15.5 - Lb) / 20)
+bed *= 10 ** ((Lv - (10.0 if MUSIC else 15.5) - Lb) / 20)   # real music sits ~10 LU under the voice, like the viral reference
 sp = np.zeros(N, np.float32)
 for o in W: sp[int(o["s"] * SR):int(o["e"] * SR)] = 1
 sp = ss.filtfilt(*ss.butter(2, 3, fs=SR), np.convolve(sp, np.ones(int(0.15 * SR)) / int(0.15 * SR), "same"))
-bed *= 10 ** (-3 * np.clip(sp, 0, 1) / 20)
+bed *= 10 ** (-(4 if MUSIC else 3) * np.clip(sp, 0, 1) / 20)
 # gentle voice compression (3:1 above -18 dB re peak, 8 ms attack / 120 ms release) so -14 LUFS fits under -1 dBTP
 def comp(x, thr_db=-18.0, ratio=3.0, att=0.008, rel=0.12):
     lv = 20 * np.log10(np.abs(x) + 1e-7) - 20 * np.log10(np.abs(x).max())

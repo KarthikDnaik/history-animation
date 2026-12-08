@@ -19,7 +19,8 @@ import { InkPass, noInkFallback } from "./ink";
 import { LensBlur, GrainEffect } from "./lensblur";
 import { GradeEffect, GRADES, GRADE_STRENGTH, gradeFor } from "./grade";
 import { Kit } from "./build";
-import { TOTAL, FLASH_AT, SHOTS, layersAt } from "./story";
+import { TOTAL, FLASH_AT, SHOTS, layersAt, HEADER } from "./story";
+import { Captions } from "./captions";
 
 export const COFFEE_FRAMES = TOTAL;
 
@@ -112,6 +113,15 @@ const ShotView: React.FC<{ id: number; kit: Kit; alpha: number }> = ({ id, kit, 
   </AbsoluteFill>
 );
 
+/** persistent title line at the top (the hook as a concrete claim), on from frame 0 to the end */
+const Header: React.FC = () => (
+  <AbsoluteFill style={{ alignItems: "center", pointerEvents: "none" }}>
+    <div style={{ position: "absolute", top: "8.5%", width: "86%", textAlign: "center", fontFamily: "'Inter Display', 'Inter', sans-serif",
+      fontWeight: 900, fontSize: 66, lineHeight: 1.1, textTransform: "uppercase", color: "#ffffff",
+      WebkitTextStroke: "12px #0c0a0e", paintOrder: "stroke fill", textShadow: "0 5px 0 rgba(0,0,0,0.7)" }}>{HEADER}</div>
+  </AbsoluteFill>
+);
+
 export const CoffeeShort: React.FC = () => {
   const f = useCurrentFrame();
   const kit = useKit();
@@ -124,6 +134,8 @@ export const CoffeeShort: React.FC = () => {
         {layersAt(f).map((l) => <ShotView key={l.id} id={l.id} kit={kit} alpha={l.alpha} />)}
       </AbsoluteFill>
       {flash > 0 && <AbsoluteFill style={{ background: "#ffffff", opacity: flash }} />}
+      <Header />
+      <Captions y={0.74} />
     </AbsoluteFill>
   );
 };

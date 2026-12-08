@@ -29,6 +29,21 @@ downloads `Qwen/Qwen3-TTS-12Hz-1.7B-VoiceDesign` (~4 GB; check `df -h` first) an
   to `topics-done.md` in the same commit as the video.
 - Title: take it from the **most-viewed existing videos/articles on the topic** (search YouTube/web), never invent.
 
+### 1.1c Retention upgrade (9 Dec 2026 — every Short was stuck at ~1,000-1,300 views; this overrides older rules)
+- **Topics = PROVEN topics.** Competitors win by retelling stories that already went viral. Before choosing, search
+  YouTube/web for Shorts in the niche with 1M+ views (outliers) and pick a story from that list that is not in
+  topics-done.md; retell it better (tighter hook, better visuals). Obscure trivia is out.
+- **On-screen text is back** (top channels all use it; most Shorts are watched muted):
+  - `HEADER` in story.ts: a persistent title line at the top for the whole Short — the hook as a concrete claim, <= 8
+    words (e.g. "THE KING WHO TRIED TO POISON TWINS WITH COFFEE").
+  - word-by-word captions (captions.tsx, already wired in the coffee template): set `CAP_RED` (stakes words) and
+    `CAP_YEL` (names/key nouns) in story.ts; numbers and names turn yellow automatically.
+- **Real music**, never the sampled bed: `python3 voice/music/pick.py /home/claude/<slug>/audio/music.mp3 <comedy|tension|war|epic|sad>`
+  then run the sound script with `MUSIC=/home/claude/<slug>/audio/music.mp3` (sits ~10 LU under the voice, ducks 4 dB
+  under speech, drops out for the punchline). Put the printed CREDIT line at the end of the YouTube description AND the
+  Instagram caption (CC BY 4.0 requires it).
+- Loop: the last line should flow back into the first frame where possible (rewatches count).
+
 ### 1.1b Growth rules from YouTube's own analysis of the channel (2 Dec 2026 — apply to EVERY Short)
 Data: Shorts stall at ~1k views; the ones opening "In 1949… / In 1784… / In 1917…" lose over half the viewers in
 3 s (31-41% stayed-to-watch). Breakout history Shorts open on conflict/stakes/a visual shock.

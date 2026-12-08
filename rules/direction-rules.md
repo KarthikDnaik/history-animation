@@ -55,3 +55,8 @@ Copy the reference "money haircut" short exactly; do not mix in the earlier edit
 - Concrete titles from the most-viewed videos on the topic; no #shorts/#foryou or vague teasers in titles.
 - (5 Dec 2026 update) Length is now 65-80 s with 2-3 twists building suspense (breakouts were 72-85 s, 68-79% stayed).
   End abruptly on the last twist; NEVER a "send this to…" CTA line. First 2 s = the peak moment of tension/action.
+
+## Retention upgrade (9 Dec 2026) — overrides "no captions/no header"
+- Proven topics only (stories that already have 1M+ view Shorts elsewhere), retold better.
+- Persistent top title line (HEADER) + word-by-word captions with red stakes words / yellow names and numbers.
+- Real composed music (Kevin MacLeod, CC BY 4.0, credit in every description) ~10 LU under the voice instead of the quiet bed.

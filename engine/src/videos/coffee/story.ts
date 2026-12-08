@@ -4,6 +4,11 @@
 import WJ from "./words.json";
 
 export const FPS = 30;
+/** On-screen text (growth rules, 9 Dec 2026): a persistent title line at the top for the whole Short — the hook as a
+ *  concrete claim (<= 7 words, CAPS ok) — and word-by-word captions. Set these per video. */
+export const HEADER = "THE KING WHO TRIED TO POISON TWINS WITH COFFEE";
+export const CAP_RED: string[] = ["poison", "murderers", "died", "dead", "assassinated"];   // stakes words: red, 1.45x
+export const CAP_YEL: string[] = ["coffee", "tea", "twins", "king", "sweden", "doctors"];    // names/key nouns: yellow
 export const D0 = 0; // ground height (build.ts compat)
 export type V3 = [number, number, number];
 export type Light = "day" | "golden" | "night";
