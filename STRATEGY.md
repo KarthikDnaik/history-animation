@@ -71,6 +71,7 @@ differs from RUNBOOK.md, this file wins.
 ## Results log (newest first; views/engaged%/avg% from Windsor, IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| 12-09 | 11:00 (posted 14:44) | Capybara declared a fish | (pending) | | | (pending) | E1 #1: opener 8 words, stamp slam frame 0, header+captions, 63 s, comedy music |
 | 12-08 | 19:00 | Project Pigeon | (no data yet) | | | — | pre-E1, opening 5 s / 15 words |
 | 12-08 | 11:00 | Castle Itter | (no data yet) | | | 1,253 / 21% | pre-E1, opening 6.7 s / 19 words |
 | 12-07 | 19:00 | RAF Cat Drop | (no data yet) | | | 141 / 59% | pre-E1 |

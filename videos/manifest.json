@@ -124,5 +124,11 @@
   "file": "videos/project-pigeon.mp4",
   "title": "B.F. Skinner Trained Pigeons to Steer Missiles in WW2",
   "date": "2026-12-08"
+ },
+ {
+  "slug": "capybara-fish",
+  "file": "videos/capybara-fish.mp4",
+  "title": "The Church Declared the Capybara a Fish (So Monks Could Eat It)",
+  "date": "2026-12-09"
  }
 ]
