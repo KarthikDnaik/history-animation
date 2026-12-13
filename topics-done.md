@@ -45,5 +45,5 @@
 - Battle for Castle Itter (Americans, Wehrmacht defectors and French VIP prisoners defended a castle against the SS, 5 May 1945) — 11:00 slot, 8 Dec 2026
 - Project Pigeon (B.F. Skinner's pigeon-guided missile, 1943-44; revived as Project Orcon 1948) — 19:00 slot, 8 Dec 2026
 - The capybara declared a fish so it could be eaten in Lent (Venezuela, 1700s-1800s; + beaver, + New Orleans alligator 2010) — 11:00 slot, 9 Dec 2026 (posted 14:44, late: scheduled run hit the usage limit)
-- The Battle of the 300 Champions (Thyrea, c. 546 BC: 2 Argives and 1 Spartan survive, both sides claim victory, fight anyway; Argives shave their heads) (in progress, 19:00 slot, 9 Dec 2026)
+- The Battle of the 300 Champions (Thyrea, c. 546 BC: 2 Argives and 1 Spartan survive, both sides claim victory, fight anyway; Argives shave their heads) (in progress, 19:00 slot, 13 Dec 2026; taken over, never made on 9-10 Dec)
 - The Christmas Truce (Western Front, 24-25 Dec 1914: carols, gifts and football in no-man's-land; generals banned it) (in progress, 11:00 slot, 13 Dec 2026; taken over from the unfinished 10 Dec claim)
