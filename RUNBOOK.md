@@ -264,3 +264,14 @@ tighten MAX 0.42 -> 82 s. Keep scripts ~170 words. words2.py zero-length words (
 from the silence gaps (librosa.effects.split). nums.json keys must be NORMALISED (digits only: "25000", "bf"). Render 4.6-5.0 s/frame at SCALE
 1.333 CONC 2 (820-frame chunks 63-68 min); fill_bad missed a 2-frame strip run twice in the cone close-up (EXTRA). In the grid from
 `scripts/grid_every_frame.py <seg.mp4> <first frame> <out.jpg>` the frame label sits UNDER its row.
+**14 Dec 2026 (Christmas Truce, 11:00 military slot):** reusable in `src/videos/christmas-truce/sets.ts`: a WW1 Western Front set `front`
+(sandbag breastworks both sides at z -8 / +8, wall top WH 1.05, men stand at z -9 / +9; barbed-wire belts at z +-5.6 — keep cameras
+OUTSIDE the wire (|z| > 6) or the wire crosses the lens; frosty mud, shell craters, bare trees, ruins; small Christmas trees with
+candle cards `candleDraw` (candle offsets must sit OUTSIDE the cone or they hide inside it); a 3D leather football `ballAt()`; caps as
+goalposts; barber stool + tin; wooden crosses), a chateau HQ `hq` (wall map of Flanders, desk with an ORDER sheet). Cast: Tommies
+`hat: "cap"`, Germans `hat: "pickel"`, officers `peaked`. Speech bubbles / held signs above y ~2.0 run into the HEADER: keep them
+low or beside the head. Glitch frames: `scripts/tiledet.py` (band self-similarity, threshold 12) caught every strip frame that
+badframes.py missed; `fill_bad_truce.py` now uses it alone. The two white-flash frames came out glitched under the white: rebuilt
+from frame FLASH+2 with `scripts/fix_flash_truce.py`. gen1.py (max_new_tokens 1400) gave a 74 s take of 166 words first time;
+tighten2.py (MAX 0.62, skips zero-length words) -> 70.3 s. Render 5.2-5.5 s/frame at SCALE 1.333 CONC 2 (703-frame chunks 61-64 min).
+Buffer upload_asset needed a connector permission this run; create_post with `assets: [{video: {url}}]` worked directly.
