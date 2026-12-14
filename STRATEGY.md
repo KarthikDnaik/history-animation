@@ -78,6 +78,7 @@ differs from RUNBOOK.md, this file wins.
 ## Results log (newest first; views/engaged%/avg% from Windsor 30-day window, IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| 12-14 | 19:00 | 300 Champions (Sparta vs Argos) | (pending) | | | (pending, IG 15 Dec 14:00) | E1 #3: opener 9 words/3.1 s "Three men survived a battle, and both sides won.", no date line, 75 s, 3 twists (Spartan stays + trophy, both claim victory, full battle; hair oath); music "Chee Zee Jungle" |
 | 12-14 | 11:00 | Christmas Truce (WW1 football) | (pending) | | | (pending) | E1 #2: opener 9 words/3.2 s, 70 s, 3 twists (barbershop, generals' order, MERRY CHRISTMAS / THANK YOU then war resumes); music "Our Story Begins" |
 | 12-09 | 19:00 | 300 Champions | — | | | — | NOT MADE: run hit usage limit. Carried to 10 Dec 19:00 |
 | 12-09 | 11:00 (posted 14:44) | Capybara declared a fish | (pending) | | | 1,632 / 19% | E1 #1: opener 8 words, 63 s; best IG skip ever |
