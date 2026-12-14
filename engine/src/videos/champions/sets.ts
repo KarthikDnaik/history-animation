@@ -486,13 +486,13 @@ export const STAGE: Record<number, StageFn> = {
   // 19 both armies come back
   19: (c) => { fallen(c, 5); const u = clamp01((c.t - ST(19)) / 2.0); army(c, false, -6.0 + 2.2 * u, 0.4, 3, 2, (k) => ({ mode: u < 1 ? "march" : "stand", phase: ph(c, k, 2.2), expr: "grin", look: 0.6 })); army(c, true, 6.0 - 2.2 * u, 0.4, 3, 2, (k) => ({ mode: u < 1 ? "march" : "stand", phase: ph(c, k, 2.2), expr: "stern", look: -0.6 })); },
   // 20 two generals face to face: WE WON / WE WON
-  20: (c) => { who(c, 1, KING_A, "kA", [-0.75, 0, 0.9], { expr: "smug", look: 0.6, prop: P("point") }); who(c, 2, KING_S, "kS", [0.75, 0, 0.9], { expr: "smug", look: -0.6, prop: P("point") }); sayB(c, ST(20) + 0.1, "WE WON", [-0.5, 2.0, 1.3], 0.75, 2.5); sayB(c, ST(20) + 0.5, "WE WON", [0.5, 2.15, 1.3], 0.75, 2.5); },
+  20: (c) => { who(c, 1, KING_A, "kA", [-0.75, 0, 0.9], { expr: "smug", look: 0.6, prop: P("point") }); who(c, 2, KING_S, "kS", [0.75, 0, 0.9], { expr: "smug", look: -0.6, prop: P("point") }); sayB(c, ST(20) + 0.1, "WE WON", [-0.36, 1.78, 1.3], 0.6, 2.5); sayB(c, ST(20) + 0.5, "WE WON", [0.4, 1.92, 1.3], 0.6, 2.5); },
   // 21 Argos: we have two, you have one
   21: (c) => { who(c, 1, KING_A, "kA", [-0.25, 0, 1.0], { expr: "smug", look: 0.4, prop: P("point") }); hopl(c, false, 0, [-1.15, 0, 0.3], { expr: "smug", look: 0.3 }, false); hopl(c, false, 1, [-1.75, 0, -0.1], { expr: "grin", look: 0.3 }, false); sayB(c, ST(21) + 0.15, "2 > 1", [-0.35, 2.05, 1.3], 0.8, 3); },
   // 22 the lone Spartan, offended
   22: (c) => { hopl(c, true, 0, [0.2, 0, 0.6], { expr: "shock", look: -0.3 }); sweat(c, [0.55, 1.85, 0.7]); },
   // 23 Sparta: your two ran away
-  23: (c) => { who(c, 2, KING_S, "kS", [0.3, 0, 1.0], { expr: "stern", look: -0.5, prop: P("point") }); sayB(c, ST(23) + 0.15, "YOU RAN!", [0.0, 2.0, 1.4], 0.8, 3); },
+  23: (c) => { who(c, 2, KING_S, "kS", [0.3, 0, 1.0], { expr: "stern", look: -0.5, prop: P("point") }); sayB(c, ST(23) + 0.15, "YOU RAN!", [-0.16, 1.7, 1.4], 0.6, 3); },
   // 24 the Spartan beside the trophy, smug
   24: (c) => { hopl(c, true, 0, [1.05, 0, -0.2], { expr: "smug", look: -0.5, prop: P("point") }); sparkle(c, [0, 2.3, -0.5], 0.6); },
   // 25 the full battle
