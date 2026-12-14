@@ -47,3 +47,4 @@
 - The capybara declared a fish so it could be eaten in Lent (Venezuela, 1700s-1800s; + beaver, + New Orleans alligator 2010) — 11:00 slot, 9 Dec 2026 (posted 14:44, late: scheduled run hit the usage limit)
 - The Battle of the 300 Champions (Thyrea, c. 546 BC: 2 Argives and 1 Spartan survive, both sides claim victory, fight anyway; Argives shave their heads) — 19:00 slot, 14 Dec 2026 (finished the claim left unmade on 9, 10 and 13 Dec)
 - The Christmas Truce (Western Front, 24-25 Dec 1914: carols, gifts and football in no-man's-land; generals banned it) — 11:00 slot, 14 Dec 2026 (finished the unfinished 10 and 13 Dec claims)
+- USS Barb, the submarine that sank a train (Karafuto, 23 July 1945; 8 sailors went ashore and buried a charge under the rails) — (in progress, 11:00 slot, 2026-12-15)
