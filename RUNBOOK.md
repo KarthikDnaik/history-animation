@@ -287,3 +287,14 @@ gen1.py (max_new_tokens 1400) seed 0 gave a full 79.4 s take of 192 words; tight
 (voice.py crashed on stale take timings). Render 4.8-5.6 s/frame at SCALE 1.333 CONC 2 (768-frame chunks 61-71 min). The container
 restarted between chunks: batch.sh skips finished chunks, just re-run it. Buffer: upload_asset needed a connector permission again;
 create_post with `assets: [{video: {url}}]` (no id) still works. fill_bad_barb.py filled 87-110 frames per chunk, grids clean.
+**15 Dec 2026 (Roy Sullivan, 19:00):** reusable in `src/videos/sullivan/sets.ts`: a Shenandoah set `park` (forest road along x, pull-off with a cliff edge at
+x 18 over a valley with blue ridges `ridge()`, a burning fire lookout `towerK()`, a fishing pond with a rod, painted wooden signs `signPost()` + `signTex()`),
+a front `yard` (clapboard house, power pole with transformer, laundry line with waving sheets), a ranger `station` (desk, radio, rain window, tiled washroom
+corner with sink and tap), a 1960s park pickup `pickup()` with open cab windows (seat the driver card at y ~0.9, scale 0.8). Cards: `bolt()` lightning,
+`zap()` x-ray skeleton, `hairFire()`, `cloudC()` storm cloud, `shoe()`, `can()`, `trout()`, `hatFly()`. toon.ts: `hat: "ranger"`; prop `["hammer", k]` is a
+branch in this copy. The "night" light preset is retuned to a daytime THUNDERSTORM, `flashAmt()` (sets.ts -> world.ts) lights the whole world on a strike:
+keep it to <= 3 flashes a second. `lean` rolls the whole card, so a bent-over pose = small `tilt` + `lean` (a big `tilt` clips the head at the card edge);
+the bear is drawn at 0.78 inside its card (`bearIn`) for the same reason. Shade in lights.ts was warmed (the old one turned green trees teal).
+Thunder = wood drop + bone crack + low boom (`thunder()` in voice/sullivan/sullivan_sound.py). Music tracks can start with silence: set MUSIC_OFF.
+gen1.py seed 0 gave a full 72.7 s take of 203 words; tighten2 -> 69.5 s. Render 5.8 s/frame at SCALE 1.333 CONC 2. NEVER run two renders at once: OOM killed both.
+Buffer's YouTube limit looks like a ROLLING 24 h window (2 posts): USS Barb failed at 11:00:00 because the post of the day before went out at 11:00:22.

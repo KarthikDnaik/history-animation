@@ -417,8 +417,8 @@ const HITS: Record<number, () => [number, number][]> = {
   37: () => [[TOTAL / FPS - 0.5, 0.6], [TOTAL / FPS - 0.1, 1]],
 };
 const hits = (id: number) => HITS[id]?.() ?? [];
-/** whole-world flash 0..1: two flickers then a fade */
-export const flashAmt = (t: number, id: number) => { let a = 0; for (const [h, g] of hits(id)) { const u = t - h; if (u < 0 || u > 0.5) continue; a = Math.max(a, g * (u < 0.07 ? 1 : u < 0.13 ? 0.25 : u < 0.2 ? 0.8 : 0.5 * (1 - (u - 0.2) / 0.3))); } return a; };
+/** whole-world flash 0..1: two flickers then a fade (single fade in the hook and the last shot: never > 3 flashes a second) */
+export const flashAmt = (t: number, id: number) => { let a = 0; for (const [h, g] of hits(id)) { const u = t - h; if (u < 0 || u > 0.5) continue; a = Math.max(a, g * (u < 0.07 ? 1 : u < 0.13 && id !== 1 && id !== 37 ? 0.25 : u < 0.2 ? 0.8 : 0.5 * (1 - (u - 0.2) / 0.3))); } return a; };
 
 // ---------------- dynamic objects per shot ----------------
 /** truck x for the driving shots (null = hidden) */
