@@ -15,7 +15,7 @@ export type LightPreset = {
 export const LIGHTS: Record<"day" | "golden" | "night", LightPreset> = {
   day: {
     az: 75, el: 48,
-    lit: [1.58, 1.5, 1.33], shade: [0.3, 0.29, 0.36], lift: [0.05, 0.06, 0.11], lambert: 0.35, sideK: 0.84, term: 0.2,
+    lit: [1.58, 1.5, 1.33], shade: [0.42, 0.4, 0.35], lift: [0.05, 0.05, 0.05], lambert: 0.35, sideK: 0.84, term: 0.2,
     charTint: [1.0, 0.94, 0.92], charShade: 0.86, charGrad: 0.07, bodyGrad: 0.2, sideTint: [0.92, 0.90, 0.96],
     blob: [0.62, 0.58, 0.58], actorShadow: false,
     top: "#3e7fd2", hor: "#b8d0ec", skyCurve: [0.0, 0.5, 0.6], fog: "#b8d0ec", fogNear: 25, fogFar: 300, sunDisc: "#000000",
@@ -33,7 +33,7 @@ export const LIGHTS: Record<"day" | "golden" | "night", LightPreset> = {
   },
   night: { // retuned for this short: a daytime THUNDERSTORM (slate sky, warm ground), not night
     az: 75, el: 46,
-    lit: [1.3, 1.22, 1.08], shade: [0.3, 0.29, 0.33], lift: [0.05, 0.06, 0.09], lambert: 0.35, sideK: 0.84, term: 0.16,
+    lit: [1.3, 1.22, 1.08], shade: [0.38, 0.36, 0.33], lift: [0.04, 0.05, 0.06], lambert: 0.35, sideK: 0.84, term: 0.16,
     charTint: [1.0, 0.95, 0.93], charShade: 0.86, charGrad: 0.08, bodyGrad: 0.22, sideTint: [0.92, 0.9, 0.96],
     blob: [0.6, 0.6, 0.66], actorShadow: false,
     top: "#3a4154", hor: "#8a92a2", skyCurve: [0.0, 0.5, 0.6], fog: "#808a9a", fogNear: 25, fogFar: 260, sunDisc: "#000000",

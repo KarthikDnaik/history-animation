@@ -228,7 +228,7 @@ const signTex = (key: string, W: number, H: number, draw: (g: CanvasRenderingCon
 const CREAM = "#f6ead0";
 const daysTex = () => signTex("days", 1024, 900, (g) => {
   g.strokeStyle = CREAM; g.lineWidth = 12; g.strokeRect(26, 26, 972, 848);
-  g.fillStyle = CREAM; g.font = "900 104px 'Inter', Arial, sans-serif"; g.fillText("DAYS SINCE LAST", 512, 130); g.fillText("LIGHTNING STRIKE", 512, 250);
+  g.fillStyle = CREAM; g.font = "900 88px 'Inter', Arial, sans-serif"; g.fillText("DAYS SINCE LAST", 512, 130); g.fillText("LIGHTNING STRIKE", 512, 250);
   g.fillStyle = "#f4f0e6"; g.fillRect(332, 340, 360, 470); g.strokeStyle = "#1e1410"; g.lineWidth = 12; g.strokeRect(332, 340, 360, 470);
   g.fillStyle = "#c8281e"; g.font = "900 440px 'Inter', Arial, sans-serif"; g.fillText("0", 512, 592);
 });
@@ -321,11 +321,11 @@ const park = (s: SetBuild) => {
   const RC = ["#5c7a6a", "#64809a", "#7892b0", "#8ea6c0"];
   for (let k = 0; k < 22; k++) { const lay = k % 4, d = 110 + 120 * lay; ridge(b, EDGE + d + 30 * hh(k, 81), -41, -420 + 840 * ((Math.floor(k / 4) + hh(k, 82) * 0.7) / 6), 120 + 50 * hh(k, 83), 26 + 15 * lay + 12 * hh(k, 84), 34, Math.PI / 2 + 0.3 * (hh(k, 85) - 0.5), RC[lay]); }
   for (let k = 0; k < 14; k++) ridge(b, -420 + 60 * k, -2, -190 - 90 * (k % 3), 110, 26 + 14 * (k % 3) + 8 * hh(k, 86), 40, 0.2 * (hh(k, 87) - 0.5), RC[1 + (k % 3)]);
-  for (let k = 0; k < 230; k++) {
-    const x = -98 + 112 * hh(k, 21), z = -5.6 - 34 * hh(k, 22) ** 1.5;
+  for (let k = 0; k < 300; k++) {
+    const x = -98 + 113 * hh(k, 21), z = -10.5 - 36 * hh(k, 22) ** 1.4;
     if (Math.hypot(x - TOW[0], z - TOW[2]) < 6.5 || (Math.abs(x - TOW[0]) < 5 && z > TOW[2])) continue;
-    if (Math.abs(x - POND[0]) < 8 && z > -9.4) continue;
-    if (k % 3) pineK(b, x, z, 7 + 6 * hh(k, 23), k); else oakK(b, x, z, 6 + 3 * hh(k, 24), k);
+    if (Math.abs(x - POND[0]) < 8 && z > -13) continue;
+    if (k % 3) pineK(b, x, z, 5.5 + 5 * hh(k, 23), k); else oakK(b, x, z, 5 + 2.4 * hh(k, 24), k);
   }
   for (let k = 0; k < 60; k++) { const x = -98 + 108 * hh(k, 25), z = 26 + 30 * hh(k, 26); if (k % 2) pineK(b, x, z, 8 + 5 * hh(k, 27), k); else oakK(b, x, z, 7 + 3 * hh(k, 27), k); }
   for (let k = 0; k < 60; k++) { const x = -44 + 56 * hh(k, 31), z = -4.0 - 1.6 * hh(k, 32); if (Math.abs(x - 1.1) > 1.4) scrub(b, x, z, 0.5 + 0.6 * hh(k, 33), k, k % 2 ? "#6a7e3e" : "#7c8c46"); }
@@ -338,9 +338,9 @@ const park = (s: SetBuild) => {
   b.add(new THREE.CylinderGeometry(PR + 0.9, PR + 1.3, 0.1, 40).translate(POND[0], 0.02, POND[2]), lam("dirtPM", () => ({ map: rep(dirtTexK(), 1, 1) })));
   const pw = new THREE.Mesh(new THREE.CircleGeometry(PR, 48).rotateX(-Math.PI / 2).translate(POND[0], 0.085, POND[2]), lam("pondM", () => ({ map: rep(pondTexK(), 2.4, 2.4) }))); pw.receiveShadow = true; s.root.add(pw); s.dyn.pond = pw;
   for (let k = 0; k < 34; k++) { const a = (k / 34) * 6.283, rr = PR + 0.15 + 0.5 * hh(k, 51); if (Math.sin(a) < -0.6 && Math.abs(Math.cos(a)) < 0.35) continue; rockK(b, POND[0] + rr * Math.cos(a), 0.12, POND[2] + rr * Math.sin(a), 0.22 + 0.3 * hh(k, 52), k); }
-  for (let k = 0; k < 12; k++) { const a = 3.6 + 0.2 * k + (k > 5 ? 0.9 : 0), x = POND[0] + (PR - 0.2) * Math.cos(a), z = POND[2] + (PR - 0.2) * Math.sin(a); for (let j = 0; j < 4; j++) b.add(new THREE.ConeGeometry(0.03, 0.9 + 0.4 * hh(k + j, 4), 4).translate(0, 0.45, 0).rotateZ(0.16 * (j - 1.5)), C("#7e9a4c"), M4(x + 0.1 * j, 0, z, k)); }
+  for (let k = 0; k < 12; k++) { const a = 3.6 + 0.2 * k + (k > 5 ? 0.9 : 0), x = POND[0] + (PR - 0.2) * Math.cos(a), z = POND[2] + (PR - 0.2) * Math.sin(a); if (x > FISH[0] - 1.0 && x < FISH[0] + 3.6) continue; for (let j = 0; j < 4; j++) b.add(new THREE.ConeGeometry(0.03, 0.9 + 0.4 * hh(k + j, 4), 4).translate(0, 0.45, 0).rotateZ(0.16 * (j - 1.5)), C("#7e9a4c"), M4(x + 0.1 * j, 0, z, k)); }
   rockK(b, FISH[0], 0.16, FISH[2] - 0.02, 0.42, 1);
-  sub(s, "rod", (rb) => { rb.add(beamBetween(V(FISH[0] + 0.36, 0.72, FISH[2] + 0.12), V(FISH[0] + 1.25, 1.95, FISH[2] + 0.5), 0.018, 6), C("#7a4a24")); rb.add(beamBetween(V(FISH[0] + 1.25, 1.95, FISH[2] + 0.5), V(FISH[0] + 1.4, 0.1, FISH[2] + 1.3), 0.006, 4), C("#f4f4f0")); rb.add(new THREE.SphereGeometry(0.06, 10, 8).translate(FISH[0] + 1.4, 0.12, FISH[2] + 1.3), C("#e03a2a")); });
+  sub(s, "rod", (rb) => { rb.add(beamBetween(V(FISH[0] + 0.3, 0.5, FISH[2] + 0.12), V(FISH[0] + 1.25, 1.95, FISH[2] + 0.5), 0.018, 6), C("#7a4a24")); rb.add(beamBetween(V(FISH[0] + 1.25, 1.95, FISH[2] + 0.5), V(FISH[0] + 1.4, 0.1, FISH[2] + 1.3), 0.006, 4), C("#f4f4f0")); rb.add(new THREE.SphereGeometry(0.06, 10, 8).translate(FISH[0] + 1.4, 0.12, FISH[2] + 1.3), C("#e03a2a")); });
   grp(s, "truck", [0, 0, 0], 0, (tb) => pickup(tb));
 };
 const sheetK = (s: SetBuild, key: string, x: number, w: number, h: number, col: string) => {
@@ -367,9 +367,9 @@ const yard = (s: SetBuild) => {
   for (let k = 0; k < 90; k++) { const x = -46 + 92 * hh(k, 21), z = -15 - 26 * hh(k, 22); if (k % 3) oakK(b, x, z, 7 + 4 * hh(k, 23), k); else pineK(b, x, z, 9 + 5 * hh(k, 23), k); }
   for (let k = 0; k < 9; k++) ridge(b, -300 + 75 * k, -2, -190 - 60 * (k % 2), 110, 34 + 14 * (k % 2), 40, 0, ["#64809a", "#7892b0"][k % 2]);
   // power pole with the transformer, wires to the house and away
-  b.add(new THREE.CylinderGeometry(0.12, 0.17, 6.4, 10).translate(POLE[0], 3.2, POLE[2]), W_("poleY", "#6e4e36")); b.add(boxGeo(V(POLE[0] - 0.9, 5.7, POLE[2] - 0.06), V(POLE[0] + 0.9, 5.84, POLE[2] + 0.06)), W_("poleY", "#6e4e36"));
-  b.add(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 16).translate(POLE[0] - 0.36, 4.5, POLE[2] + 0.2), C("#9aa2a8")); b.add(new THREE.CylinderGeometry(0.32, 0.32, 0.06, 16).translate(POLE[0] - 0.36, 4.97, POLE[2] + 0.2), C("#7a8288"));
-  for (const dx of [-0.75, 0, 0.75]) { b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 8).translate(POLE[0] + dx, 5.92, POLE[2]), C("#3a7a6a")); for (let i = 0; i < 12; i++) { const f = (u: number) => V(POLE[0] + dx + 40 * u, 5.98 - 3 * u * (1 - u), POLE[2] - 1 * u); b.add(beamBetween(f(i / 12), f((i + 1) / 12), 0.015, 4), C("#1e1e22")); } }
+  b.add(new THREE.CylinderGeometry(0.12, 0.17, 5.4, 10).translate(POLE[0], 2.7, POLE[2]), W_("poleY", "#6e4e36")); b.add(boxGeo(V(POLE[0] - 0.9, 4.75, POLE[2] - 0.06), V(POLE[0] + 0.9, 4.89, POLE[2] + 0.06)), W_("poleY", "#6e4e36"));
+  b.add(new THREE.CylinderGeometry(0.3, 0.3, 0.9, 16).translate(POLE[0] - 0.36, 3.6, POLE[2] + 0.2), C("#9aa2a8")); b.add(new THREE.CylinderGeometry(0.32, 0.32, 0.06, 16).translate(POLE[0] - 0.36, 4.07, POLE[2] + 0.2), C("#7a8288"));
+  for (const dx of [-0.75, 0, 0.75]) { b.add(new THREE.CylinderGeometry(0.05, 0.05, 0.16, 8).translate(POLE[0] + dx, 4.97, POLE[2]), C("#3a7a6a")); for (let i = 0; i < 12; i++) { const f = (u: number) => V(POLE[0] + dx + 40 * u, 5.03 - 3 * u * (1 - u), POLE[2] - 1 * u); b.add(beamBetween(f(i / 12), f((i + 1) / 12), 0.015, 4), C("#1e1e22")); } }
   // laundry line
   for (const x of [LAU[0] - 1.9, LAU[0] + 2.2]) { b.add(new THREE.CylinderGeometry(0.06, 0.07, 2.1, 8).translate(x, 1.05, LAU[2] - 0.5), W_("lauP", "#7a5a3c")); b.add(boxGeo(V(x - 0.04, 1.84, LAU[2] - 0.85), V(x + 0.04, 1.92, LAU[2] - 0.15)), W_("lauP", "#7a5a3c")); }
   b.add(beamBetween(V(LAU[0] - 1.9, 1.88, LAU[2] - 0.5), V(LAU[0] + 2.2, 1.88, LAU[2] - 0.5), 0.012, 5), C("#e8e4da"));
@@ -382,11 +382,11 @@ const station = (s: SetBuild) => {
   b.add(plane(-5, 8, -2.5, 6, 2.4, 0), FL);
   const wall = (x0: number, x1: number, y0: number, y1: number) => b.add(new THREE.PlaneGeometry(x1 - x0, y1 - y0).translate((x0 + x1) / 2, (y0 + y1) / 2, -2.4), WP);
   const wx0 = 0.75, wx1 = 2.15, wy0 = 1.15, wy1 = 2.5;
-  wall(-5, wx0, 0, 3.2); wall(wx1, 3.4, 0, 3.2); wall(wx0, wx1, 0, wy0); wall(wx0, wx1, wy1, 3.2);
+  wall(-5, wx0, 0, 4.6); wall(wx1, 3.4, 0, 4.6); wall(wx0, wx1, 0, wy0); wall(wx0, wx1, wy1, 4.6);
   b.add(new THREE.PlaneGeometry(1.4, 1.35).translate(1.45, 1.82, -2.5), lam("stSky", () => ({ map: ctex("stSky", 512, 512, (g, r) => { const gr = g.createLinearGradient(0, 0, 0, 512); gr.addColorStop(0, "#4a5468"); gr.addColorStop(1, "#9aa4b0"); g.fillStyle = gr; g.fillRect(0, 0, 512, 512); for (let i = 0; i < 12; i++) blot(g, r() * 512, r() * 240, U2(r, 60, 140), "40,44,60", 0.4); for (let i = 0; i < 9; i++) { g.fillStyle = "#3a5240"; g.beginPath(); g.moveTo(i * 64 - 30, 512); g.lineTo(i * 64 + 20, 300 + 60 * r()); g.lineTo(i * 64 + 74, 512); g.fill(); } g.strokeStyle = "rgba(230,240,250,0.5)"; g.lineWidth = 2; for (let i = 0; i < 90; i++) { const x = r() * 512, y = r() * 512; g.beginPath(); g.moveTo(x, y); g.lineTo(x - 8, y + 34); g.stroke(); } }), emissive: "#3a4454", emissiveIntensity: 0.5 })));
   const TR = W_("stTrim", "#6a4028");
   for (const [x0, y0, x1, y1] of [[wx0 - 0.1, wy0 - 0.12, wx1 + 0.1, wy0], [wx0 - 0.1, wy1, wx1 + 0.1, wy1 + 0.1], [wx0 - 0.1, wy0, wx0, wy1], [wx1, wy0, wx1 + 0.1, wy1], [1.42, wy0, 1.48, wy1], [wx0, 1.8, wx1, 1.86]] as number[][]) b.add(boxGeo(V(x0, y0, -2.46), V(x1, y1, -2.34)), TR);
-  b.add(boxGeo(V(-5, 0, -2.4), V(3.4, 0.16, -2.34)), TR); b.add(boxGeo(V(-5, 3.1, -2.4), V(8, 3.3, 3)), W_("stBeam", "#5a3a24"));
+  b.add(boxGeo(V(-5, 0, -2.4), V(3.4, 0.16, -2.34)), TR); b.add(boxGeo(V(-5, 2.95, -2.4), V(8, 3.12, -2.2)), W_("stBeam", "#5a3a24"));
   b.add(new THREE.PlaneGeometry(0.95, 1.2).translate(-1.15, 1.85, -2.37), lam("mapSM", () => ({ map: mapTexK() })));
   // desk with radio, lamp and papers
   plankTable(b, DESK[0], DESK[2] + 0.35, 1.9, 0.8, DESK[1]);
@@ -395,7 +395,7 @@ const station = (s: SetBuild) => {
   // hat pegs
   b.add(boxGeo(V(-2.9, 1.75, -2.38), V(-1.9, 1.86, -2.32)), TR);
   // washroom corner: tiles, sink, tap, mirror, towel
-  b.add(new THREE.PlaneGeometry(4.6, 3.2).translate(5.7, 1.6, -2.4), lam("tileW", () => ({ map: rep(tileTex(), 5, 3.5) }))); b.add(boxGeo(V(3.3, 0, -2.4), V(3.46, 3.2, -1.2)), WP);
+  b.add(new THREE.PlaneGeometry(4.6, 4.6).translate(5.7, 2.3, -2.4), lam("tileW", () => ({ map: rep(tileTex(), 4, 4) }))); b.add(boxGeo(V(3.3, 0, -2.4), V(3.46, 4.6, -1.2)), WP);
   const Wt = lam("porc", () => ({ color: "#f4f2ea" })), Ch = lam("chrK", () => ({ color: "#c4ccd2" }));
   b.add(new THREE.CylinderGeometry(0.42, 0.26, 0.26, 24).scale(1.15, 1, 0.9).translate(SINK[0], SINK[1] - 0.13, SINK[2] - 0.1), Wt); b.add(new THREE.CylinderGeometry(0.34, 0.34, 0.02, 24).scale(1.15, 1, 0.9).translate(SINK[0], SINK[1] + 0.005, SINK[2] - 0.1), C("#b8c8c8"));
   b.add(new THREE.CylinderGeometry(0.1, 0.13, SINK[1] - 0.2, 14).translate(SINK[0], (SINK[1] - 0.2) / 2, SINK[2] - 0.1), Wt);
@@ -412,9 +412,9 @@ const ST = (id: number) => T0s(id), EN = (id: number) => SHOTS[id - 1].b / FPS;
 /** lightning strikes per shot: [time, strength 0..1] */
 const HITS: Record<number, () => [number, number][]> = {
   1: () => [[-0.02, 0.8], [0.42, 1], [1.2, 0.5]], 4: () => [[A(2, "window") - 0.12, 1]], 8: () => [[A(4, "got") - 0.1, 1]],
-  12: () => [[ST(12) + 0.1, 0.7], [A(6, "caught", 0) < 0 ? 0 : EN(12) - 0.75, 1]], 14: () => [[A(7, "hit") - 0.1, 1]], 21: () => [[A(10, "got") - 0.06, 1]],
+  12: () => [[ST(12) + 0.1, 0.7], [EN(12) - 0.75, 1]], 14: () => [[A(7, "hit") - 0.1, 1]], 21: () => [[A(10, "got") - 0.06, 1]],
   25: () => [[A(12, "flash") - 0.1, 0.35]], 28: () => [[A(13, "hit") - 0.1, 1]], 29: () => [[A(14, "hit") - 0.1, 1]], 31: () => [[A(15, "fishing") + 0.12, 1]],
-  37: () => [[TOTAL / FPS - 0.5, 0.6], [TOTAL / FPS - 0.14, 1]],
+  37: () => [[TOTAL / FPS - 0.5, 0.6], [TOTAL / FPS - 0.1, 1]],
 };
 const hits = (id: number) => HITS[id]?.() ?? [];
 /** whole-world flash 0..1: two flickers then a fade */
@@ -461,8 +461,8 @@ const bolt = (c: Ctx, h: number, p: V3, H = 9, sd = 0, w = 1) => {
   const u = c.t - h; if (u < 0 || u > 0.3 || (u > 0.1 && u < 0.14)) return;
   const v = u < 0.1 ? sd % 3 : (sd + 1) % 3;
   card(c, "bolt" + v, 400, 1620, (pen) => { const B = BOLTS[v]; pen.stroke(B, 44, "#7a5ad0"); pen.stroke(B, 30, "#ffe66a"); const br: P2[] = [B[4], [B[4][0] + (v % 2 ? -110 : 110), B[4][1] + 110], [B[4][0] + (v % 2 ? -90 : 90), B[4][1] + 230]]; pen.stroke(br, 24, "#7a5ad0"); pen.stroke(br, 14, "#ffe66a"); pen.stroke(B, 14, "#ffffff"); pen.stroke(br, 6, "#ffffff"); }, [p[0], p[1] + H / 2, p[2]], (H / 4) * w, H, { glow: 1.9 });
-  halo(c, [p[0], p[1] + 0.1, p[2] + 0.05], 3.4, 0.9, "255,244,190");
-  const k = q(clamp01(u / 0.3), 6); card(c, "bst" + k, 500, 500, (pen) => fxBurst(pen, 0.15 + 0.8 * k, "#fff3b0", 12, 60, 235), [p[0], p[1], p[2] + 0.06], 1.5, 1.5, { glow: 1.5 });
+  halo(c, [p[0], p[1] + 0.3, p[2] - 0.25], 3.4, 0.9, "255,244,190");
+  const k = q(clamp01(u / 0.3), 6); card(c, "bst" + k, 500, 500, (pen) => fxBurst(pen, 0.5 + 0.45 * k, "#fff3b0", 12, 60, 235), [p[0], p[1] + 0.12, p[2] - 0.12], 1.7, 1.7, { glow: 1.5 });
 };
 /** storm cloud card with a grumpy darkness */
 const cloudC = (c: Ctx, p: V3, w: number, i = 0) => card(c, "stormC", 900, 460, (pen) => { const E: [number, number, number, number][] = [[180, 290, 150, 110], [330, 210, 180, 150], [530, 190, 190, 150], [710, 280, 160, 120], [440, 320, 330, 100]]; for (const [x, y, a, b2] of E) pen.ell(x, y, a, b2, "#4a4e66", 16); for (const [x, y, a, b2] of E) pen.ell(x, y, a, b2, "#4a4e66", 0); for (const [x, y, a, b2] of E.slice(0, 4)) pen.ell(x - 18, y - 26, a * 0.72, b2 * 0.66, "#686e88", 0); }, [p[0], p[1] + 0.08 * Math.sin(c.t * 2 + i), p[2]], w, 0.51 * w);
@@ -488,9 +488,9 @@ const can = (c: Ctx, p: V3, w: number, big = false, rot = 0) => card(c, "can" + 
 const trout = (c: Ctx, p: V3, w: number, rot = 0) => { const k = q((c.t * 4) % 1, 4); card(c, "trout" + k, 600, 260, (pen) => { const f = 22 * Math.sin(k * 6.28); pen.poly([[90, 130], [20, 60 + f], [34, 130 + f * 0.5], [20, 206 + f]], "#b87a4a", 11); pen.poly([[84, 130], [200, 66], [380, 54], [530, 100], [576, 140], [530, 178], [380, 206], [200, 192]], "#a8925a", 12); pen.poly([[110, 138], [250, 170], [420, 178], [540, 160], [380, 204], [200, 190]], "#f0d8b0", 0); pen.stroke([[120, 130], [500, 124]], 12, "#e88a7a"); for (let i = 0; i < 12; i++) pen.dot(170 + 28 * i, 92 + 18 * (i % 2), 7, i % 3 ? "#5a4426" : "#c8402e"); pen.ell(512, 122, 17, 17, "#ffffff", 7); pen.dot(516, 124, 8); pen.poly([[300, 62], [350, 14], [390, 58]], "#8a6a3e", 10); }, p, w, 0.433 * w, { rot }); };
 const recDraw = (pen: Pen) => {
   pen.poly(rrect(14, 14, 786, 986, 10), "#8a5a2c", 14); pen.poly(rrect(52, 52, 748, 948, 4), "#f6ecd2", 8); pen.poly(rrect(78, 78, 722, 922, 4), null, 5);
-  txt(pen, "WORLD RECORD", 400, 170, 76, "#b02a20", "900", "center", "Georgia, serif"); txt(pen, "MOST LIGHTNING", 400, 290, 58, "#2a2026", "900", "center", "Georgia, serif"); txt(pen, "STRIKES SURVIVED", 400, 362, 58, "#2a2026", "900", "center", "Georgia, serif");
-  txt(pen, "7", 400, 580, 320, "#2a2026", "900", "center", "Georgia, serif"); txt(pen, "ROY C. SULLIVAN", 400, 790, 60, "#2a2026", "900", "center", "Georgia, serif");
-  pen.ell(630, 630, 62, 62, "#e8b840", 8); pen.ell(630, 630, 42, 42, "#f6d470", 4); txt(pen, "1st", 630, 634, 38, "#7a4a10");
+  txt(pen, "WORLD RECORD", 400, 170, 66, "#b02a20", "900", "center", "Georgia, serif"); txt(pen, "MOST LIGHTNING", 400, 290, 58, "#2a2026", "900", "center", "Georgia, serif"); txt(pen, "STRIKES SURVIVED", 400, 362, 58, "#2a2026", "900", "center", "Georgia, serif");
+  txt(pen, "7", 400, 520, 270, "#2a2026", "900", "center", "Georgia, serif"); txt(pen, "ROY C. SULLIVAN", 400, 715, 60, "#2a2026", "900", "center", "Georgia, serif");
+  pen.ell(630, 540, 62, 62, "#e8b840", 8); pen.ell(630, 540, 42, 42, "#f6d470", 4); txt(pen, "1st", 630, 544, 38, "#7a4a10");
 };
 const puffK = (c: Ctx, at0: number, p: V3, size = 0.5, life = 0.5) => { const u = (c.t - at0) / life; if (u < 0 || u >= 1) return; const k = q(u, 16); card(c, `puffD${k}`, 300, 300, (pen) => fxSmoke(pen, k, [166, 146, 116]), [p[0], p[1] + 0.3 * u, p[2]], size * (0.6 + u), size * (0.6 + u)); };
 /** a hat tumbling through the air */
@@ -509,10 +509,13 @@ const side = (c: Ctx, i: number, o: Outfit, key: string, p: V3, right: boolean, 
 /** x-ray frazzle: the instant of the hit, a black-and-white skeleton flicker */
 const zap = (c: Ctx, h: number, p: V3, scale = 1) => { const u = c.t - h; if (u < 0 || u > 0.34 || Math.floor(u * 15) % 2) return false; card(c, "xray", 420, 900, (pen) => { const g = pen.g; g.fillStyle = "#15101e"; const E = (x: number, y: number, a: number, b2: number) => { g.beginPath(); g.ellipse(x, y, a, b2, 0, 0, 6.3); g.fill(); }; E(210, 180, 150, 150); E(210, 470, 118, 170); const bar = (a: P2[], w: number, col: string) => pen.stroke(a, w, col); bar([[110, 400], [40, 250], [30, 160]], 40, "#15101e"); bar([[310, 400], [380, 250], [390, 160]], 40, "#15101e"); bar([[170, 600], [130, 860]], 44, "#15101e"); bar([[250, 600], [290, 860]], 44, "#15101e"); const Wc = "#fff8dc"; pen.ell(210, 170, 92, 92, Wc, 0); pen.poly(rrect(160, 226, 260, 282, 10), Wc, 0); g.fillStyle = "#15101e"; E(172, 170, 26, 30); E(248, 170, 26, 30); g.fillRect(204, 206, 12, 20); for (let k = 0; k < 4; k++) g.fillRect(176 + 20 * k, 250, 5, 30); bar([[210, 300], [210, 610]], 16, Wc); for (let k = 0; k < 5; k++) bar([[130 + 8 * k, 360 + 42 * k], [210, 346 + 42 * k], [290 - 8 * k, 360 + 42 * k]], 12, Wc); bar([[110, 400], [40, 250], [30, 160]], 13, Wc); bar([[310, 400], [380, 250], [390, 160]], 13, Wc); bar([[170, 610], [250, 610]], 22, Wc); bar([[176, 610], [130, 860]], 14, Wc); bar([[244, 610], [290, 860]], 14, Wc); }, [p[0], p[1] + 0.97 * scale, p[2] + 0.02], 0.91 * scale, 1.95 * scale, { glow: 1.2 }); return true; };
 
+/** bear drawn 0.78x inside the 600-wide card so the snout is not clipped */
+const bearIn = (p: Pen, o: BearOpts) => { p.g.save(); p.g.translate(24, 975 * 0.22); p.g.scale(0.78, 0.78); bearSide(p, o); p.g.restore(); };
+
 // ---------------- staging ----------------
 const R1: V3 = [0, 0, 0.3];
 /** driver seated in the truck (truck x) */
-const driver = (c: Ctx, x: number, fo: FrontOpts & Act, hat = true) => who(c, 3, hat ? ROYH : ROY, hat ? "royh" : "roy", [x - 0.02, 0.62, 0.42], { mode: "sit", ...fo }, 0.8, false);
+const driver = (c: Ctx, x: number, fo: FrontOpts & Act, hat = true) => who(c, 3, hat ? ROYH : ROY, hat ? "royh" : "roy", [x - 0.02, hat ? 0.88 : 0.95, 0.42], { mode: "sit", ...fo }, 0.8, false);
 const lines = (c: Ctx, p: V3, w: number) => { const k = Math.floor(c.t * 12) % 3; card(c, "spd" + k, 700, 300, (pen) => { for (let i = 0; i < 7; i++) { const y = 20 + 40 * i, x0 = 40 + 240 * hh(i + 9 * k, 3), L = 140 + 260 * hh(i + 9 * k, 4); pen.stroke([[x0, y], [x0 + L, y]], 7, "rgba(255,255,255,0.9)"); } }, p, w, 0.43 * w); };
 export const STAGE: Record<number, StageFn> = {
   // 1 hook: frame 0 = the bolt is already in him
@@ -522,31 +525,31 @@ export const STAGE: Record<number, StageFn> = {
   // 3 hair on fire: he smells it, then knows
   3: (c) => { const k = c.t > A(1, "hair") - 0.05; roy(c, R1, { expr: k ? "shock" : "smug", look: k ? 0 : 0.4, headTilt: k ? 5 * Math.sin(c.t * 14) : 0, prop: k ? "handsUp" : null }); hairFire(c, R1, 0.56, 1); halo(c, [0, 2.0, 0.2], 2.0, 0.5, "255,170,80"); },
   // 4 the truck; a tree takes the bolt and passes it on
-  4: (c) => { const x = truckX(c.t, 4)!, h = hits(4)[0][0], xh = truckX(h, 4)!; const u = c.t - h; if (!(u > 0 && u < 0.3 && zap(c, h, [x, 0.55, 0.45], 0.78))) driver(c, x, { expr: u > 0 ? "shock" : "whistle", look: 0.4 }); bolt(c, h, [xh + 0.45, 1.6, 0.9], 8, 1); rain(c, [x + 0.3, 1.9, 2.6], 3.6); if (u < 0) lines(c, [x - 2.6, 1.2, 1.2], 1.8); },
+  4: (c) => { const x = truckX(c.t, 4)!, h = hits(4)[0][0], xh = truckX(h, 4)!; const u = c.t - h; if (!(u > 0 && u < 0.3 && zap(c, h, [x, 0.5, 0.45], 0.78))) driver(c, x, { expr: u > 0 ? "shock" : "whistle", look: 0.4 }); bolt(c, h, [xh + 0.45, 1.6, 0.9], 8, 1); rain(c, [x + 0.3, 1.9, 2.6], 3.6); if (u < 0) lines(c, [x - 2.6, 1.2, 1.2], 1.8); },
   // 5 out cold at the wheel
-  5: (c) => { const x = truckX(c.t, 5)!; driver(c, x, { expr: "dazed", headTilt: 20 + 5 * Math.sin(c.t * 5), look: 0, dy: -0.04 }, false); fire(c, [x - 0.02 + 0.16, 1.9 + 0.02, 0.5], 0.0, 1); smk(c, [x + 0.2, 1.78, 1.0], 0.34, 3); for (let k = 0; k < 3; k++) { const a = c.t * 4 + 2.1 * k; card(c, "star", 120, 120, (pen) => fxBurst(pen, 0.3, "#ffe066", 5, 10, 52), [x + 0.1 + 0.4 * Math.cos(a), 1.82 + 0.07 * Math.sin(a), 0.99 + 0.12 * Math.sin(a)], 0.14, 0.14); } },
+  5: (c) => { const x = truckX(c.t, 5)!; driver(c, x, { expr: "dazed", headTilt: 20 + 5 * Math.sin(c.t * 5), look: 0, dy: -0.04 }, false); fire(c, [x - 0.02 + 0.16, 1.9 + 0.02, 0.5], 0.0, 1); smk(c, [x + 0.2, 1.78, 1.0], 0.34, 3); for (let k = 0; k < 3; k++) { const a = c.t * 4 + 2.1 * k; card(c, "star", 120, 120, (pen) => fxBurst(pen, 0.3, "#ffe066", 5, 10, 52), [x + 0.1 + 0.4 * Math.cos(a), 1.84 + 0.07 * Math.sin(a), 0.99 + 0.12 * Math.sin(a)], 0.14, 0.14); } },
   // 6 it rolls on toward the drop
   6: (c) => { const x = truckX(c.t, 6)!; driver(c, x, { expr: "dazed", headTilt: 20, dy: -0.04 }, false); for (let k = 0; k < 3; k++) puffK(c, ST(6) + 0.25 * k + 0.1, [truckX(ST(6) + 0.25 * k + 0.1, 6)! - 2.2, 0.1, 1.4], 0.6); },
   // 7 the edge: pebbles go over
   7: (c) => { const x = truckX(c.t, 7)!; driver(c, x, { expr: "dazed", headTilt: 16, dy: -0.04 }, false); for (let k = 0; k < 7; k++) { const v = c.t - ST(7) - 0.45 - 0.06 * k; if (v < 0) continue; card(c, "peb" + (k % 2), 100, 90, (pen) => pen.poly([[20, 60], [34, 20], [74, 18], [86, 56], [54, 78]], k % 2 ? "#9a8e80" : "#7a6e64", 8), [EDGE + 0.1 + 0.5 * v * (0.5 + hh(k, 3)), 0.1 - 4.9 * v * v + 0.8 * v, 0.2 + 1.5 * (hh(k, 4) - 0.5)], 0.13 + 0.1 * hh(k, 5), 0.12 + 0.1 * hh(k, 5), { rot: 6 * v }); } puffK(c, ST(7) + 0.5, [EDGE - 0.5, 0.15, 1.3], 0.9, 0.8); puffK(c, ST(7) + 0.56, [EDGE - 0.4, 0.15, 0.2], 0.8, 0.8); },
   // 8 the front yard: the transformer takes it, then his shoulder
-  8: (c) => { const h = hits(8)[0][0], u = c.t - h, p: V3 = [1.0, 0, -2.2]; bolt(c, h, [POLE[0] - 0.36, 4.9, POLE[2] + 0.4], 6, 2); if (u > 0.04 && u < 0.34) card(c, "arc" + Math.floor(u * 15) % 2, 600, 900, (pen) => { const v = Math.floor(u * 15) % 2, B: P2[] = [[560, 30], [430, 170 + 40 * v], [500, 260], [300, 420 - 40 * v], [370, 520], [180, 660], [230, 760], [40, 870]]; pen.stroke(B, 40, "#7a5ad0"); pen.stroke(B, 26, "#ffe66a"); pen.stroke(B, 12, "#ffffff"); }, [(POLE[0] - 0.36 + p[0]) / 2 + 0.1, 3.05, -2.6], 1.75, 3.4, { glow: 1.8 }); if (!(u > 0.05 && zap(c, h, p))) who(c, 3, ROYC, "royc", p, { expr: u > 0 ? "shock" : "smile", look: u > 0 ? 0 : -0.3, prop: u > 0 ? "handsUp" : "coffee", lean: u > 0 ? -0.12 : 0 }); rain(c, [1.2, 2.0, 0.0], 3); },
+  8: (c) => { const h = hits(8)[0][0], u = c.t - h, p: V3 = [1.0, 0, -2.2]; bolt(c, h, [POLE[0] - 0.36, 4.0, POLE[2] + 0.4], 6, 2); if (u > 0.04 && u < 0.34) card(c, "arc" + Math.floor(u * 15) % 2, 600, 900, (pen) => { const v = Math.floor(u * 15) % 2, B: P2[] = [[560, 30], [430, 170 + 40 * v], [500, 260], [300, 420 - 40 * v], [370, 520], [180, 660], [230, 760], [40, 870]]; pen.stroke(B, 40, "#7a5ad0"); pen.stroke(B, 26, "#ffe66a"); pen.stroke(B, 12, "#ffffff"); }, [(POLE[0] - 0.36 + p[0]) / 2 + 0.1, 2.65, -2.6], 1.75, 2.6, { glow: 1.8 }); if (!(u > 0.05 && zap(c, h, p))) who(c, 3, ROYC, "royc", p, { expr: u > 0 ? "shock" : "smile", look: u > 0 ? 0 : -0.3, prop: u > 0 ? "handsUp" : "coffee", lean: u > 0 ? -0.12 : 0 }); rain(c, [1.2, 2.0, 0.0], 3); },
   // 9 sat down hard on his own lawn
-  9: (c) => { const p: V3 = [0.8, 0, -2.2]; who(c, 3, ROYC, "royc", p, { mode: "sit", expr: "pained", look: -0.4, headTilt: -6 }); smk(c, [p[0] + 0.3, 0.75, p[2] + 0.1], 0.4, 4); for (let k = 0; k < 3; k++) { const v = (c.t * 1.6 + k / 3) % 1; card(c, "sprk", 120, 120, (pen) => fxBurst(pen, 0.3, "#ffe066", 6, 8, 54), [POLE[0] - 0.36 + 0.5 * (hh(k, 1) - 0.5), 4.4 - 1.6 * v * v, POLE[2] + 0.5], 0.22 * (1 - v), 0.22 * (1 - v), { glow: 1.5 }); } smk(c, [POLE[0] - 0.3, 5.0, POLE[2] + 0.3], 0.8, 5, 3, 1.2); },
+  9: (c) => { const p: V3 = [0.8, 0, -2.2]; who(c, 3, ROYC, "royc", p, { mode: "sit", expr: "pained", look: -0.4, headTilt: -6 }); smk(c, [p[0] + 0.3, 0.75, p[2] + 0.1], 0.4, 4); for (let k = 0; k < 3; k++) { const v = (c.t * 1.6 + k / 3) % 1; card(c, "sprk", 120, 120, (pen) => fxBurst(pen, 0.3, "#ffe066", 6, 8, 54), [POLE[0] - 0.36 + 0.5 * (hh(k, 1) - 0.5), 3.5 - 1.6 * v * v, POLE[2] + 0.5], 0.22 * (1 - v), 0.22 * (1 - v), { glow: 1.5 }); } smk(c, [POLE[0] - 0.3, 4.1, POLE[2] + 0.3], 0.8, 5, 3, 1.2); },
   // 10 (white flash) the ranger at the overlook
   10: (c) => { roy(c, [16.3, 0, -0.4], { expr: c.t > A(5, "virginia") ? "grin" : "smile", look: 0.1, prop: c.t > A(5, "ranger") - 0.1 ? "salute" : null }, true); },
   // 11 close: the record
-  11: (c) => { card(c, "rec", 800, 1000, recDraw, [-3.2, 1.62, -2.2], 1.02, 1.28); },
+  11: (c) => { card(c, "rec", 800, 1000, recDraw, [-3.2, 1.6, -2.2], 0.98, 1.23); },
   // 12 1942: the fire tower burns; he runs, the last one finds him
   12: (c) => { const u = c.t - ST(12), [h0, h1] = hits(12).map((x) => x[0]), T: V3 = [TOW[0], 8, TOW[2]]; bolt(c, h0, [T[0], 11.6, T[2] + 2], 9, 0); for (const [x, y, w, i] of [[-1.3, 9.0, 2.2, 1], [0.6, 9.2, 2.6, 2], [1.7, 8.4, 1.7, 3], [-0.3, 10.9, 2.0, 4], [-2.1, 8.2, 1.4, 5]] as number[][]) fire(c, [T[0] + x, y, T[2] + 2.6], w, i); smk(c, [T[0], 11.6, T[2] + 1.5], 4, 2, 4, 5); halo(c, [T[0], 9.5, T[2] + 2.8], 9, 0.5, "255,150,60"); const p: V3 = [TOW[0] + 0.6 + 0.55 * u, 0, -4.4 + 1.5 * Math.min(u, h1 - ST(12))]; bolt(c, h1, [p[0] + 0.2, 0.15, p[2] + 0.1], 9, 1); if (!(c.t > h1 && zap(c, h1, p))) roy(c, p, c.t > h1 ? { expr: "pained", prop: "handsUp", lean: 0.1 } : { mode: "march", phase: c.t * 3.2, lift: 90, expr: "shock" }, true); },
   // 13 close: the shoe with a hole
   13: (c) => { shoe(c, [TOW[0] + 1.6, 0.27, -2.2], 0.62, true); smk(c, [TOW[0] + 1.78, 0.36, -2.15], 0.22, 6, 4, 0.5); },
   // 14 indoors, safe, coffee; not safe
-  14: (c) => { const h = hits(14)[0][0], u = c.t - h, p: V3 = [0.1, 0, -1.35]; bolt(c, h, [p[0] + 0.1, 1.6, p[2] + 0.15], 5, 1); if (!(u > 0 && zap(c, h, p))) roy(c, p, { expr: u > 0 ? "shock" : "smug", look: u > 0 ? 0 : 0.5, prop: u > 0 ? "handsUp" : "coffee" }); if (u > 0.1) hairFire(c, p, 0.4 + 0.1 * clamp01(u), 2); },
+  14: (c) => { const h = hits(14)[0][0], u = c.t - h, p: V3 = [0.1, 0, -1.35]; bolt(c, h, [p[0] + 0.1, 1.6, p[2] + 0.15], 5, 1); if (!(u > 0 && zap(c, h, p))) roy(c, p, { expr: u > 0 ? "shock" : "smug", look: u > 0 ? 0 : 0.5, prop: u > 0 ? "handsUp" : "coffee" }); if (u > 0.33) hairFire(c, p, 0.5, 2); },
   // 15 he slaps at it, running for the washroom
   15: (c) => { const u = c.t - ST(15), p: V3 = [1.6 + 0.9 * u, 0, -0.9]; roy(c, p, { mode: "march", phase: c.t * 3, lift: 80, expr: "shock", headTilt: 6 * Math.sin(c.t * 13) }); hairFire(c, p, 0.58, 1); halo(c, [p[0], 2.0, p[2] - 0.1], 1.8, 0.5, "255,170,80"); },
   // 16 the head does not fit under the tap (bonk, bonk)
-  16: (c) => { const t0 = ST(16), bonk = Math.max(0, Math.sin((c.t - t0) * 7.2)), p: V3 = [SINK[0] - 0.86, 0, SINK[2] + 0.42]; roy(c, p, { expr: c.t > A(8, "under") ? "pained" : "nervous", tilt: 44 + 9 * bonk, look: 0.6 }); const a = ((44 + 9 * bonk) * Math.PI) / 180, hx = p[0] + 1.02 * Math.sin(a), hy = 0.66 + 1.02 * Math.cos(a); fire(c, [hx + 0.1, hy - 0.06, p[2] + 0.06], 0.5, 1); smk(c, [hx, hy + 0.5, p[2]], 0.4, 2); if (bonk > 0.93) card(c, "bk", 300, 300, (pen) => fxBurst(pen, 0.4, "#fff3b0", 8, 20, 130), [SINK[0] - 0.1, SINK[1] + 0.34, p[2] + 0.1], 0.5, 0.5); const d = (c.t * 1.3) % 1; card(c, "drop", 200, 300, (pen) => { pen.poly([[100, 30], [150, 190], [100, 260], [50, 190]], "#9ad4f4", 10); }, [SINK[0], SINK[1] + 0.16 - 0.16 * d * d, SINK[2] - 0.08], 0.045, 0.07); },
+  16: (c) => { const t0 = ST(16), bonk = Math.max(0, Math.sin((c.t - t0) * 7.2)), p: V3 = [SINK[0] - 1.22, 0, SINK[2] + 0.42], ro = 0.4 + 0.07 * bonk; roy(c, p, { expr: c.t > A(8, "under") ? "pained" : "nervous", tilt: 20, look: 0.6, lean: -ro }); const hp = (r2: number, dir: number): P2 => { const ax = 0.84 * Math.sin(0.35) + r2 * Math.sin(dir), ay = 0.66 + 0.84 * Math.cos(0.35) + r2 * Math.cos(dir); return [p[0] + ax * Math.cos(ro) + ay * Math.sin(ro), ay * Math.cos(ro) - ax * Math.sin(ro)]; }; const [hx, hy] = hp(0.2, 0.2); fire(c, [hx - 0.06, hy - 0.02, p[2] + 0.06], 0.5, 1); smk(c, [hx, hy + 0.5, p[2]], 0.4, 2); if (bonk > 0.9) card(c, "bk", 300, 300, (pen) => fxBurst(pen, 0.4, "#fff3b0", 8, 20, 130), [SINK[0] - 0.04, SINK[1] + 0.3, p[2] + 0.1], 0.42, 0.42); const d = (c.t * 1.3) % 1; card(c, "drop", 200, 300, (pen) => { pen.poly([[100, 30], [150, 190], [100, 260], [50, 190]], "#9ad4f4", 10); }, [SINK[0], SINK[1] + 0.16 - 0.16 * d * d, SINK[2] - 0.08], 0.045, 0.07); },
   // 17 a stroll with a can of water
   17: (c) => { const u = c.t - ST(17), x = -7.2 + 0.75 * u; const p: V3 = [x, 0, 0.5]; roy(c, p, { mode: "stroll", phase: c.t * 1.1, expr: "smug", look: 0.2 }, true); can(c, [x + 0.47, 0.6 + 0.02 * Math.sin(c.t * 14), 0.62], 0.4, false, 0.08 * Math.sin(c.t * 7)); },
   // 18 close: WATER (FOR HAIR)
@@ -562,11 +565,11 @@ export const STAGE: Record<number, StageFn> = {
   // 23 close: it lands; the bow is still tied
   23: (c) => { const u = c.t - ST(23), y = u < 0.25 ? 1.6 * (1 - u / 0.25) : 0.12 * Math.abs(Math.sin((u - 0.25) * 9)) * Math.exp(-5 * (u - 0.25)); shoe(c, [-10.2, 0.24 + y, 2.6], 0.6, false, u < 0.25 ? -0.5 * (1 - u / 0.25) : 0); smk(c, [-10.36, 0.5 + y, 2.55], 0.2, 2, 3, 0.5); puffK(c, ST(23) + 0.25, [-10.5, 0.08, 2.65], 0.4); puffK(c, ST(23) + 0.25, [-9.9, 0.08, 2.65], 0.4); },
   // 24 everyone edges away
-  24: (c) => { const u = c.t - ST(24), k = 0.75 * u; const px = -8; roy(c, [px, 0, 0.3], { mode: "stroll", phase: c.t * 1.0, expr: u > 0.8 ? "sad" : "smile", look: u > 0.8 ? 0.6 : 0 }, true); can(c, [px + 0.47, 0.6, 0.45], 0.4); ([[-0.75, -0.6], [0.95, -0.7], [-1.0, -1.6], [1.3, -1.7]] as P2[]).forEach(([dx, dz], i) => { const s2 = Math.sign(dx); who(c, 60 + i, FOLK(i), "fk" + i, [px + dx + s2 * k * (0.7 + 0.25 * (i % 2)), 0, dz - 0.35 * k], { mode: "march", phase: c.t * 2 + 0.3 * i, expr: i % 2 ? "shock" : "nervous", look: -s2 * 0.9 }); }); },
+  24: (c) => { const u = c.t - ST(24), k = 0.75 * u; const px = -8; roy(c, [px, 0, 0.3], { mode: "stroll", phase: c.t * 1.0, expr: u > 0.8 ? "sad" : "smile", look: u > 0.8 ? 0.6 : 0 }, true); can(c, [px + 0.47, 0.6, 0.45], 0.4); ([[-0.78, -0.5], [0.98, -0.6], [-0.5, -1.9], [0.75, -2.1]] as P2[]).forEach(([dx, dz], i) => { const s2 = Math.sign(dx); who(c, 60 + i, FOLK(i), "fk" + i, [px + dx + s2 * 0.45 * k * (0.7 + 0.25 * (i % 2)), 0, dz - 0.35 * k], { mode: "march", phase: c.t * 2 + 0.3 * i, expr: i % 2 ? "shock" : "nervous", look: -s2 * 0.9 }); }); },
   // 25 one far-off flash
-  25: (c) => { const h = hits(25)[0][0]; bolt(c, h, [150, 2, -34], 60, 0, 0.8); cloudC(c, [150, 66, -34], 90, 3); roy(c, [15.4, 0, 0.9], { expr: "smile", look: 0.5 }, true); who(c, 70, BOSS, "boss", [16.7, 0, -0.1], { expr: c.t > h ? "shock" : "smile_closed", look: c.t > h ? 0.6 : -0.5 }); },
+  25: (c) => { const h = hits(25)[0][0]; bolt(c, h, [104, -6, -86], 52, 0, 0.8); cloudC(c, [104, 52, -86], 64, 3); roy(c, [15.25, 0, 0.55], { expr: "smile", look: 0.5 }, true); who(c, 70, BOSS, "boss", [16.0, 0, 1.25], { expr: c.t > h ? "shock" : "smile_closed", look: c.t > h ? -0.3 : -0.8 }); },
   // 26 see you later
-  26: (c) => { const u = c.t - A(12, "later") + 0.15; roy(c, [15.2, 0, 0.5], { expr: c.t > A(12, "later") ? "sad" : "awe", look: 0.9 }, true); const x = 16.35 + (u > 0 ? 1.5 * u * u : 0); if (u > 0) side(c, 70, BOSS, "boss", [x, 0, 0.6], true, { phase: c.t * 3.2, expr: "nervous" }); else who(c, 70, BOSS, "boss", [x, 0, 0.6], { expr: "nervous", look: -0.6, wave: Math.sin(c.t * 14) }); sayB(c, A(12, "said") + 0.1, "I'LL SEE YOU LATER!", [15.85, 2.0, 0.75], 1.0, 4); },
+  26: (c) => { const u = c.t - A(12, "later") + 0.15; roy(c, [15.2, 0, 0.5], { expr: c.t > A(12, "later") ? "sad" : "awe", look: 0.9 }, true); const x = 16.35 + (u > 0 ? 1.5 * u * u : 0); if (u > 0) side(c, 70, BOSS, "boss", [x, 0, 0.6], true, { phase: c.t * 3.2, expr: "nervous" }); else who(c, 70, BOSS, "boss", [x, 0, 0.6], { expr: "nervous", look: -0.6, wave: Math.sin(c.t * 14) }); sayB(c, A(12, "said") + 0.1, "SEE YOU LATER!", [16.36, 2.05, 0.75], 1.15, 4); },
   // 27 strike six: the cloud follows
   27: (c) => { const u = c.t - ST(27), x = -24 + 2.6 * u; side(c, 3, ROYH, "royh", [x, 0, 0.3], true, { phase: c.t * 3.3, expr: "nervous" }); cloudC(c, [x - 0.5 + 0.2 * Math.sin(c.t * 3), 3.15, 0.2], 2.6, 4); rain(c, [x - 0.4, 1.7, 0.1], 1.4); lines(c, [x - 1.0, 1.0, 0.6], 0.9); for (let k = 0; k < 8; k++) puffK(c, ST(27) + 0.25 * k, [-24.3 + 2.6 * 0.25 * k, 0.08, 0.4], 0.4); },
   // 28 it hits him anyway
@@ -580,11 +583,11 @@ export const STAGE: Record<number, StageFn> = {
   // 32 the hair is still burning
   32: (c) => { roy(c, FISH, { mode: "sit", expr: "stern", look: 0, headTilt: 2 * Math.sin(c.t * 3) }); fire(c, [FISH[0], 1.12, FISH[2] + 0.05], 0.54, 1); smk(c, [FISH[0], 1.6, FISH[2]], 0.4, 2); halo(c, [FISH[0], 1.4, FISH[2] - 0.1], 1.6, 0.5, "255,170,80"); },
   // 33 a bear strolls in
-  33: (c) => { const u = c.t - ST(33), x = BEARX + 1.6 - 1.5 * easeOut(clamp01(u / 1.0)); roy(c, FISH, { mode: "sit", expr: "awe", look: 0.9 }); fire(c, [FISH[0], 1.12, FISH[2] + 0.05], 0.5, 1); const ph = q((c.t * 1.5) % 1, 12); beast(c, "bearw" + ph, (p) => bearSide(p, { mode: "walk", phase: ph, eye: "smug" }), x, FISH[2] + 0.1, 0.95, true); trout(c, [FISH[0] + 1.42, 0.5 + 0.05 * Math.sin(c.t * 9), FISH[2] + 1.0], 0.5, 1.3 + 0.2 * Math.sin(c.t * 10)); },
+  33: (c) => { const u = c.t - ST(33), x = BEARX + 1.6 - 1.5 * easeOut(clamp01(u / 0.6)); roy(c, FISH, { mode: "sit", expr: "awe", look: 0.9 }); fire(c, [FISH[0], 1.12, FISH[2] + 0.05], 0.5, 1); const ph = q((c.t * 1.5) % 1, 12); beast(c, "bearw" + ph, (p) => bearIn(p, { mode: "walk", phase: ph, eye: "smug" }), x, FISH[2] + 0.1, 1.22, true); trout(c, [FISH[0] + 1.42, 0.5 + 0.05 * Math.sin(c.t * 9), FISH[2] + 1.0], 0.5, 1.3 + 0.2 * Math.sin(c.t * 10)); },
   // 34 close: the trout changes hands
-  34: (c) => { const u = c.t - ST(34); beast(c, "bears" + (Math.floor(c.t * 4) % 2), (p) => bearSide(p, { mode: "stand", eye: Math.floor(c.t * 4) % 2 ? "happy" : "smug", mouth: "grin" }), BEARX + 0.1, FISH[2] + 0.1, 0.95, true); trout(c, [BEARX - 0.42, 0.66 + 0.1 * clamp01(u * 2) + 0.02 * Math.sin(c.t * 12), FISH[2] + 0.3], 0.62, 0.25 + 0.12 * Math.sin(c.t * 11)); },
+  34: (c) => { const u = c.t - ST(34); beast(c, "bears" + (Math.floor(c.t * 4) % 2), (p) => bearIn(p, { mode: "stand", eye: Math.floor(c.t * 4) % 2 ? "happy" : "smug", mouth: "grin" }), BEARX + 0.1, FISH[2] + 0.1, 1.22, true); trout(c, [BEARX - 0.4, 0.66 + 0.1 * clamp01(u * 2) + 0.02 * Math.sin(c.t * 12), FISH[2] + 0.3], 0.62, 0.25 + 0.12 * Math.sin(c.t * 11)); },
   // 35 the stick
-  35: (c) => { const h = A(17, "hit") - 0.02, u = c.t - h, k = u < -0.12 ? 0 : u < 0 ? (u + 0.12) / 0.12 : u < 0.35 ? 1 : 1 - 0.7 * clamp01((u - 0.35) / 0.3); const p: V3 = [FISH[0] + 0.15, 0.05, FISH[2] + 0.2]; const bk = clamp01(u / 0.5); roy(c, p, { expr: u > 0 ? "stern" : "stern", look: 0.6, prop: ["hammer", q(k, 8)], lean: u < 0 ? 0.08 : -0.12 * Math.exp(-3 * Math.max(0, u)) }); hairFire(c, p, 0.5, 1); beast(c, "bearh" + (u > 0), (pp) => bearSide(pp, { mode: "stand", eye: u > 0 ? "shock" : "smug", mouth: u > 0 ? "o" : "grin" }), BEARX + 0.05 + 0.35 * easeOut(bk), FISH[2] + 0.1, 0.95, true); if (u > 0 && u < 0.3) card(c, "bonk", 400, 400, (pen) => fxBurst(pen, 0.35, "#fff3b0", 11, 40, 185), [BEARX - 0.25, 1.62, FISH[2] + 0.3], 0.95, 0.95, { glow: 1.3 }); const v = Math.max(0, u); trout(c, [BEARX - 0.42 + (u > 0 ? -0.5 * v : 0), 0.76 + (u > 0 ? 2.6 * v - 4.5 * v * v : 0), FISH[2] + 0.4], 0.55, 0.25 + 7 * v); if (u > 0.1) for (let j = 0; j < 3; j++) { const a = c.t * 4 + 2.1 * j; card(c, "star", 120, 120, (pen) => fxBurst(pen, 0.3, "#ffe066", 5, 10, 52), [BEARX - 0.02 + 0.35 * Math.cos(a), 1.85 + 0.06 * Math.sin(a), FISH[2] + 0.25], 0.14, 0.14); } },
+  35: (c) => { const h = A(17, "hit") - 0.02, u = c.t - h, k = u < -0.12 ? 0 : u < 0 ? (u + 0.12) / 0.12 : u < 0.35 ? 1 : 1 - 0.7 * clamp01((u - 0.35) / 0.3); const p: V3 = [FISH[0] + 0.36, 0.06, FISH[2] + 0.5]; const bk = clamp01(u / 0.5); roy(c, p, { expr: u > 0 ? "stern" : "stern", look: 0.6, prop: ["hammer", q(k, 8)], lean: u < 0 ? 0.08 : -0.12 * Math.exp(-3 * Math.max(0, u)) }); hairFire(c, p, 0.5, 1); beast(c, "bearh" + (u > 0), (pp) => bearIn(pp, { mode: "stand", eye: u > 0 ? "shock" : "smug", mouth: u > 0 ? "o" : "grin" }), BEARX - 0.5 + 0.4 * easeOut(bk), FISH[2] + 0.1, 1.22, true); if (u > 0 && u < 0.3) card(c, "bonk", 400, 400, (pen) => fxBurst(pen, 0.5 + q(u, 10), "#fff3b0", 11, 40, 185), [BEARX - 0.62, 1.25, FISH[2] + 0.45], 1.1, 1.1, { glow: 1.3 }); const v = Math.max(0, u); trout(c, [BEARX - 0.95 + (u > 0 ? 0.3 * v : 0), 0.76 + (u > 0 ? 4.6 * v - 4.9 * v * v : 0), FISH[2] + 0.5 + 0.5 * v], 0.55, 0.25 + 7 * v); if (u > 0.1) for (let j = 0; j < 3; j++) { const a = c.t * 4 + 2.1 * j; card(c, "star", 120, 120, (pen) => fxBurst(pen, 0.3, "#ffe066", 5, 10, 52), [BEARX - 0.2 + 0.35 * Math.cos(a), 1.85 + 0.06 * Math.sin(a), FISH[2] + 0.25], 0.14, 0.14); } },
   // 36 the tally board: 22
   36: (c) => { void c; },
   // 37 final: Roy with the stick; the sky flickers (back to frame 0)

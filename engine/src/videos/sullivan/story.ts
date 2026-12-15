@@ -64,7 +64,7 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "park", () => at(9, "for")],               // 18 close: WATER (FOR HAIR)
   ["night", "park", () => lineStart(10)],            // 19 the cloud chases the truck
   ["night", "park", () => at(10, "stepped")],        // 20 he steps out to check
-  ["night", "park", () => at(10, "got")],            // 21 it got him
+  ["night", "park", () => at(10, "and")],            // 21 it got him
   ["night", "park", () => lineStart(11)],            // 22 the shoe flies
   ["night", "park", () => at(11, "laces")],          // 23 close: laces still tied
   ["day", "park", () => lineStart(12)],              // 24 people back away
