@@ -297,4 +297,7 @@ keep it to <= 3 flashes a second. `lean` rolls the whole card, so a bent-over po
 the bear is drawn at 0.78 inside its card (`bearIn`) for the same reason. Shade in lights.ts was warmed (the old one turned green trees teal).
 Thunder = wood drop + bone crack + low boom (`thunder()` in voice/sullivan/sullivan_sound.py). Music tracks can start with silence: set MUSIC_OFF.
 gen1.py seed 0 gave a full 72.7 s take of 203 words; tighten2 -> 69.5 s. Render 5.8 s/frame at SCALE 1.333 CONC 2. NEVER run two renders at once: OOM killed both.
-Buffer's YouTube limit looks like a ROLLING 24 h window (2 posts): USS Barb failed at 11:00:00 because the post of the day before went out at 11:00:22.
+Buffer's YouTube daily limit behaves like a ROLLING 24 h window per channel: a slot post at hh:00:00 fails ("daily posting limit reached") when the
+same slot's post of the day before went out a few seconds after hh:00:00. Barb failed at 11:00:00 and Sullivan at 19:00:00 (15 Dec); Sullivan went
+through on a retry at 19:12. A failed try may count too. So schedule YouTube 2-3 min AFTER the sentAt of yesterday's post in the same slot (16 Dec 19:00
+slot: not before 19:15), and check the post a few minutes after its time, not only when it is created.

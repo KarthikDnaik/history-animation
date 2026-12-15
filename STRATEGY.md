@@ -91,7 +91,7 @@ differs from RUNBOOK.md, this file wins.
 ## Results log (newest first; views/engaged%/avg% from Windsor 30-day window, IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
-| 12-15 | 19:00 | Roy Sullivan, 7 lightning strikes | (pending) | | | IG due 16 Dec 14:00 | E1 #5, 70.4 s. S1 7 words/2.2 s; 5-12 s = next events (strike two through the truck window, truck rolls to a cliff edge); name at 14.4 s, year at 19 s. New park/yard/station sets |
+| 12-15 | 19:00 (posted 19:12, Buffer limit) | Roy Sullivan, 7 lightning strikes | (pending) | | | IG due 16 Dec 14:00 | E1 #5, 70.4 s. S1 7 words/2.2 s; 5-12 s = next events (strike two through the truck window, truck rolls to a cliff edge); name at 14.4 s, year at 19 s. New park/yard/station sets |
 | 12-15 | 11:00 (YT NOT POSTED: Buffer daily-limit error, post 6b209af848a3319c550e3d6a) | USS Barb sank a train | (pending) | | | (pending) | E1 #4, 76.8 s. S1 6 words/2.8 s; 5-15 s = next events (8 sailors + 55 lb charge; 'walk to Siberia'), year line at 17.8 s. New coast/sub set |
 | 12-14 | 19:00 | 300 Champions (Sparta vs Argos) | (pending, Windsor lag) | | | IG due 15 Dec 14:00 | E1 #3: S1 9 words/3.1 s; S3 at 6.9 s is backstory ("wanted the same farmland") -> watch 9-16% |
 | 12-14 | 11:00 | Christmas Truce (WW1 football) | (pending, Windsor lag) | | | FAILED (Meta outage), repost | E1 #2: S1 9 words; S3 at 8.1 s is a date line ("Christmas Eve, nineteen fourteen") -> watch 11-20% |
