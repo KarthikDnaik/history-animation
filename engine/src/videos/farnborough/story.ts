@@ -87,7 +87,7 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "cabin", () => lineStart(17)],            // 41 close: the Victoria Cross
   ["day", "cabin", () => at(17, "refused")],        // 42 newspaper: the mystery VC
   ["day", "sea", () => lineStart(18)],              // 43 another ship, another torpedo
-  ["day", "sea", () => at(18, "he")],               // 44 Campbell waits for it
+  ["day", "sea", () => at(18, "ship")],               // 44 Campbell waits for it
   ["day", "sea", () => at(18, "again")],            // 45 the blast (flows into shot 1)
 ];
 export const SHOTS: ShotDef[] = DEF.map(([light, set, t0], i) => ({ id: i + 1, a: i === 0 ? 0 : cut(t0()), b: i === DEF.length - 1 ? TOTAL : cut(DEF[i + 1][2]()), light, set }));

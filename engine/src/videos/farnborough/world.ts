@@ -99,7 +99,8 @@ export class World {
       fx += x / n; fz += z / n;
     }
     const n = Math.hypot(fx, fz) || 1; fx /= n; fz /= n;
-    const az = THREE.MathUtils.degToRad(SUN_SHOT[this.id]?.az ?? L.az), el = THREE.MathUtils.degToRad(SUN_SHOT[this.id]?.el ?? L.el);
+    // SEA: the ship's near side (+z) must stay lit, so the sun swaps sides with the lens heading
+    const az = THREE.MathUtils.degToRad((SUN_SHOT[this.id]?.az ?? L.az) * (s.set === "sea" && fx < -0.12 && fz < 0.3 ? -1 : 1)), el = THREE.MathUtils.degToRad(SUN_SHOT[this.id]?.el ?? L.el);
     const hx = fx * Math.cos(az) - fz * Math.sin(az), hz = fz * Math.cos(az) + fx * Math.sin(az);
     return (this.sunV = new THREE.Vector3(hx * Math.cos(el), Math.sin(el), hz * Math.cos(el)).normalize());
   }

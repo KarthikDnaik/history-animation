@@ -372,7 +372,7 @@ const engineSet = (s: SetBuild) => {
   for (const x of [2.2, 2.75]) b.add(new THREE.CylinderGeometry(0.04, 0.04, 4.6, 8).translate(x, 2.3, -1.0), Bk); for (let y = 0.3; y < 4.5; y += 0.35) b.add(new THREE.CylinderGeometry(0.03, 0.03, 0.55, 6).rotateZ(Math.PI / 2).translate(2.475, y, -1.0), Bk);
   b.add(new THREE.CylinderGeometry(0.06, 0.06, 3.2, 10).translate(0.78, 3.3, 0), Br); b.add(new THREE.CylinderGeometry(0.06, 0.18, 0.28, 14, 1, true).rotateZ(0.5).translate(0.72, 1.72, 0), lam("brDS", () => ({ color: "#c09a48", side: THREE.DoubleSide })));
   b.add(new THREE.SphereGeometry(0.1, 12, 8).translate(-0.6, 3.5, 0.2), lam("bulbR", () => ({ color: "#fff0c0", emissive: "#ffb050", emissiveIntensity: 3 })));
-  const wt = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2).rotateX(-Math.PI / 2).translate(0, 0, 0.5), lam("engWater", () => ({ map: rep(seaTexK(), 1.1, 1.1) }))); wt.receiveShadow = true; s.root.add(wt); s.dyn.water = wt;
+  const wt = new THREE.Mesh(new THREE.PlaneGeometry(6.2, 6.2).rotateX(-Math.PI / 2).translate(0, 0, 0.5), lam("engWater", () => ({ map: rep(seaTexK(), 1.1, 1.1) }))); wt.receiveShadow = false; s.root.add(wt); s.dyn.water = wt;
   grp(s, "float", [0, 0, 0], 0, (fb) => { crate(fb, -0.95, -0.2, 0.9, 0.5, 0.4); fb.add(new THREE.CylinderGeometry(0.16, 0.13, 0.3, 14).rotateZ(1.2).translate(0.9, 0.06, 1.2), C("#9a9a90")); });
 };
 const cabinSet = (s: SetBuild) => {
@@ -393,7 +393,7 @@ export const BUILD: Record<SetId, (s: SetBuild) => void> = { sea: seaSet, engine
 // ---------------- dynamic objects per shot ----------------
 const T0s = (id: number) => SHOTS[id - 1].a / FPS;
 /** ship attitude per shot: [pitch (stern down +), sink] */
-const ATT = (id: number, t: number): [number, number] => { const u = t - T0s(id); if (id >= 43) return [0, 0]; if (id <= 2 || (id >= 9 && id <= 20)) return [0, 0]; if (id <= 8) return [0.035, -0.2]; if (id <= 25) return [0.03, -0.15]; if (id <= 33) return [0.05, -0.35]; if (id <= 35) return [0.115 + 0.006 * u, -0.75 - 0.05 * u]; return [0.1, -0.7]; };
+const ATT = (id: number, t: number): [number, number] => { const u = t - T0s(id); if (id >= 43) return [0, 0]; if (id <= 2 || (id >= 9 && id <= 20)) return [0, 0]; if (id <= 8) return [0.035, -0.2]; if (id <= 25) return [0.03, -0.15]; if (id <= 33) return [0.05, -0.35]; if (id <= 35) return [0.15 + 0.008 * u, -1.1 - 0.06 * u]; return id === 40 ? [0.02, 0.15] : [0.07, -0.5]; };
 const shipM = (id: number, t: number) => { const [p, y] = ATT(id, t); return { pitch: p + 0.006 * Math.sin(t * 0.9), y: y + 0.06 * Math.sin(t * 0.8), roll: 0.008 * Math.sin(t * 0.7 + 1) }; };
 /** ship-local point -> world */
 const SP = (c: Ctx, id: number, p: V3): V3 => { const m = shipM(id, c.t), s = Math.sin(m.pitch), k = Math.cos(m.pitch); return [p[0] * k - p[1] * s, p[0] * s + p[1] * k + m.y, p[2]]; };
@@ -401,8 +401,8 @@ const SP = (c: Ctx, id: number, p: V3): V3 => { const m = shipM(id, c.t), s = Ma
 export const SUBZ = 12.5;
 export const subPose = (t: number, id: number): { x: number; y: number; z: number; ry: number; pitch: number } | null => {
   const u = t - T0s(id);
-  if (id === 6) return { x: 3 - 1.2 * u, y: -1.6, z: 9.5, ry: 0, pitch: 0 };
-  if (id === 14 || id === 15) return { x: 0 - 1.6 * u, y: 0.05 * Math.sin(t), z: 60, ry: 0, pitch: 0 };
+  if (id === 6) return { x: 3 - 1.2 * u, y: -4.0, z: 9.5, ry: 0, pitch: 0 };
+  if (id === 14 || id === 15) return { x: id === 14 ? -1.6 * u : 0, y: 0.05 * Math.sin(t), z: 60, ry: 0, pitch: 0 };
   if (id === 28) return { x: 2, y: -3.6 + 3.6 * easeOut(u / 1.1), z: SUBZ, ry: 0, pitch: -0.12 * (1 - easeOut(u / 1.4)) };
   if (id >= 29 && id <= 32) return { x: 2, y: 0.04 * Math.sin(t * 1.1), z: SUBZ, ry: 0, pitch: 0 };
   if (id === 33) return { x: 2, y: -0.2 - 1.9 * easeIn(clamp01(u / 1.9)), z: SUBZ, ry: 0, pitch: 0.1 + 0.26 * clamp01(u / 1.6) };
@@ -411,7 +411,7 @@ export const subPose = (t: number, id: number): { x: number; y: number; z: numbe
 /** lifeboats (null = hidden) */
 const boatPose = (t: number, id: number): [V3, V3] | null => { const u = t - T0s(id); if (id === 3 || id === 4) return [[-1 + 0.35 * u, 0.02, 15 + 0.8 * u], [-7.5 + 0.35 * u, 0.02, 11.5 + 0.7 * u]]; if (id === 5 || id === 28) return [[-11, 0.02, 25], [-18, 0.02, 21]]; return null; };
 /** torpedo nose z per shot */
-const torpZ = (t: number, id: number): [number, number] | null => { const u = t - T0s(id); if (id === 19) return [HOLE[0], Math.max(6, 34 - 15 * u)]; if (id === 43) return [-11, 46 - 13 * u]; if (id === 44) return [-11, Math.max(7, 22 - 9 * u)]; return null; };
+const torpZ = (t: number, id: number): [number, number] | null => { const u = t - T0s(id); if (id === 19) return [HOLE[0], Math.max(6, 34 - 15 * u)]; if (id === 43) return [-11, 42 - 13 * u]; if (id === 44) return [-11, Math.max(7, 22 - 9 * u)]; return null; };
 export const DROP = () => at(13, "dropped") - 0.28;
 export const panelK2 = (t: number, id: number) => { // 0 = shut, 1 = hanging open
   const e = (u: number) => (u <= 0 ? 0 : u >= 1 ? 1 + 0.06 * Math.sin((u - 1) * 14) * Math.exp(-(u - 1) * 5) : u * u);
@@ -439,22 +439,22 @@ const waterY = (t: number, id: number) => { const u = t - T0s(id); return id ===
 // ---------------- 2D cards ----------------
 const glow = (c: Ctx, p: V3, w: number, a = 1, col = "255,214,140") => card(c, "glow" + col + q(a, 4), 256, 256, (pen) => { const g = pen.g, gr = g.createRadialGradient(128, 128, 0, 128, 128, 128); gr.addColorStop(0, `rgba(${col},${0.6 * a})`); gr.addColorStop(1, `rgba(${col},0)`); g.fillStyle = gr; g.fillRect(0, 0, 256, 256); }, p, w, w, { glow: 1 });
 const sweat = (c: Ctx, p: V3, sz = 1) => { const u = (c.t * 1.4) % 1; card(c, "drop", 200, 300, (pen) => { pen.poly([[100, 30], [150, 190], [100, 260], [50, 190]], "#9ad4f4", 10); pen.ell(85, 170, 12, 22, "#e8f6ff", 0); }, [p[0], p[1] - 0.12 * u * sz, p[2]], 0.08 * sz, 0.12 * sz); };
-const smokeAt = (c: Ctx, p: V3, w: number, i = 0, col = [70, 66, 74], dx = -2.5) => { for (let k = 0; k < 4; k++) { const u = (c.t * 0.3 + k / 4 + hh(i, 3)) % 1, kk = q(u, 12); card(c, `smkD${kk}${col[0]}`, 300, 300, (pen) => fxSmoke(pen, kk, col), [p[0] + dx * u, p[1] + 3 * u, p[2]], w * (0.6 + u), w * (0.6 + u)); } };
+const smokeAt = (c: Ctx, p: V3, w: number, i = 0, col = [70, 66, 74], dx = -2.5) => { for (let k = 0; k < 4; k++) { const u = (c.t * 0.3 + k / 4 + hh(i, 3)) % 1, kk = q(0.06 + 0.28 * u, 12); card(c, `smkD${kk}${col[0]}`, 300, 300, (pen) => fxSmoke(pen, kk, col), [p[0] + dx * u, p[1] + 3 * u, p[2]], w * (0.6 + u), w * (0.6 + u)); } };
 /** water column + fire of a torpedo hit at age a */
 const hit = (c: Ctx, a: number, o: V3, big = 1) => {
   if (a < 0) return;
-  if (a < 0.9) { const k = q(a / 0.9, 18); card(c, `boom${k}`, 800, 800, (pen) => fxBoom(pen, k), [o[0], o[1] + 1.2 * big, o[2] + 0.6], 7.5 * big, 7.5 * big, { glow: 1 }); }
+  if (a < 1.5) { const k = q(0.06 + 0.5 * a / 1.5 + (a > 1.1 ? (a - 1.1) : 0), 22); card(c, `boom${k}`, 800, 800, (pen) => fxBoom(pen, k), [o[0], o[1] + 1.2 * big, o[2] + 3.4], 7.5 * big, 7.5 * big, { glow: 1 }); }
   if (a < 0.2) glow(c, [o[0], o[1] + 1, o[2] + 1.5], 16 * big, 1 - a / 0.2, "255,236,190");
-  for (let i = 0; i < 12; i++) { const b2 = a - 0.035 * i; if (b2 < 0 || b2 > 2.4) continue; const H = (3.5 + 10 * hh(i, 8)) * big, v = b2 / 1.9, y = o[1] + H * 4 * v * (1 - v) * 0.95, k = q(Math.min(1, b2 / 2.4), 14); if (y < -1) continue; const w = (2.4 + 2.4 * b2) * big; card(c, `wtr${k}`, 300, 300, (pen) => fxSmoke(pen, k * 0.8, [232, 242, 246]), [o[0] + (hh(i, 5) - 0.5) * 4.2 * big * (0.5 + b2 * 0.5), y, o[2] + 0.9 + 0.5 * hh(i, 6)], w, w * 1.2); }
+  for (let i = 0; i < 12; i++) { const b2 = a - 0.035 * i; if (b2 < 0 || b2 > 2.4) continue; const H = (3.5 + 10 * hh(i, 8)) * big, v = b2 / 1.9, y = o[1] + H * 4 * v * (1 - v) * 0.95, k = q(Math.min(0.38, b2 / 2.4), 14); if (y < -1) continue; const w = (2.4 + 2.4 * b2) * big; card(c, `wtr${k}`, 300, 300, (pen) => fxSmoke(pen, k * 0.8, [232, 242, 246]), [o[0] + (hh(i, 5) - 0.5) * 4.2 * big * (0.5 + b2 * 0.5), y, o[2] + 3.6 + 0.5 * hh(i, 6)], w, w * 1.2); }
   for (let i = 0; i < 16; i++) { const ang = (i / 16) * Math.PI * 2, sp = 4 + 5 * hh(i, 9), y = o[1] + (6 + 9 * hh(i, 4)) * a - 6 * a * a; if (y < 0 || a > 2.4) continue; const wood = i % 3 === 0; card(c, wood ? "plnk" : "drp", 120, 120, (pen) => (wood ? pen.poly(rrect(10, 44, 110, 76, 6), "#8a5a32", 7) : pen.ell(60, 60, 34, 44, "#e8f4f8", 6)), [o[0] + Math.cos(ang) * sp * 0.8 * a, y, o[2] + 1.2 + Math.abs(Math.sin(ang)) * sp * 0.4 * a], (wood ? 0.8 : 0.34) * big, (wood ? 0.8 : 0.34) * big, { rot: a * (2 + i) }); }
 };
-const splashAt = (c: Ctx, at0: number, p: V3, w: number, life = 0.8) => { const u = (c.t - at0) / life; if (u < 0 || u >= 1) return; const k = q(u, 14); card(c, `wtr${k}`, 300, 300, (pen) => fxSmoke(pen, k * 0.8, [232, 242, 246]), [p[0], p[1] + 1.2 * w * 0.4 * Math.sin(Math.PI * u), p[2]], w * (0.6 + 0.6 * u), w * (0.7 + 0.6 * u)); };
+const splashAt = (c: Ctx, at0: number, p: V3, w: number, life = 0.8) => { const u = (c.t - at0) / life; if (u < 0 || u >= 1) return; const k = q(0.42 * u, 14); card(c, `wtr${k}`, 300, 300, (pen) => fxSmoke(pen, k * 0.8, [232, 242, 246]), [p[0], p[1] + 1.2 * w * 0.4 * Math.sin(Math.PI * u), p[2]], w * (0.6 + 0.6 * u), w * (0.7 + 0.6 * u)); };
 const shellHit = (c: Ctx, at0: number, p: V3, w: number) => { const a = c.t - at0; if (a < 0 || a > 0.7) return; const k = q(a / 0.7, 14); card(c, `boom${k}`, 800, 800, (pen) => fxBoom(pen, k), p, w, w, { glow: 1 }); };
-const muzzle = (c: Ctx, at0: number, p: V3, w: number) => { const a = c.t - at0; if (a < 0 || a > 0.6) return; if (a < 0.14) card(c, "mz" + q(a / 0.14, 3), 400, 400, (pen) => fxBurst(pen, 0.2 + a * 3, "#fff0a0", 10, 40, 180), p, w, w, { glow: 1 }); const k = q(a / 0.6, 10); card(c, `smkG${k}`, 300, 300, (pen) => fxSmoke(pen, k, [214, 206, 196]), [p[0], p[1] + 0.8 * a, p[2] + 0.5 * a], w * (0.7 + a), w * (0.7 + a)); };
+const muzzle = (c: Ctx, at0: number, p: V3, w: number) => { const a = c.t - at0; if (a < 0 || a > 0.6) return; if (a < 0.14) card(c, "mz" + q(a / 0.14, 3), 400, 400, (pen) => fxBurst(pen, 0.2 + a * 3, "#fff0a0", 10, 40, 180), p, w, w, { glow: 1 }); const k = q(0.06 + 0.3 * a / 0.6, 12); card(c, `smkG${k}`, 300, 300, (pen) => fxSmoke(pen, k, [214, 206, 196]), [p[0], p[1] + 0.8 * a, p[2] + 0.5 * a], w * (0.7 + a), w * (0.7 + a)); };
 /** the hole in the side (flat on the hull, ship-local HOLE) */
 const holeCard = (c: Ctx, id: number, w = 4.4) => { const p = SP(c, id, [HOLE[0], HOLE[1] + 0.25, HB + 0.04]); card(c, "holeF", 800, 600, (pen) => { const pts: P2[] = [], in2: P2[] = []; for (let k = 0; k < 22; k++) { const a = (k / 22) * Math.PI * 2, r = 0.72 + 0.28 * hh(k, 77); pts.push([400 + 350 * r * Math.cos(a), 300 + 260 * r * Math.sin(a)]); in2.push([400 + 290 * r * Math.cos(a), 300 + 205 * r * Math.sin(a)]); } pen.poly(pts, "#8a4a2c", 12); pen.poly(in2, "#120c10", 8); for (let k = 0; k < 11; k++) { const i = 2 * k, a = (i / 22) * Math.PI * 2; pen.poly([[400 + 360 * Math.cos(a - 0.09), 300 + 262 * Math.sin(a - 0.09)], [400 + 360 * Math.cos(a + 0.09), 300 + 262 * Math.sin(a + 0.09)], [400 + 225 * Math.cos(a), 300 + 160 * Math.sin(a)]], k % 2 ? "#5a5250" : "#6e4630", 7); } }, p, w, w * 0.75, { yaw: 0, rot: shipM(id, c.t).pitch }); };
 /** water pouring into the hole */
-const pour = (c: Ctx, id: number) => { const p = SP(c, id, [HOLE[0], 0.1, HB + 0.4]); for (let k = 0; k < 7; k++) { const u = (c.t * 1.6 + k / 7) % 1, kk = q(u, 8); card(c, `wtr${q(kk, 14)}`, 300, 300, (pen) => fxSmoke(pen, kk * 0.8, [232, 242, 246]), [p[0] - 1.6 + 0.53 * k, 0.1 + 0.55 * Math.sin(Math.PI * u), p[2] + 0.5 * (1 - u)], 0.9, 0.8); } };
+const pour = (c: Ctx, id: number) => { const p = SP(c, id, [HOLE[0], 0.1, HB + 0.4]); for (let k = 0; k < 7; k++) { const u = (c.t * 1.6 + k / 7) % 1, kk = q(0.42 * u, 14); card(c, `wtr${q(kk, 14)}`, 300, 300, (pen) => fxSmoke(pen, kk * 0.8, [232, 242, 246]), [p[0] - 1.6 + 0.53 * k, 0.1 + 0.55 * Math.sin(Math.PI * u), p[2] + 0.5 * (1 - u)], 0.9, 0.8); } };
 const bubbles = (c: Ctx, o: V3, w: number, n = 9) => { for (let k = 0; k < n; k++) { const u = (c.t * 1.3 + hh(k, 41)) % 1; card(c, "bub" + q(u, 5), 120, 120, (pen) => pen.ell(60, 60, 20 + 28 * q(u, 5), 20 + 28 * q(u, 5), "#e8f4f8", 6), [o[0] + (hh(k, 42) - 0.5) * w, o[1] + 0.15 + 0.4 * u, o[2] + (hh(k, 43) - 0.5) * 2], 0.5, 0.5); } };
 const thinkShip = (c: Ctx, at0: number, p: V3, w: number) => stay(c, at0, "thinkShip", 700, 560, (pen) => {
   for (const [x, y, r] of [[180, 190, 120], [350, 150, 140], [520, 190, 120], [250, 280, 120], [450, 280, 130]]) pen.ell(x, y, r, r * 0.86, "#ffffff", 12);
@@ -469,7 +469,7 @@ const vcCard = (c: Ctx, p: V3, w: number) => card(c, "vcross", 700, 1000, (pen) 
   pen.poly(rrect(210, 20, 490, 360, 8), "#8a2230", 12); for (let k = 0; k < 6; k++) { g.fillStyle = "rgba(255,220,200,0.10)"; g.fillRect(222 + 46 * k, 30, 14, 322); } pen.poly(rrect(170, 350, 530, 410, 12), "#8a5c34", 12); pen.ell(350, 440, 26, 30, null, 12);
   const arm: P2[] = []; const O = [350, 700]; for (let k = 0; k < 4; k++) { const a = (k * Math.PI) / 2; for (const [r, d] of [[78, -0.62], [262, -0.5], [262, 0.5], [78, 0.62]]) arm.push([O[0] + r * Math.cos(a + d), O[1] + r * Math.sin(a + d)]); } pen.poly(arm, "#a06a3c", 14); const a2 = arm.map(([x, y]) => [O[0] + (x - O[0]) * 0.86, O[1] + (y - O[1]) * 0.86] as P2); pen.poly(a2, null, 5); pen.ell(O[0], O[1], 78, 78, "#b98048", 8); pen.poly([[300, 730], [310, 670], [332, 700], [350, 655], [368, 700], [390, 670], [400, 730]], "#8a5c34", 7);
   pen.poly(rrect(170, 790, 530, 850, 10), "#b98048", 8); txt(pen, "FOR VALOUR", 350, 822, 46, "#3a2010", "900", "center", "Georgia, serif"); }, p, w, w / 0.7);
-const paperCard = (c: Ctx, p: V3, w: number, rot = 0) => card(c, "npaper", 900, 1100, (pen) => { const g = pen.g; pen.poly(rrect(20, 20, 880, 1080, 6), "#e8dfc6", 12); txt(pen, "THE EVENING PAPER", 450, 100, 70, "#1e1814", "900", "center", "Georgia, serif"); g.fillStyle = "#1e1814"; g.fillRect(60, 155, 780, 6); g.fillRect(60, 168, 780, 3); txt(pen, "THE MYSTERY", 450, 270, 118, "#1e1814", "900", "center", "Georgia, serif"); txt(pen, "V.C.", 450, 420, 190, "#b0202a", "900", "center", "Georgia, serif"); txt(pen, "NO DETAILS GIVEN", 450, 560, 78, "#1e1814", "900", "center", "Georgia, serif");
+const paperCard = (c: Ctx, p: V3, w: number, rot = 0) => card(c, "npaper", 900, 1100, (pen) => { const g = pen.g; pen.poly(rrect(20, 20, 880, 1080, 6), "#e8dfc6", 12); txt(pen, "THE EVENING PAPER", 450, 100, 70, "#1e1814", "900", "center", "Georgia, serif"); g.fillStyle = "#1e1814"; g.fillRect(60, 155, 780, 6); g.fillRect(60, 168, 780, 3); txt(pen, "THE MYSTERY", 450, 270, 102, "#1e1814", "900", "center", "Georgia, serif"); txt(pen, "V.C.", 450, 420, 190, "#b0202a", "900", "center", "Georgia, serif"); txt(pen, "NO DETAILS GIVEN", 450, 560, 78, "#1e1814", "900", "center", "Georgia, serif");
   g.fillStyle = "#b9ae92"; g.fillRect(70, 640, 360, 380); pen.poly(rrect(70, 640, 430, 1020, 4), null, 6); pen.ell(250, 790, 74, 84, "#8f866f", 6); pen.poly([[130, 1016], [160, 900], [340, 900], [370, 1016]], "#8f866f", 6); txt(pen, "?", 250, 792, 120, "#e8dfc6"); for (let k = 0; k < 9; k++) { g.fillStyle = "rgba(30,24,20,0.5)"; g.fillRect(470, 650 + 42 * k, 350 - 70 * hh(k, 5), 12); } }, p, w, w * 1.222, { rot });
 /** flat dark shape of the submerged U-boat (seen from above) */
 const shadowSub = (c: Ctx, x: number, z: number) => card(c, "subShade", 1000, 160, (pen) => { pen.ell(500, 80, 480, 58, "rgba(8,26,36,0.62)", 0); pen.ell(500, 80, 80, 34, "rgba(8,20,28,0.5)", 0); }, [x, 0.09, z], 27, 4.3, { flat: true });
@@ -489,15 +489,15 @@ const camp = (c: Ctx, p: V3, fo: FrontOpts & Act = {}) => who(c, 400, CAM, "camp
 const ST = (id: number) => T0s(id);
 /** everyone in a lifeboat, over-acting */
 const panic = (c: Ctx, b: V3, v0: number, calm = false) => { for (let k = 0; k < 5; k++) { const d = -1.9 + 0.95 * k, j = 0.09 * Math.abs(Math.sin(c.t * (5 + k * 0.4) + k * 1.3)); mer(c, v0 + k, [b[0] + d * Math.cos(0.25), b[1] + 0.02 + (calm ? 0 : j), b[2] - d * Math.sin(0.25) + (k % 2 ? 0.16 : -0.16)], { mode: "sit", expr: calm ? (["smug", "grin", "smug", "grin", "smile"] as const)[k] : (["shock", "pained", "shock", "shock", "awe"] as const)[k], look: calm ? 0 : 0.4 * Math.sin(c.t * 5 + k), prop: P(!calm && k % 2 === 0 ? "handsUp" : null), lean: 0.1 * Math.sin(c.t * 6 + k * 2) * (calm ? 0.2 : 1) }, 0.92); } };
-const gunCrew = (c: Ctx, id: number, gx: number, ex: FrontOpts["expr"][], sit = true, v0 = 10, look = 0) => { const L: [number, number][] = [[-1.2, 1.15], [1.15, 1.0], [-0.55, 0.55]]; ex.forEach((e, k) => { const [dx, z] = L[k], p = SP(c, id, [gx + dx, DY + (sit ? 0.02 : 0), z]); mer(c, v0 + k, p, { mode: sit ? "sit" : "stand", expr: e, look }, 0.95); }); };
+const gunCrew = (c: Ctx, id: number, gx: number, ex: FrontOpts["expr"][], sit = true, v0 = 10, look = 0) => { const L: [number, number][] = sit ? [[-0.72, 1.0], [0.76, 0.9], [-0.35, 1.75]] : [[-1.05, 1.15], [1.1, 1.0], [-0.5, 0.45]]; ex.forEach((e, k) => { const [dx, z] = L[k], p = SP(c, id, [gx + dx, DY + (sit ? 0.02 : 0), z]); mer(c, v0 + k, p, { mode: sit ? "sit" : "stand", expr: e, look }, 0.95); }); };
 
 // ---------------- staging ----------------
 const GUNT = () => { const a = at(13, "dropped") + 0.22, L: number[] = []; for (let k = 0; k < 14; k++) L.push(a + 0.3 * k); return L; };
 export const STAGE: Record<number, StageFn> = {
   // 1 hook: the blast is already climbing up the side
-  1: (c) => { hit(c, c.t + 0.22, [HOLE[0] + 8, 1.0, HB], 1.25); camp(c, SP(c, 1, [2.6, BY, 1.9]), { expr: "smug", look: 0 }); smokeAt(c, [-2.8, 11.5, 0], 2.4, 1); },
+  1: (c) => { hit(c, c.t + 0.16, [HOLE[0] + 8, 1.0, HB], 1.25); camp(c, SP(c, 1, [2.6, BY, 1.9]), { expr: "smug", look: 0 }); smokeAt(c, [-2.8, 11.5, 0], 2.4, 1); },
   // 2 on the bridge: Campbell does not even blink
-  2: (c) => { hit(c, c.t + 0.1, [-3.2, 4.0, -1.5], 0.8); camp(c, SP(c, 2, [2.5, BY, 1.9]), { expr: "smug", look: -0.2 }); for (let k = 0; k < 8; k++) { const u = (c.t * 1.5 + hh(k, 4)) % 1; card(c, "drp", 120, 120, (pen) => pen.ell(60, 60, 34, 44, "#e8f4f8", 6), [1 + 3.2 * hh(k, 5), BY + 3.2 - 3.2 * u, 2.2 + 0.6 * hh(k, 6)], 0.13, 0.17); } },
+  2: (c) => { hit(c, c.t - 0.35, [1.4, 5.0, -6], 1.0); camp(c, SP(c, 2, [2.5, BY, 1.9]), { expr: "smug", look: -0.2 }); for (let k = 0; k < 8; k++) { const u = (c.t * 1.5 + hh(k, 4)) % 1; card(c, "drp", 120, 120, (pen) => pen.ell(60, 60, 34, 44, "#e8f4f8", 6), [1 + 3.2 * hh(k, 5), BY + 3.2 - 3.2 * u, 2.2 + 0.6 * hh(k, 6)], 0.13, 0.17); } },
   // 3 the lifeboats, wailing
   3: (c) => { const b = boatPose(c.t, 3)!; panic(c, b[0], 0); panic(c, b[1], 3); holeCard(c, 3); smokeAt(c, SP(c, 3, [HOLE[0], 3, 3.5]), 3, 2); },
   // 4 close: it is all an act
@@ -525,9 +525,9 @@ export const STAGE: Record<number, StageFn> = {
   // 15 her captain knows what he likes
   15: (c) => { const s = subPose(c.t, 15)!; who(c, 600, GERC, "gerc", [s.x - 0.35, UBY + s.y, s.z + 0.2], { expr: "smug", look: 0.3 }); who(c, 601, GERS(1), "gers1", [s.x + 0.75, UBY + s.y, s.z], { expr: "nervous", look: -0.4 }); thinkShip(c, ST(15) + 0.12, [s.x + 0.35, UBY + s.y + 2.35, s.z + 0.4], 1.45); },
   // 16 the cabin: Campbell gives the order
-  16: (c) => { camp(c, [0.05, 0, -1.2], { expr: "stern", look: 0, prop: P("point") }); who(c, 410, OFFI(0), "of0", [-0.95, 0, 0.25], { expr: "neutral", look: 0.6 }); who(c, 411, OFFI(1), "of1", [1.0, 0, 0.25], { expr: "neutral", look: -0.6 }); },
+  16: (c) => { camp(c, [0.05, 0, -1.2], { expr: "stern", look: 0, prop: P("point") }); who(c, 410, OFFI(0), "of0", [-0.78, 0, -1.45], { expr: "awe", look: 0.6 }); who(c, 411, OFFI(1), "of1", [0.82, 0, -1.45], { expr: "neutral", look: -0.6 }); },
   // 17 the officers' faces
-  17: (c) => { who(c, 410, OFFI(0), "of0", [-0.62, 0, 0.35], { expr: "shock", look: 0.1 }); who(c, 411, OFFI(1), "of1", [0.12, 0, 0.1], { expr: "awe", look: 0 }); who(c, 412, OFFI(2), "of2", [0.85, 0, 0.35], { expr: "nervous", look: -0.2 }); sweat(c, [1.15, 1.75, 0.5], 1.3); },
+  17: (c) => { who(c, 410, OFFI(0), "of0", [-0.6, 0, 0.3], { expr: "shock", look: 0.1 }); who(c, 411, OFFI(1), "of1", [0.12, 0, 0.1], { expr: "awe", look: 0 }); who(c, 412, OFFI(2), "of2", [0.8, 0, 0.3], { expr: "nervous", look: -0.2 }); sweat(c, [1.15, 1.75, 0.5], 1.3); },
   // 18 close: the order book
   18: (c) => { void c; },
   // 19 the torpedo runs at the ship
@@ -537,25 +537,25 @@ export const STAGE: Record<number, StageFn> = {
   // 21 close: the hole
   21: (c) => { holeCard(c, 21); pour(c, 21); smokeAt(c, SP(c, 21, [HOLE[0], 2.6, 3.7]), 1.6, 2, [90, 84, 88], 0.6); },
   // 22 engine room: the chief at the voice pipe
-  22: (c) => { who(c, 500, CHIEF, "chief", [0.15, 0, 0], { expr: "nervous", look: 0.6 }); mer(c, 4, [-0.95, 0, -0.35], { expr: "shock", look: 0.2 }); leak(c, [-1.9, 3.2, -0.6]); leak(c, [1.7, 2.9, -0.6], 1); sayB(c, ST(22) + 0.3, "ER... SIR?", [0.1, 2.3, 0.3], 0.85, 4); },
+  22: (c) => { who(c, 500, CHIEF, "chief", [0.15, 0, 0], { expr: "nervous", look: 0.6 }); mer(c, 4, [-0.8, 0, -0.35], { expr: "shock", look: 0.2 }); leak(c, [-1.9, 3.2, -0.6]); leak(c, [1.7, 2.9, -0.6], 1); sayB(c, ST(22) + 0.3, "ER... SIR?", [0.1, 2.3, 0.3], 0.85, 4); },
   // 23 it is getting worse
-  23: (c) => { who(c, 500, CHIEF, "chief", [0.15, 0, 0], { expr: "shock", look: 0.1, prop: P("handsUp") }); mer(c, 4, [-0.95, 0, -0.35], { expr: "pained", look: 0.2 }); leak(c, [-1.9, 3.2, -0.6]); leak(c, [1.2, 3.0, -0.6], 1); leak(c, [-0.5, 3.3, -0.8], 2); },
+  23: (c) => { who(c, 500, CHIEF, "chief", [0.15, 0, 0], { expr: "shock", look: 0.1, prop: P("handsUp") }); mer(c, 4, [-0.72, 0, -0.35], { expr: "pained", look: 0.2 }); leak(c, [-1.9, 3.2, -0.6]); leak(c, [1.2, 3.0, -0.6], 1); leak(c, [-0.5, 3.3, -0.8], 2); },
   // 24 Campbell, flat behind the canvas, at the voice pipe
   24: (c) => { const p = SP(c, 24, [1.85, BY, 2.0]); camp(c, p, { mode: "sit", expr: "smug", look: -0.5 }); sayB(c, ST(24) + 0.3, "HANG ON.", [p[0] - 0.25, p[1] + 2.0, p[2] + 0.5], 0.95, 5); },
   // 25 up to his chin
-  25: (c) => { who(c, 500, CHIEF, "chief", [0.15, 0, 0], { expr: "sad", look: 0 }); leak(c, [-1.9, 3.2, -0.6]); leak(c, [1.2, 3.0, -0.6], 1); sayB(c, ST(25) + 0.1, "HIDE WHERE?", [0.2, 2.35, 0.3], 0.95, 3); },
+  25: (c) => { who(c, 500, CHIEF, "chief", [0.15, 0, 0], { expr: "sad", look: 0 }); leak(c, [-1.9, 3.2, -0.6]); leak(c, [1.2, 3.0, -0.6], 1); sayB(c, ST(25) + 0.1, "HIDE WHERE?", [0.3, 2.22, 0.2], 0.78, 3); },
   // 26 the gun crew wait: 9:45 ... 10:05
   26: (c) => { gunCrew(c, 26, GA, ["nervous", "stern", "nervous"], true, 10, 0.4 * Math.sin(c.t * 2)); clockCard(c, SP(c, 26, [GA + 0.1, DY + 2.0, 2.2]), 0.62); },
   // 27 Campbell peeks over the canvas
-  27: (c) => { const u = c.t - ST(27), p = SP(c, 27, [2.4, BY - 0.95 + 0.28 * smooth(u / 0.5), 2.5]); camp(c, p, { expr: "stern", look: 0.5 * Math.sin(c.t * 2.2) }); },
+  27: (c) => { const u = c.t - ST(27), p = SP(c, 27, [2.4, BY - 0.66 + 0.3 * smooth(u / 0.5), 2.5]); camp(c, p, { expr: "stern", look: 0.5 * Math.sin(c.t * 2.2) }); },
   // 28 the U-boat breaks the surface
   28: (c) => { for (let k = 0; k < 8; k++) splashAt(c, ST(28) + 0.05 + 0.09 * k, [2 - 10 + 2.8 * k, 0.3, SUBZ + 1.6], 3.6, 1.1); bubbles(c, [2, 0, SUBZ + 2], 16, 10); },
   // 29 her captain comes up for a look
-  29: (c) => { const u = c.t - ST(29), s = subPose(c.t, 29)!; who(c, 600, GERC, "gerc", [s.x - 0.2, UBY - 1.1 * (1 - easeOut(u / 0.4)) + s.y, s.z + 0.2], { expr: "smug", look: -0.2 }); who(c, 601, GERS(1), "gers1", [s.x + 0.9, UBY - 0.2 + s.y, s.z - 0.1], { expr: "grin", look: -0.4 }); },
+  29: (c) => { const u = c.t - ST(29), s = subPose(c.t, 29)!; who(c, 600, GERC, "gerc", [s.x - 0.2, UBY - 1.1 * (1 - easeOut(u / 0.4)) + s.y, s.z + 0.2], { expr: "smug", look: -0.2 }); who(c, 601, GERS(1), "gers1", [s.x + 0.78, UBY - 0.2 + s.y, s.z - 0.1], { expr: "grin", look: -0.4 }); },
   // 30 the walls drop
   30: (c) => { gunCrew(c, 30, GA, ["stern", "stern", "grin"], false); gunCrew(c, 30, GB, ["stern", "grin"], false, 14); camp(c, SP(c, 30, [2.6, BY, 1.9]), { expr: "stern", prop: P("point") }); GUNT().forEach((t0, k) => muzzle(c, t0, SP(c, 30, [k % 2 ? GA : GB, DY + 1.2, 3.9]), 2.0)); for (const gx of [GA, GB]) splashAt(c, DROP() + 0.34, [gx, 1.2, HB + 1.0], 1.4, 0.5); },
   // 31 her captain's face
-  31: (c) => { const s = subPose(c.t, 31)!; who(c, 600, GERC, "gerc", [s.x - 0.2, UBY + s.y, s.z + 0.2], { expr: "shock", look: 0, prop: P("handsUp") }); who(c, 601, GERS(1), "gers1", [s.x + 0.9, UBY + s.y, s.z - 0.1], { expr: "shock", look: 0.3 }); for (let k = 0; k < 5; k++) splashAt(c, ST(31) + 0.12 + 0.22 * k, [s.x - 4 + 2.1 * k, 0.6, s.z - 2.6], 3.4, 0.7); GUNT().forEach((t0, k) => muzzle(c, t0, SP(c, 31, [k % 2 ? GA : GB, DY + 1.2, 4.0]), 2.6)); },
+  31: (c) => { const s = subPose(c.t, 31)!; who(c, 600, GERC, "gerc", [s.x - 0.2, UBY + s.y, s.z + 0.2], { expr: "shock", look: 0, prop: P("handsUp") }); who(c, 601, GERS(1), "gers1", [s.x + 0.78, UBY + s.y, s.z - 0.1], { expr: "shock", look: 0.3 }); for (let k = 0; k < 5; k++) splashAt(c, ST(31) + 0.12 + 0.22 * k, [s.x - 4 + 2.1 * k, 0.6, s.z - 2.6], 3.4, 0.7); GUNT().forEach((t0, k) => muzzle(c, t0, SP(c, 31, [k % 2 ? GA : GB, DY + 1.2, 4.0]), 2.6)); },
   // 32 over the gunners' shoulders
   32: (c) => { const g0 = ST(32); gunCrew(c, 32, GA, ["stern", "grin"], false); for (let k = 0; k < 8; k++) { muzzle(c, g0 + 0.05 + 0.34 * k, SP(c, 32, [GA, DY + 1.25, 4.1]), 1.5); shellHit(c, g0 + 0.14 + 0.2 * k, [2 + 6 * hh(k, 3) - 1, 1.4 + 2 * hh(k, 4), SUBZ - 1.6], 4.6); } },
   // 33 she goes down
@@ -567,7 +567,7 @@ export const STAGE: Record<number, StageFn> = {
   // 36 the wireless
   36: (c) => { camp(c, [-0.35, 0, -1.3], { expr: "smug", look: 0.4, prop: P("point") }); who(c, 413, OFFI(1), "of1", [0.6, 0.02, 0.15], { mode: "sit", expr: "sad", look: 0.2 }, 1); for (let k = 0; k < 3; k++) { const u = (c.t * 1.4 + k / 3) % 1; card(c, "ring" + q(u, 8), 300, 300, (pen) => pen.arc(150, 150, 40 + 95 * q(u, 8), 40 + 95 * q(u, 8), 215, 325, 12, "#ffd23a"), [0.6, 1.75 + 0.25 * u, -0.6], 0.7, 0.7); } },
   // 37 close: the message
-  37: (c) => { telegram(c, ST(37), [0, 1.55, 0.2], 1.2, -0.03); },
+  37: (c) => { telegram(c, ST(37), [0, 1.66, 0.2], 1.0, -0.03); },
   // 38 the admiral reads it
   38: (c) => { who(c, 420, ADMI, "admi", [0, 0, -1.15], { expr: "shock", look: 0, prop: P("leaflet") }); who(c, 412, OFFI(2), "of2", [0.95, 0, -1.3], { expr: "sad", look: -0.5 }); },
   // 39 still afloat
@@ -577,7 +577,7 @@ export const STAGE: Record<number, StageFn> = {
   // 41 close: the Victoria Cross
   41: (c) => { vcCard(c, [0, 1.5 + 0.01 * Math.sin(c.t * 2), 0.2], 0.78); const u = (c.t * 0.9) % 1; if (u < 0.3) card(c, "spkv" + q(u / 0.3, 3), 400, 400, (pen) => fxBurst(pen, 0.2 + u, "#fff6d0", 8, 14, 120), [0.2, 1.42, 0.3], 0.4, 0.4, { glow: 1 }); },
   // 42 the press: the mystery VC
-  42: (c) => { const u = c.t - ST(42), k = 1 + 0.5 * Math.max(0, 1 - u / 0.16); paperCard(c, [0, 1.5, 0.2], 0.98 * k, 0.05 - 0.5 * Math.max(0, 1 - u / 0.16)); },
+  42: (c) => { const u = c.t - ST(42), k = 1 + 0.5 * Math.max(0, 1 - u / 0.16); paperCard(c, [0, 1.5, 0.2], 0.86 * k, 0.05 - 0.5 * Math.max(0, 1 - u / 0.16)); },
   // 43 another ship, another torpedo
   43: (c) => { const z = torpZ(c.t, 43)!; bubbles(c, [z[0], 0, z[1] + 4], 1.2, 10); smokeAt(c, [-2.8, 11.2, 0], 2.6, 1, [70, 66, 74], -7); camp(c, SP(c, 43, [1.4, BY, 2.2]), { expr: "smug" }); },
   // 44 he waits for it
