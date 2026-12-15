@@ -276,3 +276,14 @@ from frame FLASH+2 with `scripts/fix_flash_truce.py`. gen1.py (max_new_tokens 14
 tighten2.py (MAX 0.62, skips zero-length words) -> 70.3 s. Render 5.2-5.5 s/frame at SCALE 1.333 CONC 2 (703-frame chunks 61-64 min).
 Buffer upload_asset needed a connector permission this run; create_post with `assets: [{video: {url}}]` worked directly.
 **14 Dec 2026 (300 Champions, 19:00):** the code for this Short had been committed by an earlier run that never rendered it; gen1.py seed 0 reproduced the exact same take (74.8 s), so words.json timings matched. Fixed: WE WON / YOU RAN! speech bubbles at y ~2.0 overlapped the HEADER (lowered to y 1.7-1.9, scale 0.6). `npx tsx` hung (tried to download): compute shot frames in Python instead. Render 5.2-5.3 s/frame at SCALE 1.333 CONC 2 (748-frame chunks 65-67 min); `fill_bad_champions.py` (tiledet) filled 104-131 frames per chunk, every-frame grids clean; `fix_flash_champions.py` runs on the concatenated video (global frame numbers 908-910).
+**15 Dec 2026 (USS Barb, 11:00 military slot):** reusable in `src/videos/barb/sets.ts`: a coast set `coast` (railway on an embankment along x at z 0,
+rails y ~1.2, beach to the surf at z ~11, painted sea beyond, scrub + pine wood + cone mountains inland; a day-only Japanese coastal town `dyn.town`;
+USS Barb `barbSub()` (hull along x, bow -x, sail with recessed bridge at y 4 so the crew stands IN it, "220" on the sail, deck gun, rocket rack,
+waving US flag), rubber boats `boatK()` with seated crews `crew()`, a beached torpedo, a periscope, a 55 lb charge + rail switch, a steam loco
+`locoK()` (separate group so it can be thrown) + boxcar/passenger/mail cars `carK()`, and a wreck pile), a control room `subint` (curved hull
+walls, pipes, gauges, periscope, chart table), `periView()` periscope card, `blastK()` big explosion with a life param, `rocketFly()`.
+toon.ts: `hat: "dixie"` (US Navy white cap). Night light warmed off violet (lights.ts night lit [1.12,1.04,1.0], shade [0.24,0.25,0.34]).
+gen1.py (max_new_tokens 1400) seed 0 gave a full 79.4 s take of 192 words; tighten2 -> 76.8 s. Run words2 on tight.wav BEFORE voice.py
+(voice.py crashed on stale take timings). Render 4.8-5.6 s/frame at SCALE 1.333 CONC 2 (768-frame chunks 61-71 min). The container
+restarted between chunks: batch.sh skips finished chunks, just re-run it. Buffer: upload_asset needed a connector permission again;
+create_post with `assets: [{video: {url}}]` (no id) still works. fill_bad_barb.py filled 87-110 frames per chunk, grids clean.

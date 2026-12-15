@@ -61,14 +61,12 @@ differs from RUNBOOK.md, this file wins.
 ## Topic queue (vidIQ had no credits on 10 and 15 Dec: #2-#5 are classic, widely retold stories, not re-verified)
 1. [war] Gen. Terry Allen radioed the Germans "What are you waiting for? We've been ready since 4 pm" (El Guettar,
    1943), storythm 464K, 56x. Fact-check the exact wording. Hook: "He trolled Rommel's army over their own radio."
-2. [war] USS Barb, the submarine that sank a train (1945; crew went ashore and planted the charge), PolySoldier 369K.
-   Hook: "A submarine sank a train."
 3. [absurd] Roy Sullivan, the park ranger struck by lightning seven times (all documented). Hook: "Lightning hit the
    same man seven times."
 4. [war/absurd] Tsutomu Yamaguchi survived BOTH atomic bombs. Hook: "He survived the atomic bomb. Then he went home."
 5. [absurd] The Great Molasses Flood, Boston 1919: a 15-m wave of molasses moving ~50 km/h killed 21 people.
    Hook: "A wave of molasses killed 21 people in Boston." (Not in topics-done.md.)
-(Used: capybara 9 Dec, Christmas Truce + 300 Champions 14 Dec. Skip "wooden bombs on wooden planes": legend.)
+(Used: capybara 9 Dec, Christmas Truce + 300 Champions 14 Dec, USS Barb 15 Dec. Skip "wooden bombs on wooden planes": legend.)
 
 ## Experiment in progress
 - E1 (from 9 Dec): retention upgrade (proven topics + header/captions + real music + the opening rules above).
@@ -95,6 +93,7 @@ differs from RUNBOOK.md, this file wins.
 ## Results log (newest first; views/engaged%/avg% from Windsor 30-day window, IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| 12-15 | 11:00 | USS Barb sank a train | (pending) | | | (pending) | E1 #4, 76.8 s. S1 6 words/2.8 s; 5-15 s = next events (8 sailors + 55 lb charge; 'walk to Siberia'), year line at 17.8 s. New coast/sub set |
 | 12-14 | 19:00 | 300 Champions (Sparta vs Argos) | (pending, Windsor lag) | | | IG due 15 Dec 14:00 | E1 #3: S1 9 words/3.1 s; S3 at 6.9 s is backstory ("wanted the same farmland") -> watch 9-16% |
 | 12-14 | 11:00 | Christmas Truce (WW1 football) | (pending, Windsor lag) | | | FAILED (Meta outage), repost | E1 #2: S1 9 words; S3 at 8.1 s is a date line ("Christmas Eve, nineteen fourteen") -> watch 11-20% |
 | 12-10 to 12-13 | both | (nothing posted) | 0 | | | 0 | 8 slots missed: runs produced no commits 9 Dec 21:48 -> 13 Dec 16:14 UTC |
