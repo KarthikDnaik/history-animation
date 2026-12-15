@@ -48,3 +48,4 @@
 - The Battle of the 300 Champions (Thyrea, c. 546 BC: 2 Argives and 1 Spartan survive, both sides claim victory, fight anyway; Argives shave their heads) — 19:00 slot, 14 Dec 2026 (finished the claim left unmade on 9, 10 and 13 Dec)
 - The Christmas Truce (Western Front, 24-25 Dec 1914: carols, gifts and football in no-man's-land; generals banned it) — 11:00 slot, 14 Dec 2026 (finished the unfinished 10 and 13 Dec claims)
 - USS Barb, the submarine that sank a train (Karafuto, 23 July 1945; 8 sailors went ashore and buried a charge under the rails) — 11:00 slot, 15 Dec 2026 (S1 'An American submarine sank a train.' 6 words/2.8 s)
+- Roy Sullivan, the Shenandoah park ranger struck by lightning seven times (1942-1977) (in progress, 19:00 slot, 15 Dec 2026)
