@@ -4,110 +4,117 @@ The daily review task rewrites this file. Both Short runs (11:00 and 19:00 IST) 
 differs from RUNBOOK.md or the run's own prompt, this file wins.
 
 ## Current levers (what the next Shorts must do)
-### A. Ship every slot: work one day ahead (lever #1)
-10-13 Dec missed 8 slots, and on 15 Dec Barb never reached YouTube (Buffer limit). Two finished videos are sitting unposted.
-- **16 Dec, 11:00 run, FIRST ACTION (before any new video):**
-  1. YouTube: re-schedule the failed USS Barb post (Buffer 6b209af848a3319c550e3d6a) to today 11:03 IST with edit_post
-     (customScheduled). If it errors again, make a new post with the same video, title and text. Check it at ~11:06.
-  2. Instagram: re-schedule the failed Christmas Truce reel (Buffer 6b1f487d409ff95798a46cf0) to today 11:00 IST. With
-     Sullivan at 14:00 that makes 2 reels today: no third.
-  3. THEN make the new 11:00 Short and schedule it (YouTube + reel) for **17 Dec 11:00**, not today.
-- **From 17 Dec the 11:00 run always builds TOMORROW's 11:00 Short.** If today's 11:00 slot is empty, today's comes first.
-- 19:00 run: same day as now; its reel goes to tomorrow 14:00. Never more than 2 YouTube posts or 2 reels a day.
-- Buffer's YouTube limit is a rolling 24 h window: schedule 2-3 min after yesterday's sentAt in that slot (16 Dec evening:
-  19:15 IST, Sullivan went out at 19:12). Check the post AFTER its due time; retry a failed one the same day.
-- Reuse existing sets (engine/src/videos/*) when the story fits. Commit claim + script in the first 45 min; start the
-  render by T-4 h. Late beats never.
+### A. YouTube has ONE slot a day for us right now: 19:00. Spend it on the best finished video.
+Buffer refuses a third YouTube post in any rolling 24 h, counted over ALL YouTube channels in the account. Every success and
+failure since 15 Dec fits this (14 Dec does not; Buffer has not confirmed it). The marble channel uses one at ~14:10: never move,
+delete or displace it. So our 11:00 YouTube post fails and 19:00 works. Instagram is unaffected: still 2 reels a day.
+- **Test running today:** Farnborough is scheduled on YouTube 17 Dec 11:06 (Buffer 6b21fcbe5737ad86445ff892). Expected: error.
+  If it went OUT, the shared-limit theory is wrong: go back to 2 YouTube posts a day (11:0x and 19:1x) and write it here.
+- **YouTube order for the 19:00 slot, one a day:** 17 Dec = Farnborough (if 11:06 failed; edit_post the same post to 19:18) ->
+  18 Dec = the Short the 19:00 run makes on 17 Dec -> 19 Dec = Stamford Bridge -> then Barb (6b209af848a3319c550e3d6a) ->
+  then alternate absurd / war, newest first. Schedule 2-3 min after the previous day's sentAt in that slot.
+- **Before any YouTube post:** list_posts for BOTH YouTube channels (6b056f098541f09ecb880bf8, 6b0942f78541f09ecbbecb42), last
+  24 h. Already 2 sent = it will fail, so do not schedule. Only 0-1 sent, and the next marble post and 19:00 slot both still
+  fit = post the next video in the order above. Never more than 2 of ours a day. Check the post AFTER its due time.
+- **11:00 run:** builds TOMORROW's 11:00 reel (Instagram 11:00). Do NOT schedule it on YouTube: put it in the order above.
+- **19:00 run:** first make sure tonight's YouTube post (order above) is scheduled. Then build its new Short: reel tomorrow
+  14:00, YouTube tomorrow ~19:20 (the next run schedules it once tonight's post is out).
+- Reuse sets (engine/src/videos/*). Commit claim + script in the first 45 min; start the render by T-4 h.
 
 ### B. Topic
-- Take the next item in the Topic queue. 11:00 = military/war, 19:00 = absurd true story about people or institutions.
-- Favour ONE named person making ONE outrageous decision: that is the shape of the competitor hits below.
-- **No animal-hero / cute-animal / animal-in-war stories** (since 10 Dec; the 3 worst of the month are all animal-in-war).
-  An animal is OK only for an absurd human decision (capybara = fish) or mortal danger (Tsavo).
+- 11:00 = military/war, 19:00 = absurd true story about people or institutions. Take the next item in the Topic queue.
+- Favour ONE named person making ONE outrageous decision, or a result that sounds impossible (Champions).
+- **No animal-hero / cute-animal / animal-in-war stories.** An animal is OK only for an absurd human decision (capybara = fish)
+  or mortal danger (Tsavo).
 
-### C. Opening (the lever under test in E1)
+### C. Opening (the lever under test in E1; unchanged tonight)
 - Frame 0 = the peak action already moving; first caption word visible from frame 0; first spoken word within 0.3 s.
-- **Sentence 1 = one complete absurd claim, <= 9 words, <= 3.0 s.** ("The Church declared a giant rodent a fish.")
-- **NEW 16 Dec: sentence 2 (3-8 s) must add a NEW FACT or EVENT. The "Not a X. Not a Y. A Z." line is banned.**
-  Truce lost 22% of its audience (1.17 -> 0.91) during "Not a ceasefire. Not a treaty. A kickabout." It only repeats S1.
-  Good: Sullivan "And it kept setting his hair on fire."
-- **Sentences 3-4 (5-15 s) = proof or the next event.** No date, place, cause, backstory or description. Truce lost
-  another 21% (0.91 -> 0.72, 7.7-12 s) on "On Christmas Eve, nineteen fourteen, German soldiers lit candles..."; capybara
-  lost 29% on a description + "In Venezuela, Catholic monks had a problem." Backstory after ~17 s, in <= 1 clause.
-- **Pre-render check (mandatory):** print script lines 1-4 with their times from words.json. Rewrite any line with a year,
-  "in <place>", "Not a", "had a problem", "wanted", "it started", "back in", or a description. Paste it in the commit message.
+- **Sentence 1 = one complete absurd claim, <= 9 words, <= 3.0 s.**
+- **Sentence 2 (3-8 s) = a NEW EVENT.** Proof: Champions "Then they fought the whole war anyway." lost 14% of its viewers;
+  Truce "Not a ceasefire. Not a treaty. A kickabout." lost 24% over the same stretch. "Not a X" lines stay banned.
+- **Sentences 3-4 (5-15 s) = proof or the next event.** No date, place, cause, backstory or description before ~17 s. Cost:
+  Champions 22% on "Sparta and Argos wanted the same strip of farmland, so they made a deal"; Truce 26% on "On Christmas Eve,
+  nineteen fourteen..."; capybara 29%.
+- **Pre-render check (mandatory):** print script lines 1-4 with times from words.json. Rewrite any line with a year, "in <place>",
+  "Not a", "had a problem", "wanted", "it started", "back in", "made a deal", or a description. Paste it in the commit message.
 - No mid-video re-setups (Cat Drop, 38 s: 0.55 -> 0.47).
 
-### D. Unchanged
-- 65-80 s, 2-3 twists, end abruptly on the last twist, no CTA. HEADER (<= 8 words) + word-by-word captions.
-  Real music via voice/music/pick.py. Title concrete, modelled on the most-viewed videos on the topic.
+### D. Ending (clarifies the old "end on the last twist" rule; not a new experiment)
+- **Never say who won, who was caught or how it was settled until the LAST line.** Champions held 0.63 -> 0.55 from 37 s to 61 s,
+  then lost 19% at 62-65 s, right after "Sparta won." (59-62 s), with two more twists still to come. Those twists played to 0.44.
+- Order the last 20 s as: twist -> bigger twist -> outcome as the final words. If an extra fact is good, put it BEFORE the outcome.
+- Pre-render check: find the first line that settles the story. If anything follows it, reorder or cut.
 
-## What the data says (16 Dec, 02:00 IST)
-- Windsor YouTube has data only up to ~13:30 IST on 14 Dec (its days are US Pacific). So Truce shows its first ~2.5 h only:
-  359 views, 48% engaged, 56% viewed. Champions has no rows yet; Sullivan is hours old. Do not judge these yet.
-- **A Short's life is one day:** capybara got 1,210 of its 1,221 views on its first (Pacific) day, then 8, 2, 0, 1. The feed
-  test ends in hours and old Shorts earn nothing, so views = slots shipped x how well the first hours hold.
-- 94% of last-7-day views come from the Shorts feed (1,665 of 1,780); search 4%.
-- 30-day median (24 Shorts, 16 Nov-9 Dec): 1,088 views, 51% engaged. E1 baseline (28 Nov-8 Dec, 18 Shorts): 1,082 / 50%.
-  No Short beat 2x median (2,177), so there is no sibling order.
-- Top 3: Lawn chair 1,883 (62%), Smoky 1,583 (59%), Simon 1,332 (37%). Bottom 3: Pigeon 106, Cat Drop 251, Reckless 283
-  (44-49%), all animal-in-war opened on context. Engaged % alone does not buy views: Pickles had 61% and 512 views.
-- Where viewers drop: always seconds 4-15, then flat. Truce 1.39 (1%) -> 1.15 (6%) -> 0.76 (15%) -> 0.69 (20%) -> 0.48 (50%)
-  -> 0.40 (end). Capybara 1.58 -> 0.90 at 20% -> 0.59 at the end. Lawn chair 1.20 -> 0.82 at 20% -> 0.56 at 92%.
-- Instagram (donuts.empty): reels land at either 1,100-1,800 or under 230 views, and skip rate does not explain which (Garbo
-  23% skip = 181 views; Reckless 33% = 1,332). 15 Dec reels, under 18 h old: Champions 212 / 28.5%, Barb 130 / 37.5%.
+### E. Unchanged
+- 65-80 s, 2-3 twists, no CTA. HEADER (<= 8 words) + word-by-word captions. Real music via voice/music/pick.py. Title concrete,
+  modelled on the most-viewed videos on the topic.
 
-## Competitor scan (16 Dec; vidIQ has 0 credits until 6 Jan 2027, so this is from public vidIQ pages + web search)
-Squire Explains, history Shorts, its 48 uploads of 4 Nov-14 Dec: "How One Man Held a Bridge Against an Entire Army" 1.35M,
-"Who Really Won the Battle of the 300 Champions?" 881K, "The REAL Last Samurai Was French" 739K, "The Captain Who LET a
-Torpedo Hit His Ship" 664K, "How a Warship Disguised Itself as the Enemy" 560K, "The Fake Captain Who Took a Town" 317K.
-Shape: one person, one impossible decision, and a title that leaves the outcome open. Our 300 Champions is the same story,
-so it is a direct test of our packaging against theirs.
+## What the data says (17 Dec, 02:00 IST)
+- **300 Champions is our best Short since 20 Nov: 1,624 views, 57% engaged, 65% viewed** (+50% on the 1,082 baseline).
+  Sullivan 1,173 at ~29 h. Koepenick 1,127 in its first ~5 h, so it is still open. Truce is the weak one: 688, 49%, 57%.
+- E1 so far (5 on YouTube): median 1,173 views (+8%); median engaged 57% on the 3 with data (59, 49, 57) vs 50% baseline.
+- Curves: Champions 1.39 (1%) -> 1.15 (5%) -> 0.78 (15%) -> 0.74 (20%) -> 0.63 (50%) -> 0.55 (83%) -> 0.45 (86%) -> 0.41 (end).
+  Truce 1.41 -> 1.19 -> 0.76 -> 0.67 -> 0.50 -> 0.45 -> 0.45 -> 0.42. Lawn chair 1.20 -> 1.10 -> 0.91 -> 0.82 -> 0.61 -> 0.58.
+  The main loss is always seconds 4-15; Champions adds a second cliff at its outcome line.
+- 30-day median (25 Shorts with a real feed test, 17 Nov-14 Dec): 1,083 views, 51% engaged. 2x = 2,166: no Short reached it.
+- Top 3: Lawn chair 1,883 (62%), Champions 1,624 (57%), Smoky 1,583 (59%): the first line is a finished, impossible-sounding fact.
+  Bottom 3: Pigeon 106, Cat Drop 251, Reckless 283 (44-49%): animal-in-war, opened on context.
+- A Short's life is about one day, so views = slots shipped x how the first hours hold. Traffic sources came back empty from Windsor
+  tonight (last good reading: 94% Shorts feed, 4% search).
+- Instagram: Truce 1,452 / 29% skip (<21 h), Champions 351 / 28%, Barb 130 / 38%, Sullivan 132 / 25% (<18 h). Since 4 Dec no
+  day has had two reels above 400 views: on each two-reel day at least one stayed under 200. Skip rate does not explain it. Hypothesis
+  only (one good reel a day gets distributed): candidate test after E1, not a change now.
 
-## Topic queue (views are the competitor's; story identity is inferred from the title, so fact-check before scripting)
-1. [war, DONE, posts 17 Dec 11:00] **HMS Farnborough**, Gordon Campbell, 17 Feb 1917 (664K): he let a U-boat torpedo his ship on purpose,
-   a fake "panic party" rowed off, U-83 came in close, and he sank it. Won the VC. Reuse the barb sea + submarine sets.
-   Hook: "This captain let a torpedo hit his own ship."
-2. [absurd, 19:00, DONE, posted 16 Dec 19:15] **Captain of Koepenick**, Wilhelm Voigt, 1906 (317K): a broke shoemaker bought a second-hand
-   uniform, commandeered soldiers, arrested the mayor and took about 4,000 marks. Hook: "A shoemaker arrested the mayor
-   with a second-hand uniform." The Kaiser laughing is only "reported".
-3. [war, 11:00, NEXT] **The lone axeman of Stamford Bridge**, 1066 (1.35M): one Norwegian blocked the whole English army until he was
-   speared from under the bridge. Recorded in the Anglo-Saxon Chronicle; "killed 40" is unsourced, so say "reportedly" or
-   skip it. Reuse champions battlefield. Hook: "One man stopped an entire army on a bridge."
-4. [war] **Jules Brunet**, the French officer who fought for the shogun's side, 1868-69 (739K). Not fact-checked yet.
-5. [war] **Cap Trafalgar vs Carmania**, Sept 1914 (560K): a German liner disguised as a British one met a British liner.
-   Not fact-checked; the claim that each was disguised as the other is a known embellishment.
-Reserve: [absurd] Great Molasses Flood, Boston 1919; [war/absurd] Tsutomu Yamaguchi, survived both atomic bombs; [war] Terry
-Allen's taunt at El Guettar, ONLY without a quote: one source says his men dared the Germans to attack, but the "ready since
-4 pm" wording could not be confirmed. Skip "wooden bombs on wooden planes" (legend).
+## Competitor scan (from 16 Dec; NOT refreshed 17 Dec: vidIQ has 0 credits until 6 Jan 2027 and the public pages were refused)
+Squire Explains, history Shorts, 4 Nov-14 Dec: "How One Man Held a Bridge Against an Entire Army" 1.35M, "Who Really Won the
+Battle of the 300 Champions?" 881K, "The REAL Last Samurai Was French" 739K, "The Captain Who LET a Torpedo Hit His Ship" 664K,
+"How a Warship Disguised Itself as the Enemy" 560K, "The Fake Captain Who Took a Town" 317K. Shape: one person, one impossible
+decision, and a title that leaves the outcome OPEN. Same 300 Champions story: 881K for "Who Really Won...?", 1,624 for our
+title, which gives the answer away. (Channel size explains much of that gap, so treat it as a hint.)
+
+## Topic queue (views are the competitor's; fact-check before scripting)
+1. [war, 11:00, NEXT, for the 18 Dec reel] **The lone axeman of Stamford Bridge**, 1066 (1.35M). SOURCE CORRECTED 17 Dec: the story
+   is on a page added to Chronicle manuscript C in the late 12th century, and historians doubt it. It must be told as "the chronicle
+   says" at least once. Supported: he stood alone, an arrow failed, a man went under the bridge and stabbed him from below.
+   NOT supported: any number of kills (never say 40). Hook: "One man stopped an entire army on a bridge." Outcome last.
+2. [absurd, 19:00, NEXT, made 17 Dec] **Gregor MacGregor, the man who invented a country** (Poyais, 1822-23). Sibling of Koepenick (one
+   impostor, one outrageous lie). No view count found, so it is a bet, not a proven topic. Checked (history.com, History Today): he
+   sold land, printed Poyais banknotes, floated a 200,000-pound loan; about 250 settlers sailed and found jungle; about two thirds
+   died; he tried it again in France; never convicted. Sources DISAGREE on the first ship's port, the land price and the trials:
+   leave those out. Hook: "This man sold a country that didn't exist." Deaths are told straight, no jokes there.
+3. [war] **Jules Brunet**, the French officer who fought on the shogun's side, 1868-69 (739K). Not fact-checked yet.
+4. [war] **Cap Trafalgar vs Carmania**, Sept 1914 (560K): a German liner disguised as a British one met a British liner. Not
+   fact-checked; that each was disguised as the other is a known embellishment.
+5. [absurd] **Great Molasses Flood**, Boston 1919. Unproven, not fact-checked.
+Reserve: Tsutomu Yamaguchi, survived both atomic bombs; Terry Allen at El Guettar, ONLY without a quote. Skip "wooden bombs on
+wooden planes" (legend).
 
 ## Experiment in progress
 - E1 (from 9 Dec): retention upgrade (proven topics + header/captions + real music + the opening rules in C).
-  Baseline: median 1,082 views, 50% engaged. Shipped: capybara, Truce, Champions, Barb (YouTube due 16 Dec), Sullivan.
-  E1 #6 = the 16 Dec 19:00 Short. Judge in the review of 19 Dec: WIN = median engaged >= 60% OR median views > 1,500 OR
-  any Short > 5,000. LOSS = median engaged <= 50% and views <= baseline -> revert header/captions first, keep the opening.
-  Early read: capybara 1,221 views (+13%), 59% engaged, 79% viewed. Truce 48% engaged in its first hours. Undecided.
-- Next in line (after E1 is judged): length 45-55 s vs 65-80 s, keeping the E1 opening (also cuts render time ~30%).
+  Baseline: median 1,082 views, 50% engaged. On YouTube: capybara, Truce, Champions, Sullivan, Koepenick; #6 = tonight's 19:00 post.
+  Judge on 19 Dec: WIN = median engaged >= 60% OR median views > 1,500 OR any Short > 5,000. LOSS = median engaged <= 50% and
+  views <= baseline -> revert header/captions first, keep the opening. In between = keep it and start E2.
+  Reading tonight: 1,173 views / 57% engaged = better than baseline, not yet a win.
+- E2 (next): open-question titles ("Who Really Won...?") vs titles that give the answer, OR length 45-55 s vs 65-80 s. Pick one on 19 Dec.
 
 ## Rules for the review
 - Change ONE lever at a time. Keep a change for at least 4 Shorts unless it is clearly worse (>40% below baseline).
-- Data: Windsor `youtube` (views, engaged_views, average_view_percentage, retention curve via elapsed_video_time_ratio +
-  audience_watch_ratio + relative_retention_performance with a video filter; traffic_source) and Windsor `instagram`
-  (field `timestamp`, media_views, media_reel_skip_rate, media_reel_avg_watch_time). Windsor YouTube lags ~2 days.
-  KPIs: engaged/views, then IG skip rate, then avg % viewed, then views @48h.
+- Data: Buffer list_posts with includeMetrics gives FRESH YouTube views (matches Windsor within a few views on settled Shorts). Windsor
+  `youtube` lags ~2 days but is the only source for engaged_views, avg % viewed and the curve. Windsor `instagram`: timestamp,
+  media_views, media_reel_skip_rate, media_reel_avg_watch_time. KPIs: engaged/views, then IG skip, then avg % viewed, then views @48h.
 - If one Short beats the median by 2x, make the next Short in that slot a close sibling (topic type, hook shape, length).
 - Levers in order: (1) hook wording + first frame [E1], (2) topic mix, (3) length, (4) post times, (5) voice, (6) title.
-- Never: fake history, a different art style, a "send this to" CTA, > 2 YouTube posts/day, > 2 reels/day.
+- Never: fake history, a different art style, a "send this to" CTA, > 2 YouTube posts/day, > 2 reels/day, touching the marble channel.
 
-## Results log (newest first; views/engaged%/avg% from Windsor 30-day window, IG = views / 3-s skip)
+## Results log (newest first; views = Buffer 17 Dec or Windsor; engaged % / avg % = Windsor; IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
-| 12-16 | 19:00 (YT 19:15) | Captain of Koepenick, shoemaker arrests the mayor | (pending) | | | due 17 Dec 14:00 | E1 #6, 74.3 s. S1 9 words/3.1 s; S2 3.6 s = takes the cash, signs a receipt; S3 7.0 s = warrant? bayonets; S4 11.3 s = the soldiers were real; name 14.9 s, year 18.5 s. Model: Squire Explains 317K. New town hall/Berlin street/range/station/shop/prison/stage/cemetery sets |
-| 12-17 | 11:00 (scheduled 16 Dec, YT 11:06) | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #7 (first one made a day ahead), 74 s. S1 9 words/2.4 s; S2 2.9 s = the fake panic; S3 5.8 s = U-boat 10 yards away; S4 10.3 s = men hiding by the guns; name + year at 16-21 s. Model: Squire Explains 664K. New sea/Q-ship/engine-room/cabin sets |
-| 12-15 | 19:00 (posted 19:12, Buffer limit) | Roy Sullivan, 7 lightning strikes | (pending) | | | IG due 16 Dec 14:00 | E1 #5, 70.4 s. S1 7 words/2.2 s; 5-12 s = next events (strike two through the truck window, truck rolls to a cliff edge); name at 14.4 s, year at 19 s. New park/yard/station sets |
-| 12-15 | 11:00 (YT failed on Buffer limit; re-post 16 Dec 11:03) | USS Barb sank a train | (pending) | | | 130 / 37.5% (<18 h) | E1 #4, 76.8 s. S1 6 words/2.8 s; 5-15 s = next events (8 sailors + 55 lb charge; 'walk to Siberia'), year line at 17.8 s. New coast/sub set |
-| 12-14 | 19:00 | 300 Champions (Sparta vs Argos) | (pending, Windsor lag) | | | 212 / 28.5% (<18 h) | E1 #3: S1 9 words/3.1 s; S3 at 6.9 s is backstory ("wanted the same farmland") -> watch 9-16% |
-| 12-14 | 11:00 | Christmas Truce (WW1 football) | 359 (first ~2.5 h only) | 48 | 56 | FAILED (Meta outage), re-post 16 Dec 11:00 | E1 #2: S1 9 words; S3 at 8.1 s is a date line ("Christmas Eve, nineteen fourteen") -> watch 11-20% |
+| (YT tonight, see A) | reel 12-17 11:00 | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #6, 74 s. S1 2.4 s; S2 fake panic; S3 U-boat 10 yards away; year at 16-21 s. Model 664K |
+| 12-16 | 19:15 | Captain of Koepenick | 1,127 (~5 h) | | | due 17 Dec 14:00 | E1 #5, 74.3 s. WATCH 54-59 s: "turned him in. He got four years." settles the story with 3 lines left |
+| 12-15 | 19:12 | Roy Sullivan, 7 lightning strikes | 1,173 (~29 h) | | | 132 / 25% (<18 h) | E1 #4, 70.4 s. S2 "it kept setting his hair on fire"; episodic, bear twist last |
+| (not on YT) | reel 12-15 11:00 | USS Barb sank a train | (YT limit, failed twice) | | | 130 / 38% | 76.8 s. In the YouTube order, see A |
+| 12-14 | 19:00 | 300 Champions (Sparta vs Argos) | 1,624 | 57 | 65 | 351 / 28% | E1 #3, 74.8 s. Best since 20 Nov. -22% on the farmland line, -19% at "Sparta won." |
+| 12-14 | 11:00 | Christmas Truce (WW1 football) | 688 | 49 | 57 | 1,452 / 29% (<21 h) | E1 #2, 70.3 s. -24% on "Not a...", -26% on the date line; ending held |
 | 12-10 to 12-13 | both | (nothing posted) | 0 | | | 0 | 8 slots missed: runs produced no commits 9 Dec 21:48 -> 13 Dec 16:14 UTC |
 | 12-09 | 11:00 (posted 14:44) | Capybara declared a fish | 1,221 | 59 | 79 | 1,640 / 20% | E1 #1, 63 s. Sag 5-12 s on description + "In Venezuela... had a problem" |
 | 12-08 | 19:00 | Project Pigeon | 106 | 49 | 48 | 172 / 26% | animal-war, worst of month |
@@ -124,25 +131,14 @@ Allen's taunt at El Guettar, ONLY without a quote: one source says his men dared
 | 11-10 | 11:00 | Lal Bihari, declared dead | 2,638 | 67 | 70 | — | "The Indian government declared a man dead." |
 
 ## Decisions log
-- 2026-12-16 (night review): E1 kept, judged 19 Dec. Opening refined (same lever): "Not a X. Not a Y." second lines banned,
-  because Truce fell 1.17 -> 0.91 during that line, then 0.91 -> 0.72 on its date line. Operations: the 11:00 run now works a
-  day ahead, started by posting the two finished but unposted videos (Barb on YouTube, Truce on Instagram) on 16 Dec. Reason:
-  9 slots lost since 10 Dec, and a Short earns ~99% of its views on day one. Topic queue rebuilt from a competitor's
-  317K-1.35M Shorts; El Guettar moved to reserve (quote unconfirmed). Post times and triggers unchanged. No 2x Short.
-- 2026-12-15 (night review): E1 kept, judgement moved to E1 #6 (~17 Dec): only 3 of 6 shipped. Capybara, the first
-  E1 Short with data: 1,220 views (+13% vs 1,082 baseline), 59% engaged (+8 pts), 79% viewed, IG skip 19.6% (best).
-  Biggest problem is volume, not quality: 8 of 10 slots missed 10-13 Dec -> "ship every slot" is now lever #1, with
-  set reuse and a T-4 h render start. Opening rule refined (same lever): 5-15 s must be proof/next event, with a
-  mandatory pre-render check, because capybara lost 29% of viewers at 8-18% on a description + context line, and
-  both 14 Dec Shorts put a date/backstory line at 7-8 s. Truce IG reel failed (Meta outage): next free slot takes it,
-  before 24 Dec. Topic queue: Truce removed, Molasses Flood added. No 2x Short; post times and triggers unchanged.
-  vidIQ out of credits (no competitor scan); Windsor has no YT rows yet for the 14 Dec Shorts.
-- 2026-12-10 (night review): E1 kept (1 of 6 Shorts shipped; capybara IG skip 19.4% = best of 22 reels, YT pending).
-  Dropped animal-hero topics as a guardrail: Cat Drop 219 views (80% below the 1,082 baseline) makes 5 animal-hero
-  Shorts at 219-512 on YT and 6 reels at 17-206 on IG. Widened the opening rule: no date/place sentence anywhere;
-  curves for Itter (1.17 -> 0.54 at 5.5-12 s) and Cat Drop (1.05 -> 0.65 at 8-17 s) drop exactly on those lines.
-  9 Dec 19:00 Short was never made (usage limit) -> 10 Dec 19:00 run takes over 300 Champions. No 2x Short; post
-  times unchanged. vidIQ had no credits: queue topped up with 2 unverified classics (Sullivan, Yamaguchi).
-- 2026-12-09 (night review): E1 kept. Opening rule: sentence 1 <= 9 words / <= 3 s, no context sentence at 5-12 s.
-  2x-sibling order (Meat shower, Lal Bihari) -> 9 Dec 11:00 absurd non-war Short (capybara). Topic queue from vidIQ.
-- 2026-12-09: E1 started (retention upgrade). Windsor data: the swipe-away in the first seconds is the bottleneck.
+- 2026-12-17 (night review): E1 kept, judged 19 Dec (5 on YouTube: median 1,173 views vs 1,082; 57% engaged vs 50%). Opening lever
+  unchanged: Champions confirms it (event line -14%, backstory line -22%). Ending rule made explicit: outcome goes last, because
+  Champions lost 19% right after "Sparta won." (62-65 s). YouTube: plan for ONE post a day at 19:00, since Buffer's limit looks shared with
+  the marble channel (Barb failed again 16 Dec); order set to Farnborough, MacGregor, Stamford, Barb. Queue: Stamford Bridge sourcing
+  corrected, MacGregor added as Koepenick's sibling. Post times and triggers unchanged. No 2x Short. No new competitor data.
+- 2026-12-16: E1 kept. "Not a X. Not a Y." second lines banned (Truce). 11:00 run works a day ahead, because 9 slots were lost since
+  10 Dec. Topic queue rebuilt from a competitor's 317K-1.35M Shorts; El Guettar to reserve (quote unconfirmed).
+- 2026-12-15: E1 kept. "Ship every slot" became lever #1 (8 of 10 slots missed 10-13 Dec). 5-15 s must be proof/next event, with a
+  pre-render check (capybara lost 29% at 8-18% on description + context).
+- 2026-12-10: Animal-hero topics dropped (5 Shorts at 219-512 views, 6 reels at 17-206). No date/place sentence in the opening.
+- 2026-12-09: E1 started: the swipe-away in the first seconds is the bottleneck. Sentence 1 <= 9 words / <= 3 s.
