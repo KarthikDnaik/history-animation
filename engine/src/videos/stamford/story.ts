@@ -76,8 +76,8 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "br", () => at(13, "under")],            // 30 side view: axeman above, boat below
   ["day", "br", () => at(13, "found")],            // 31 he looks up: light through the gap
   ["day", "br", () => lineStart(14)],              // 32 the spear
-  ["day", "br", () => at(14, "straight")],         // 33 side view: up it goes
-  ["day", "br", () => at(14, "up", true) + 0.18],  // 34 the axe drops on the planks
+  ["day", "br", () => at(14, "spear", true) + 0.5],         // 33 side view: up it goes
+  ["day", "br", () => lineStart(15) - 0.62],  // 34 the axe drops on the planks
   ["day", "br", () => lineStart(15)],              // 35 the English pour across
   ["day", "br", () => at(15, "then")],             // 36 reinforcements running in mail
   ["day", "br", () => at(15, "so")],               // 37 they arrive half dead
@@ -87,8 +87,8 @@ const DEF: [Light, SetId, () => number][] = [
   ["golden", "br", () => at(16, "some")],          // 41 he is there... and pops out of existence
   ["day", "fleet", () => lineStart(17)],           // 42 three hundred ships come in
   ["day", "fleet", () => at(17, "come")],          // 43 a dragon prow, close
-  ["golden", "fleet", () => at(17, "twenty")],     // 44 twenty-four ships go home
-  ["golden", "fleet", () => atN(17, "take", 1)], // 45 the survivors look back
+  ["day", "fleet", () => at(17, "twenty")],     // 44 twenty-four ships go home
+  ["day", "fleet", () => atN(17, "take", 1)], // 45 the survivors look back
 ];
 export const SHOTS: ShotDef[] = DEF.map(([light, set, t0], i) => ({ id: i + 1, a: i === 0 ? 0 : cut(t0()), b: i === DEF.length - 1 ? TOTAL : cut(DEF[i + 1][2]()), light, set }));
 /** crossfades (frames) at time jumps */

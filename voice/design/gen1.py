@@ -7,6 +7,6 @@ _loc = glob.glob(os.path.expanduser("~/.cache/huggingface/hub/models--Qwen--Qwen
 m = Qwen3TTSModel.from_pretrained(os.path.dirname(_loc[0]), device_map="cpu", dtype=torch.bfloat16)
 seed = int(sys.argv[1]); torch.manual_seed(seed)
 with torch.inference_mode():
-    w, sr = m.generate_voice_design(text=TEXT, instruct=INS, language="English", max_new_tokens=800)
+    w, sr = m.generate_voice_design(text=TEXT, instruct=INS, language="English", max_new_tokens=1400)
 a = w[0].astype(np.float32); a, _ = librosa.effects.trim(a, top_db=40)
 os.makedirs("vd", exist_ok=True); sf.write(f"vd/take{seed}.wav", a, sr); print("done", seed, len(a) / sr, flush=True)

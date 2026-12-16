@@ -241,6 +241,7 @@ const boatS = (b: Batch) => {
   const W = lam("boatW", () => ({ map: rep(grainTex("boat", "#a87646"), 2, 1), side: THREE.DoubleSide })), T = WDD();
   b.add(new THREE.SphereGeometry(1, 26, 12, 0, Math.PI * 2, Math.PI / 2, Math.PI / 2).scale(1.35, 0.5, 0.62).translate(0, 0.36, 0), W);
   b.add(new THREE.TorusGeometry(1, 0.045, 8, 36).rotateX(Math.PI / 2).scale(1.37, 1, 0.64).translate(0, 0.36, 0), T);
+  b.add(new THREE.CylinderGeometry(1, 1, 0.03, 28).scale(1.2, 1, 0.54).translate(0, 0.1, 0), WDS());
   for (const x of [-0.6, 0.35]) b.add(boxGeo(V(x - 0.12, 0.22, -0.5), V(x + 0.12, 0.27, 0.5)), T);
 };
 const sailTex = (v: number) => ctex("sailS" + v, 512, 512, (g, r) => {
@@ -333,7 +334,7 @@ const ricSet = (s: SetBuild) => {
 const fleetSet = (s: SetBuild) => {
   const sea = new THREE.Mesh(new THREE.PlaneGeometry(2400, 2400).rotateX(-Math.PI / 2), lam("seaSM", () => ({ map: rep(seaTexS(), 150, 150) }))); sea.receiveShadow = true; s.root.add(sea); s.dyn.sea = sea;
   sub(s, "many", (b) => { let k = 0; for (let r = 0; r < 12; r++) { const n = 3 + r * 2, dx = 6.2 + 0.25 * r; for (let i = 0; i < n; i++) { const x = (i - (n - 1) / 2) * dx + 2.2 * (hh(k, 5) - 0.5), z = -14 * r - 4 * hh(k, 6); longship(b, M4(x, -0.1, z, -Math.PI / 2 + 0.12 * (hh(k, 7) - 0.5)), k, { lo: r > 1 }); k++; } } });
-  sub(s, "few", (b) => { for (let k = 0; k < 24; k++) { const r = Math.floor(k / 4), i = k % 4, x = (i - 1.5) * (4.4 + 1.15 * r) + 1.2 * (hh(k, 8) - 0.5), z = -16 * r - 4 * hh(k, 9); longship(b, M4(x, -0.1, z, Math.PI / 2 + 0.12 * (hh(k, 10) - 0.5)), k, { lo: r > 1, L: 9 }); } });
+  sub(s, "few", (b) => { for (let k = 0; k < 24; k++) { const r = Math.floor(k / 4), i = k % 4, x = (i - 1.5) * (3.5 + 1.3 * r) + 1.2 * (hh(k, 8) - 0.5), z = -16 * r - 4 * hh(k, 9); longship(b, M4(x, -0.1, z, Math.PI / 2 + 0.12 * (hh(k, 10) - 0.5)), k, { lo: r > 1, L: 7.5 }); } });
   grp(s, "near", [0, 0, 0], 0, (b) => longship(b, M4(0, 0, 0, 0), 0, {}));
 };
 // SCRIPTORIUM: stone cell, arched window, the chronicler's sloping desk at (0, 0.95, -0.5)
@@ -364,13 +365,13 @@ const T0s = (id: number) => SHOTS[id - 1].a / FPS;
 export const boatX = (t: number, id: number) => { const u = t - T0s(id); return id === 29 ? 7.4 - 1.1 * u : id === 30 ? 1.9 - 1.5 * easeOut(u / 1.1) : GAPX + 0.05; };
 export const POSE: Partial<Record<SetId, (s: SetBuild, t: number, id: number) => void>> = {
   br: (s, t, id) => {
-    const D = s.dyn; D.water.position.x = (t * 0.35) % 5.7; D.heap.visible = id === 25 || id === 39 || id === 27 || id === 41; D.axeDown.visible = id === 34 || id === 39;
+    const D = s.dyn; D.water.position.x = (t * 0.35) % 5.7; D.heap.visible = id === 25 || id === 41; D.axeDown.visible = id === 34 || id === 39;
     D.boat.visible = id >= 29 && id <= 33; D.boat.position.set(boatX(t, id), WY + 0.03 + 0.03 * Math.sin(t * 2.2), id === 29 ? 0.2 : 0.42); D.boat.rotation.x = 0.04 * Math.sin(t * 1.7); D.boat.rotation.y = id === 29 ? 0 : Math.PI / 2 * 0;
     if (id === 34) { const u = t - T0s(34), k = clamp01(u / 0.22); D.axeDown.position.y = 0.03 + 1.2 * (1 - k * k) + (k >= 1 ? 0.12 * Math.max(0, Math.sin((u - 0.22) * 14)) * Math.exp(-6 * (u - 0.22)) : 0); D.axeDown.rotation.z = 0.9 * (1 - k) + (k >= 1 ? 0.12 * Math.max(0, Math.sin((u - 0.22) * 14)) * Math.exp(-6 * (u - 0.22)) : 0); } else { D.axeDown.position.y = 0.03; D.axeDown.rotation.z = 0; }
   },
   fleet: (s, t, id) => { const D = s.dyn, u = t - T0s(id); D.many.visible = id === 42 || id === 43; D.few.visible = id === 44; D.near.visible = id === 43 || id === 45; D.sea.position.z = ((id <= 43 ? -1.4 : 1.2) * t) % 16; D.many.position.set(0, 0.12 * Math.sin(t * 1.3), (id === 43 ? -26 : 0) + 1.6 * u); D.few.position.set(0, 0.1 * Math.sin(t * 1.2), -1.3 * u);
     D.near.rotation.set(0, id === 43 ? -Math.PI / 2 + 0.55 : Math.PI / 2 + 0.25, 0.03 * Math.sin(t * 1.6)); D.near.position.set(id === 43 ? 0 : 0, 0.12 * Math.sin(t * 1.5), id === 43 ? 0.5 * u : -0.4 * u); },
-  scr: (s, t) => { const D = s.dyn; D.quill.position.set(-0.05 + 0.12 * Math.sin(t * 2.1), 0.9 + 0.012 * Math.abs(Math.sin(t * 11)), -0.28 + 0.01 * Math.sin(t * 13)); D.quill.rotation.z = 0.08 * Math.sin(t * 9); },
+  scr: (s, t, id) => { const D = s.dyn; if (id === 40) D.quill.position.set(0.04 + 0.05 * Math.sin(t * 2.4), 0.95 + 0.03 * Math.abs(Math.sin(t * 5)), -0.27); else D.quill.position.set(-0.05 + 0.12 * Math.sin(t * 2.1), 0.9 + 0.012 * Math.abs(Math.sin(t * 11)), -0.28 + 0.01 * Math.sin(t * 13)); D.quill.rotation.z = 0.08 * Math.sin(t * 9); },
 };
 
 // ---------------- 2D cards ----------------
@@ -413,7 +414,7 @@ const swingK = (t: number, t0: number) => { const u = t - t0; return u < 0 ? 0.5
 const eng = (c: Ctx, v: number, p: V3, fo: FrontOpts & Act = {}, sh = true, scale = 1) => { who(c, 100 + v, ENG(v), "e" + (v % 6), p, { prop: P("spear"), ...fo }, scale); if (sh) kite(c, v, off(c, p, -0.25 * scale, 0.78 * scale + (fo.dy ?? 0), 0.12), 0.5 * scale); };
 const vik = (c: Ctx, v: number, p: V3, fo: FrontOpts & Act = {}, sh = true, scale = 1, mail = false) => { who(c, 200 + v, mail ? VIKM(v) : VIK(v), (mail ? "vm" : "v") + (v % 60), p, fo, scale); if (sh) round(c, v, off(c, p, -0.26 * scale, 0.85 * scale + (fo.dy ?? 0), 0.12), 0.72 * scale); };
 /** a soldier knocked through the air: arc from p with velocity v, spinning */
-const fly = (c: Ctx, v: number, t0: number, p: V3, vel: V3, spin: number) => { const u = c.t - t0; if (u < 0) { eng(c, v, p, { expr: "shock", look: 0.2 }, false); return; } const y = p[1] + vel[1] * u - 4.9 * u * u, x = p[0] + vel[0] * u, z = p[2] + vel[2] * u; if (y < WY - 0.6) return; const pl = person(c.cam, { i: 100 + v, o: ENG(v), okey: "e" + (v % 6) } as Who, x, y, z, { side: false, mirror: false }, { blink: 0, expr: "shock", mode: "fall" }, {}, 1); pl.roll = spin * u; c.out.places.push(pl); kite(c, v, [x - vel[0] * 0.12 * u * 3, y + 1.5 + 0.6 * u, z + 0.1], 0.5, spin * 2.2 * u + 0.4); };
+const fly = (c: Ctx, v: number, t0: number, p: V3, vel: V3, spin: number) => { const u = c.t - t0; if (u < 0) { eng(c, v, p, { expr: "shock", look: 0.2 }, false); return; } const y = p[1] + vel[1] * u - 4.9 * u * u, x = p[0] + vel[0] * u, z = p[2] + vel[2] * u; if (y < WY - 0.6) return; const pl = person(c.cam, { i: 100 + v, o: ENG(v), okey: "e" + (v % 6) } as Who, x, y, z, { side: false, mirror: false }, { blink: 0, expr: "shock", mode: "fall" }, {}, 1); pl.roll = spin * u; c.out.places.push(pl); kite(c, v, [x + Math.sign(vel[0]) * (0.2 - 0.5 * u), y + 0.62 + 2.2 * u, z + 0.1], 0.46, spin * 2.2 * u + 0.4); };
 const splash = (c: Ctx, at0: number, p: V3, w: number) => { const u = (c.t - at0) / 0.7; if (u < 0 || u >= 1) return; const k = q(u, 14); card(c, `spl${k}`, 800, 800, (pen) => fxSplash(pen, k), [p[0], p[1] + 0.42 * w, p[2]], w, w); };
 const horse = (c: Ctx, x: number, z: number, tr: number, w = 2.4, v = 0) => { const k = q(tr, 4), h = w * 0.8; card(c, `hrs${k}${v % 2}`, 1800, 1440, (p) => {
   const g = p.g; g.save(); g.scale(3, 3); const COAT = v % 2 ? "#8a5232" : "#b89468", COAT2 = v % 2 ? "#6a3c24" : "#94724a", MANE = "#2a1a14", MUZ = v % 2 ? "#5a3424" : "#7a5a3c";
@@ -421,6 +422,7 @@ const horse = (c: Ctx, x: number, z: number, tr: number, w = 2.4, v = 0) => { co
   leg(405, 270, [4 + s, 58, 14 + 1.7 * s, 118 - 0.4 * Math.abs(s)], COAT2); leg(210, 270, [-4 - s, 58, -14 - 1.7 * s, 118 - 0.4 * Math.abs(s)], COAT2); p.stroke([[160, 205], [106, 206], [64, 236], [30, 240]], 30, MANE); p.ell(300, 232, 148, 64, COAT, 9); p.poly([[392, 210], [440, 118], [476, 96], [505, 118], [458, 250]], COAT, 9); p.poly([[462, 88], [548, 104], [584, 142], [574, 170], [506, 166], [466, 130]], COAT, 9); p.ell(562, 152, 24, 18, MUZ, 5); p.poly([[470, 82], [482, 48], [496, 86]], COAT, 7); p.poly([[486, 84], [504, 54], [512, 92]], COAT2, 6);
   for (let i = 0; i < 7; i++) { const t = i / 6; p.ell(448 - 58 * t, 92 + 108 * t, 18, 16, MANE, 5, 0, 360, 10); } p.band([[300, 170], [300, 296]], "#8a2e22", 60, 5, "butt"); p.ell(518, 116, 11, 12, INK, 0); p.ell(522, 113, 3.5, 3.5, "#ffffff", 0); p.stroke([[504, 104], [531, 103]], 4.5, INK); p.stroke([[548, 168], [574, 166]], 4, "#3a2018"); leg(385, 270, [8 + 0.8 * s, 60, 20 + 1.9 * s, 112 - 0.4 * Math.abs(s)], COAT); leg(230, 270, [-6 - 0.8 * s, 60, -16 - 1.9 * s, 112 - 0.4 * Math.abs(s)], COAT); g.restore();
 }, [x, 0.354 * h + 0.14 * Math.abs(tr), z], w, h); blob(c.out, x, 0, z, w * 0.5); };
+const steam = (c: Ctx, p: V3, w = 0.35) => { const u = (c.t * 1.6) % 1, kk = q(u, 12); card(c, `puff${kk}`, 300, 300, (pen) => fxPuff(pen, kk), [p[0], p[1] + 0.35 * u, p[2]], w * (0.6 + 0.6 * u), w * (0.6 + 0.6 * u)); };
 const raven = (c: Ctx, p: V3, w: number) => { const k = q((c.t * 1.2) % 1, 12); card(c, "rav" + k, 520, 420, (pen) => fxRaven(pen, k * 6.283), p, w, w * 0.81); };
 const pole = (c: Ctx, p: V3, h: number) => card(c, "poleS", 40, 900, (pen) => { pen.band([[20, 10], [20, 890]], "#7a4e2a", 16, 6, "round"); }, [p[0], p[1] + h / 2, p[2]], h * 40 / 900, h);
 const arrowC = (c: Ctx, p: V3, w: number, rot: number) => card(c, "arrS", 420, 80, (pen) => { pen.band([[20, 40], [340, 40]], "#d8b880", 9, 4, "round"); pen.poly([[330, 20], [408, 40], [330, 60]], "#9aa2aa", 6); for (const s of [-1, 1]) pen.poly([[16, 40], [60, 40 + s * 28], [104, 40 + s * 28], [70, 40]], "#f0e8d8", 5); }, p, w, w * 80 / 420, { rot });
@@ -436,11 +438,11 @@ const eyes = (c: Ctx) => sway(c.t, 3);
 // ---------------- staging ----------------
 export const STAGE: Record<number, StageFn> = {
   // 1 hook: frame 0 is mid-swing; two men leave the bridge
-  1: (c) => { crowdV(c, 9, -6.4, -9.5, 0.8); const u = c.t, k = u < 0.07 ? 0.8 : u < 0.75 ? 1 : u < 1.25 ? 1 - 0.5 * clamp01((u - 0.75) / 0.4) : swingK(u, 1.3); axeman(c, AX, k, { lean: k > 0.8 ? 0.08 : -0.05, expr: "stern" }, 1.12, u < 0.14 || (u > 1.3 && u < 1.44) ? 1 : 0); fly(c, 0, 0.0, [-0.75, 0.15, 1.1], [-2.0, 3.4, 0.3], 3.2); fly(c, 1, 0.0, [0.75, 0.2, 1.2], [2.1, 3.1, 0.3], -3.0); if (u > 1.2) fly(c, 2, 1.38, [-0.45, 0, 1.3], [-2.4, 3.6, 0.3], 3.4); impact(c, 0.0, [-0.5, 1.2, 1.4], 0.9); impact(c, 1.38, [-0.4, 1.1, 1.6], 0.9); dust(c, 5, -0.9, 0.9, 0.6, 1.2, 2, 0.6); },
+  1: (c) => { crowdV(c, 9, -6.4, -9.5, 0.8); const u = c.t, k = u < 0.07 ? 0.8 : u < 0.75 ? 1 : u < 1.25 ? 1 - 0.5 * clamp01((u - 0.75) / 0.4) : swingK(u, 1.3); axeman(c, AX, k, { lean: k > 0.8 ? 0.08 : -0.05, expr: "stern" }, 1.12, u < 0.14 || (u > 1.3 && u < 1.44) ? 1 : 0); fly(c, 0, 0.0, [-0.72, 0.1, 1.1], [-0.75, 3.3, 0.3], 2.0); fly(c, 1, 0.0, [0.72, 0.15, 1.2], [0.8, 3.0, 0.3], -1.9); if (u > 1.2) fly(c, 2, 1.38, [-0.45, 0, 1.3], [-2.4, 3.6, 0.3], 3.4); impact(c, 0.0, [-0.28, 0.85, 1.4], 0.9); impact(c, 1.38, [-0.4, 1.1, 1.6], 0.9); dust(c, 5, -0.9, 0.9, 0.6, 1.2, 2, 0.6); },
   // 2 the whole English army stopped dead at the bridge end
   2: (c) => { armyE(c, 0, 5.0, 5, 6, (k) => ({ expr: ["shock", "nervous", "shock", "nervous", "stern"][k % 5], look: 0.15 * ((k % 5) - 2), dy: 0.02 * Math.sin(c.t * 9 + k) })); sweat(c, [0.28, 1.8, 4.8]); sweat(c, [-1.05, 1.82, 4.8]); },
   // 3 the archer
-  3: (c) => { const u = c.t - ST(3); who(c, 110, { ...ENG(1), jacket: "#5a7a4e", mail: false } as Outfit, "arch", [-0.35, 0, 6.2], { prop: P("bowDraw"), expr: "stern", look: 0.5, lean: 0.02 }); eng(c, 3, [-1.2, 0, 7.2], { expr: "nervous", look: 0.4 }); eng(c, 4, [0.9, 0, 7.4], { expr: "nervous", look: 0 }); if (u > 0.42) arrowC(c, [0.4 + 14 * (u - 0.42), 1.42 + 0.4 * (u - 0.42), 6.5], 0.7, 0.05); },
+  3: (c) => { const u = c.t - ST(3); who(c, 110, { ...ENG(1), jacket: "#5a7a4e", mail: false } as Outfit, "arch", [0.3, 0, 6.2], { prop: P("bowDraw"), expr: "stern", look: 0.5, lean: 0.02 }); eng(c, 3, [1.15, 0, 7.4], { expr: "nervous", look: 0.4 }); eng(c, 4, [-0.95, 0, 7.6], { expr: "nervous", look: 0 }); if (u > 0.42) arrowC(c, [-0.1 - 14 * (u - 0.42), 1.22 + 0.3 * (u - 0.42), 6.0], 0.7, 0.05); },
   // 4 thunk
   4: (c) => { const u = c.t - ST(4), hit = 0.16; axeman(c, AX, 0, { expr: u < hit ? "stern" : "shock", lean: u < hit ? 0 : 0.09 * Math.exp(-5 * (u - hit)), look: -0.4 }); const k = clamp01(u / hit); arrowC(c, [AX[0] - 2.6 * (1 - k) - 0.36, 1.18 + 0.06 * (1 - k), AX[2] + 0.5], 0.62, u < hit ? 0 : 0.12 * Math.sin((u - hit) * 60) * Math.exp(-9 * (u - hit))); impact(c, ST(4) + hit, [-0.1, 1.2, AX[2] + 0.6], 0.6); },
   // 5 unimpressed
@@ -448,25 +450,25 @@ export const STAGE: Record<number, StageFn> = {
   // 6 the charge (from the axeman's side)
   6: (c) => { const u = c.t - ST(6); armyE(c, 0, 4.6 - 1.7 * u, 3, 5, (k) => ({ mode: "march", phase: ph(c, k, 3), expr: k % 2 ? "stern" : "laugh", look: 0, lean: 0.05 * Math.sin(k) }), 0.72, 0.95); dust(c, 9, -1.4, 1.4, 5.0, 7.5, 6, 1.0); },
   // 7 the axe head, very close
-  7: (c) => { const u = c.t - ST(7), a = -0.12 + 0.06 * Math.sin(u * 3); card(c, "axeBig", 1000, 1000, fxAxeOnly, [-0.12, 1.14, 0.9], 2.1, 2.1, { rot: a }); const g = clamp01(u / 0.5); glint(c, [0.16, 1.5 + 0.3 * g, 1.0], 0.5, 2); },
+  7: (c) => { const u = c.t - ST(7), a = -0.12 + 0.06 * Math.sin(u * 3); card(c, "axeBig", 1000, 1000, fxAxeOnly, [-0.2, 1.06, 0.9], 2.1, 2.1, { rot: a }); const g = clamp01(u / 0.5); glint(c, [0.16, 1.5 + 0.3 * g, 1.0], 0.5, 2); },
   // 8 the swing
-  8: (c) => { const t0 = ST(8) + 0.12, k = swingK(c.t, t0); axeman(c, AX, k, { lean: k > 0.8 ? 0.1 : -0.06, expr: "stern" }, 1.12, c.t > t0 && c.t < t0 + 0.16 ? 1 : 0); fly(c, 3, t0 + 0.06, [-0.7, 0, 1.2], [-2.6, 3.0, 0.2], 3.2); fly(c, 4, t0 + 0.04, [0.1, 0, 1.45], [2.4, 4.2, 0.3], -2.8); fly(c, 5, t0 + 0.02, [0.85, 0, 1.2], [2.7, 2.6, 0.2], -3.4); impact(c, t0 + 0.05, [0, 1.2, 1.7], 1.2); splash(c, t0 + 0.95, [-2.6, WY, 1.2], 1.8); splash(c, t0 + 0.95, [2.6, WY, 1.2], 1.8); },
+  8: (c) => { const t0 = ST(8) + 0.12, k = swingK(c.t, t0); axeman(c, AX, k, { lean: k > 0.8 ? 0.1 : -0.06, expr: "stern" }, 1.12, c.t > t0 && c.t < t0 + 0.16 ? 1 : 0); fly(c, 3, t0 + 0.06, [-0.7, 0, 1.2], [-1.3, 3.2, 0.2], 2.6); fly(c, 4, t0 + 0.04, [0.1, 0, 1.45], [1.2, 4.4, 0.3], -2.4); fly(c, 5, t0 + 0.02, [0.85, 0, 1.2], [1.2, 2.8, 0.2], -2.6); impact(c, t0 + 0.05, [-0.75, 0.95, 1.7], 1.0); splash(c, t0 + 0.95, [2.6, WY, 1.2], 1.8); },
   // 9 chaos in the camp behind him
   9: (c) => { crowdV(c, 18, -6.2, -11.5, 1.2); axeman(c, AX, 0, { expr: "neutral" }); dust(c, 13, -3, 3, -10, -6, 5, 1.0); },
   // 10 one boot on, shield upside down
-  10: (c) => { const u = c.t - ST(10); const hp2 = Math.abs(Math.sin(u * 8)); who(c, 202, { ...VIK(2), hat: "longhair" } as Outfit, "v2b", [-0.45, 0.14 * hp2, -6.4], { expr: "shock", look: 0.4, lean: 0.14 * Math.sin(u * 8), prop: P("handsUp") }); round(c, 1, [-0.5 + 0.1 * Math.sin(u * 8), 2.05 + 0.14 * hp2, -6.25], 0.78, 3.14 + 0.5 * Math.sin(u * 8)); vik(c, 5, [0.75, 0, -6.9], { expr: "nervous", look: -0.3, lean: 0.3 + 0.1 * Math.sin(u * 7), dy: -0.1 }, true); crowdV(c, 8, -8.5, -11, 1.3); sweat(c, [-0.05, 1.8, -6.2]); dust(c, 15, -1, 1, -6.6, -6.2, 3, 0.6); },
+  10: (c) => { const u = c.t - ST(10); const hp2 = Math.abs(Math.sin(u * 8)); who(c, 202, { ...VIK(2), hat: "longhair" } as Outfit, "v2b", [-0.3, 0.14 * hp2, -6.4], { expr: "shock", look: 0.4, lean: 0.14 * Math.sin(u * 8), prop: P("handsUp") }); round(c, 1, [-0.35 + 0.1 * Math.sin(u * 8), 1.98 + 0.14 * hp2, -6.25], 0.66, 3.14 + 0.5 * Math.sin(u * 8)); vik(c, 5, [0.75, 0, -6.9], { expr: "nervous", look: -0.3, lean: 0.3 + 0.1 * Math.sin(u * 7), dy: -0.1 }, true); crowdV(c, 8, -8.5, -11, 1.3); sweat(c, [-0.05, 1.8, -6.2]); dust(c, 15, -1, 1, -6.6, -6.2, 3, 0.6); },
   // 11 the mail shirts, in the sun by the ships
   11: (c) => { glint(c, [-0.5, 0.95, 0.9], 0.35, 1); glint(c, [0.1, 0.6, 0.95], 0.25, 4); glint(c, [1.2, 0.8, -0.2], 0.3, 7); },
   // 12 the bored guard
   12: (c) => { const u = c.t - ST(12); who(c, 204, VIK(4), "v4", [0.75, 0, 0.9], { expr: u < 0.9 ? "whistle" : "smile_closed", look: 0.3, prop: P("spear"), lean: 0.05 * Math.sin(c.t * 2) }); const n = (u * 0.8) % 1; card(c, "noteS", 200, 260, (pen) => fxNote(pen, 0), [1.25 + 0.15 * Math.sin(n * 6), 1.75 + 0.5 * n, 1.0], 0.22, 0.28); },
   // 13 the bridge and the sign
-  13: (c) => { axeman(c, AX, 0, { expr: "stern" }); armyE(c, 0, 5.0, 4, 3, (k) => ({ expr: "nervous", look: -0.3, dy: 0.02 * Math.sin(c.t * 8 + k) })); crowdV(c, 8, -5.6, -8.5, 1.1); card(c, "boardS", 900, 460, (pen) => fxBoard(pen, "STAMFORD BRIDGE", "1066"), [6.3, 0.62, 5.5], 1.9, 0.97, { rot: -0.03 }); },
+  13: (c) => { axeman(c, AX, 0, { expr: "stern" }); armyE(c, 0, 5.0, 4, 3, (k) => ({ expr: "nervous", look: -0.3, dy: 0.02 * Math.sin(c.t * 8 + k) })); crowdV(c, 8, -5.6, -8.5, 1.1); card(c, "boardS", 900, 460, (pen) => fxBoard(pen, "STAMFORD BRIDGE", "1066"), [5.5, 1.28, 5.8], 1.6, 0.82, { rot: -0.03 }); },
   // 14 Hardrada and the raven banner
-  14: (c) => { pole(c, [0.95, 0, -8.0], 3.6); raven(c, [0.42, 2.35, -7.95], 1.15); for (let v = 0; v < 6; v++) vik(c, v + 1, [-1.7 + 0.68 * v, 0, -9.2 - 0.6 * (v % 2)], { expr: v % 2 ? "grin" : "smug", look: 0.1 * (2 - v), dy: 0.02 * Math.sin(c.t * 4 + v) }); who(c, 2, HARD, "hard", [-0.25, 0, -7.6], { expr: "smug", look: 0.2, prop: P("swordUp"), dy: 0.02 * Math.sin(c.t * 3) }, 1.2); },
+  14: (c) => { pole(c, [0.95, 0, -8.0], 2.65); raven(c, [0.45, 2.1, -7.95], 1.05); for (let v = 0; v < 6; v++) vik(c, v + 1, [-1.7 + 0.68 * v, 0, -9.2 - 0.6 * (v % 2)], { expr: v % 2 ? "grin" : "smug", look: 0.1 * (2 - v), dy: 0.02 * Math.sin(c.t * 4 + v) }); who(c, 2, HARD, "hard", [-0.25, 0, -7.6], { expr: "smug", look: 0.2, prop: P("swordUp"), dy: 0.02 * Math.sin(c.t * 3) }, 1.2); },
   // 15 sunbathing
   15: (c) => { for (let v = 0; v < 3; v++) { const p: V3 = [-0.95 + 0.95 * v, 0, -7.4 - 0.5 * (v % 2)]; who(c, 211 + v, { ...VIK(v + 1), hat: v === 1 ? "longhair" : "hair" } as Outfit, "sb" + v, p, { mode: "sit", expr: ["smile_closed", "relief", "whistle"][v] as FrontOpts["expr"], look: 0.2 * (v - 1), lean: 0.04 * Math.sin(c.t * 1.8 + v) }); } round(c, 2, [0.35, 0.5, -7.1], 0.75, 0.2); sweat(c, [-0.6, 1.2, -7.2], 1.3); sweat(c, [1.25, 1.15, -7.2], 1.2); for (let v = 0; v < 4; v++) vik(c, v + 7, [-2 + 1.3 * v, 0, -10.5], { expr: "grin", look: 0 }, false); },
   // 16 waiting for hostages, waving
-  16: (c) => { who(c, 2, HARD, "hard", [-0.35, 0, -7.4], { expr: "grin", look: 0.2, wave: Math.sin(c.t * 9) }, 1.2); vik(c, 6, [0.75, 0, -7.7], { expr: "grin", look: -0.1, wave: Math.sin(c.t * 9 + 1) }, false); vik(c, 9, [-1.4, 0, -8.2], { expr: "smile_closed", look: 0.2 }, false); card(c, "welc", 900, 300, (pen) => fxBanner(pen, "WELCOME HOSTAGES", "#3a6a5a"), [0.1, 0.62, -6.9], 1.5, 0.5, { rot: 0.02 * Math.sin(c.t * 3) }); },
+  16: (c) => { who(c, 2, HARD, "hard", [-0.35, 0, -7.4], { expr: "grin", look: 0.2, wave: Math.sin(c.t * 9) }, 1.2); vik(c, 6, [0.75, 0, -7.7], { expr: "grin", look: -0.1, wave: Math.sin(c.t * 9 + 1) }, false); vik(c, 9, [-1.4, 0, -8.2], { expr: "smile_closed", look: 0.2 }, false); card(c, "welc", 1000, 240, (pen) => fxBanner(pen, "WELCOME HOSTAGES", "#3a6a5a"), [0.08, 0.98, -6.9], 1.62, 0.39, { rot: 0.02 * Math.sin(c.t * 3) }); },
   // 17 dust on the horizon
   17: (c) => { const u = c.t - ST(17); for (let k = 0; k < 16; k++) { const w = (c.t * 0.45 + hh(k, 81)) % 1, kk = q(0.1 + 0.6 * w, 12); card(c, `sm${kk}`, 300, 300, (pen) => fxSmoke(pen, kk * 0.7, [226, 204, 166]), [-9 + 18 * hh(k, 82), 1.2 + 4.2 * w * (0.6 + 0.6 * u), 44 + 4 * hh(k, 83)], (5 + 3 * w) * (0.7 + 0.3 * u), (4 + 2 * w) * (0.7 + 0.3 * u), { soft: true }); } for (let k = 0; k < 9; k++) glint(c, [-6 + 12 * hh(k, 84), 0.9 + 0.9 * hh(k, 85), 42], 1.5, k); for (let k = 0; k < 14; k++) eng(c, k, [-5.4 + 0.85 * k, 0, 41 + (k % 3)], { mode: "march", phase: ph(c, k, 2.2) }, true); },
   // 18 helmets glittering like ice
@@ -474,11 +476,11 @@ export const STAGE: Record<number, StageFn> = {
   // 19 King Harold at the head of the column
   19: (c) => { const u = c.t - ST(19); armyE(c, 0, 13.2 - 0.9 * u, 5, 4, (k) => ({ mode: "march", phase: ph(c, k, 2.3), expr: k % 3 ? "stern" : "pained", look: 0 })); who(c, 3, HARR, "harr", [0, 0, 12.0 - 0.9 * u], { mode: "march", phase: c.t * 2.3, expr: "stern", prop: P("swordUp") }, 1.06); dust(c, 19, -2, 2, 12, 15, 5, 1.0); },
   // 20 the milestone
-  20: (c) => { const u = c.t - ST(20); card(c, "mile", 420, 560, (pen) => fxMile(pen, "LONDON", "185", "MILES"), [-0.5, 0.62, 21.0], 0.95, 1.27); for (let k = 0; k < 5; k++) eng(c, k, [2.2 - 1.0 * u + 0.8 * k - 0.6, 0, 22.2 + 0.4 * (k % 2)], { mode: "march", phase: ph(c, k, 1.8), expr: k % 2 ? "dazed" : "pained", look: -0.6, lean: 0.1 }, k % 2 === 0); dust(c, 21, -1.5, 2.5, 22, 23, 4, 0.8); },
+  20: (c) => { const u = c.t - ST(20); card(c, "mile", 420, 560, (pen) => fxMile(pen, "LONDON", "185", "MILES"), [0.28, 0.62, 21.0], 0.95, 1.27); for (let k = 0; k < 5; k++) eng(c, k, [2.2 - 1.0 * u + 0.8 * k - 0.6, 0, 22.2 + 0.4 * (k % 2)], { mode: "march", phase: ph(c, k, 1.8), expr: k % 2 ? "dazed" : "pained", look: -0.6, lean: 0.1 }, k % 2 === 0); dust(c, 21, -1.5, 2.5, 22, 23, 4, 0.8); },
   // 21 GO!
   21: (c) => { const u = c.t - ST(21); who(c, 2, HARD, "hard", [-0.45, 0, -7.4], { expr: u % 0.5 < 0.28 ? "laugh" : "shock", look: 0.6, prop: P("point"), lean: 0.04 * Math.sin(c.t * 8) }, 1.2); vik(c, 3, [0.95, 0, -8.0], { expr: "nervous", look: -0.5, prop: P("salute") }, false); vik(c, 8, [1.5, 0, -8.6], { expr: "shock", look: -0.5 }, false); crowdV(c, 6, -9.5, -11.5, 1.2); },
   // 22 riders racing
-  22: (c) => { const u = c.t - ST(22); for (let k = 1; k >= 0; k--) { const x = -0.15 - 0.95 * k + 0.25 * u, z = -15.2 - 1.1 * k, bob = 0.14 * Math.abs(Math.sin(c.t * 11 + k)); vik(c, 12 + k, [x - 0.05, 0.62 + bob, z - 0.04], { mode: "sit", expr: k ? "shock" : "stern", look: 0.8, lean: -0.14 }, false, 0.92); horse(c, x, z, Math.sin(c.t * 11 + k), 2.35, k); } dust(c, 23, -2.4, -0.4, -15.4, -14.8, 6, 1.0); },
+  22: (c) => { const u = c.t - ST(22); for (let k = 1; k >= 0; k--) { const x = -0.5 - 0.95 * k + 0.25 * u, z = -15.2 - 1.1 * k, bob = 0.14 * Math.abs(Math.sin(c.t * 11 + k)); vik(c, 12 + k, [x - 0.05, 0.62 + bob, z - 0.04], { mode: "sit", expr: k ? "shock" : "stern", look: 0.8, lean: -0.14 }, false, 0.92); horse(c, x, z, Math.sin(c.t * 11 + k), 2.35, k); } dust(c, 23, -2.4, -0.4, -15.4, -14.8, 6, 1.0); },
   // 23 he just stood there
   23: (c) => { crowdV(c, 5, -7.5, -10, 0.9); axeman(c, AX, 0, { expr: "neutral", look: 0 }); },
   // 24 the chronicler
@@ -488,9 +490,9 @@ export const STAGE: Record<number, StageFn> = {
   // 26 the dial creeps to III
   26: (c) => { const u = c.t - ST(26), a = q(92 - 47 * smooth(u / 0.75), 2); card(c, "dial" + a, 600, 600, (pen) => fxDial(pen, a), [DIAL[0], DIAL[1], -0.44], 1.3, 1.3); },
   // 27 one soldier looks up, then down
-  27: (c) => { const u = c.t - ST(27), L = at(12, "axe") - ST(27); for (let k = 0; k < 4; k++) eng(c, k + 6, [-1.35 + 0.9 * k, 0, 6.6], { expr: "nervous", look: -0.2 }); who(c, 120, BOATM, "boatm", [0, 0, 5.6], { expr: u < L ? "awe" : "innocent", look: u < L ? 0.2 : -0.3, headTilt: u < L ? -4 : 9 }); kite(c, 0, off(c, [0, 0, 5.6], -0.27, 0.78, 0.12), 0.5); },
+  27: (c) => { const u = c.t - ST(27), L = at(12, "axe") - ST(27); for (let k = 0; k < 4; k++) eng(c, k + 6, [-1.35 + 0.9 * k, 0, 6.6], { expr: "nervous", look: -0.2 }); who(c, 120, BOATM, "boatm", [0, 0, 5.6], { expr: u < L ? "awe" : "smug", look: u < L ? 0.2 : -0.3, headTilt: u < L ? -4 : 9 }); kite(c, 0, off(c, [0, 0, 5.6], -0.27, 0.78, 0.12), 0.5); },
   // 28 the gap
-  28: (c) => { for (const s of [-1, 1]) card(c, "bootS" + s, 300, 300, (pen) => { pen.poly([[90, 10], [190, 10], [196, 190], [270, 230], [272, 270], [86, 270]], "#5a3826", 12); pen.band([[90, 60], [192, 60]], "#8a5a3a", 16, 5, "butt"); }, [s * 0.36 + 0.05, 0.2, -0.1], 0.4 * s, 0.4); },
+  28: (c) => { for (const s of [-1, 1]) card(c, "bootS" + s, 300, 300, (pen) => { pen.poly([[90, 10], [190, 10], [196, 190], [270, 230], [272, 270], [86, 270]], "#5a3826", 12); pen.band([[90, 60], [192, 60]], "#8a5a3a", 16, 5, "butt"); }, [s * 0.27 + 0.12, 0.17, 0.0], 0.34 * s, 0.34); },
   // 29 the little boat
   29: (c) => { const x = boatX(c.t, 29); who(c, 120, BOATM, "boatm", [x, WY + 0.3, 0.2], { mode: "sit", expr: "innocent", look: -0.2, lean: 0.03 * Math.sin(c.t * 2) }, 0.95); spearC(c, [x - 0.1, WY + 1.55, -0.28], 2.6, 0.12); card(c, "ripS", 400, 80, (pen) => { for (const k of [0, 1, 2]) pen.arc(200, 40, 190 - 50 * k, 30 - 8 * k, 10, 170, 5, "rgba(240,248,244,0.8)"); }, [x + 0.2, WY + 0.05, 0.95], 1.7, 0.3, { soft: true }); },
   // 30 the cutaway: him above, boat below
@@ -500,17 +502,17 @@ export const STAGE: Record<number, StageFn> = {
   // 32 the spear
   32: (c) => { const u = c.t - ST(32); spearC(c, [GAPX + 0.6, -0.95 + 0.05 * u, 0.1], 1.7, 0.0); who(c, 120, BOATM, "boatm", [GAPX, WY + 0.12, 0.5], { mode: "sit", expr: "smug", look: -0.3 }, 0.78); glint(c, [GAPX + 0.75, -0.22, 0.1], 0.3, 3); },
   // 33 straight up
-  33: (c) => { const u = c.t - ST(33), t0 = 0.22, k = u < t0 ? -0.12 * smooth(u / t0) : easeOut((u - t0) / 0.1); const hop2 = u > t0 + 0.05 ? 0.42 * Math.sin(Math.PI * Math.min(1, (u - t0 - 0.05) / 0.55)) : 0; axeman(c, AX, u > t0 ? 0.28 : 0, { expr: u > t0 + 0.03 ? "shock" : "neutral", dy: hop2, look: 0 }); spearC(c, [GAPX + 0.5, -1.35 + 0.95 * k, 0.3], 1.9); who(c, 120, BOATM, "boatm", [GAPX, WY + 0.12 + 0.06 * k, 0.5], { mode: "sit", expr: u > t0 ? "laugh" : "stern", look: 0, prop: P("handsUp") }, 0.78); impact(c, ST(33) + t0 + 0.04, [1.4, 0.25, 0.35], 0.8); },
+  33: (c) => { const u = c.t - ST(33), t0 = 0.22, k = u < t0 ? -0.12 * smooth(u / t0) : easeOut((u - t0) / 0.1); const hop2 = u > t0 + 0.05 ? 0.3 * Math.sin(Math.PI * Math.min(1, (u - t0 - 0.05) / 0.55)) : 0; axeman(c, AX, u > t0 ? 0.28 : 0, { expr: u > t0 + 0.03 ? "shock" : "neutral", dy: hop2, look: 0 }); spearC(c, [GAPX + 0.5, -1.35 + 0.95 * k, 0.3], 1.9); who(c, 120, BOATM, "boatm", [GAPX, WY + 0.12 + 0.06 * k, 0.5], { mode: "sit", expr: u > t0 ? "laugh" : "stern", look: 0, prop: P("handsUp") }, 0.78); impact(c, ST(33) + t0 + 0.04, [1.4, 0.25, 0.35], 0.8); },
   // 34 the axe drops on the planks
   34: (c) => { puff(c, ST(34) + 0.22, [0.2, 0.15, 0.9], 0.9); puff(c, ST(34) + 0.24, [-0.5, 0.12, 0.9], 0.7); },
   // 35 the English pour across
   35: (c) => { const u = c.t - ST(35); for (let k = 13; k >= 0; k--) { const z = ((0.95 * k - 2.6 * u) % 13.3 + 13.3) % 13.3 - 3.6; eng(c, k, [-0.62 + 0.62 * (k % 3), 0, z], { mode: "march", phase: ph(c, k, 3), expr: k % 2 ? "laugh" : "stern", lean: 0.04 * Math.sin(k) }, true); } dust(c, 25, -1, 1, -5, -3.5, 4, 0.8); },
   // 36 reinforcements in full armour
-  36: (c) => { const u = c.t - ST(36); for (let k = 8; k >= 0; k--) vik(c, k + 20, [-1.15 + 0.78 * (k % 4) + 0.35 * (k >> 2), 0, -13.5 - 0.9 * (k >> 2) + 1.5 * u], { mode: "march", phase: ph(c, k, 3), expr: ["pained", "dazed", "pained", "shock"][k % 4], lean: 0.08 * Math.sin(c.t * 6 + k) }, true, 1, true); for (let k = 0; k < 5; k++) sweat(c, [-1.0 + 0.5 * k, 1.75 + 0.15 * (k % 2), -13.2 + 1.5 * u], 1.5); dust(c, 27, -2, 2, -14.5, -12.5, 6, 1.1); },
+  36: (c) => { const u = c.t - ST(36); for (let k = 8; k >= 0; k--) vik(c, k + 20, [-1.15 + 0.78 * (k % 4) + 0.35 * (k >> 2), 0, -13.5 - 0.9 * (k >> 2) + 0.75 * u], { mode: "march", phase: ph(c, k, 3), expr: ["pained", "dazed", "pained", "shock"][k % 4], lean: 0.08 * Math.sin(c.t * 6 + k) }, true, 1, true); for (let k = 0; k < 5; k++) sweat(c, [-1.0 + 0.5 * k, 1.75 + 0.15 * (k % 2), -13.2 + 0.75 * u], 1.5); dust(c, 27, -2, 2, -14.5, -12.5, 6, 1.1); },
   // 37 half dead
   37: (c) => { const u = c.t - ST(37); vik(c, 20, [-0.55, 0, -7.4], { mode: "sit", expr: "dazed", lean: 0.08 * Math.sin(c.t * 5) }, false, 1, true); vik(c, 21, [0.55, 0, -7.8], { expr: "pained", lean: 0.2 + 0.05 * Math.sin(c.t * 7), dy: -0.06 + 0.02 * Math.sin(c.t * 7) }, false, 1, true); vik(c, 23, [1.5, 0, -8.6], { mode: "sit", expr: "dazed" }, false, 1, true); vik(c, 22, [-1.5, 0, -8.4], { expr: "pained", lean: -0.15 }, true, 1, true); sweat(c, [-0.15, 1.2, -7.2], 1.6); sweat(c, [0.95, 1.85, -7.6], 1.6); steam(c, [-0.55, 1.5, -7.2], 0.4); steam(c, [0.6, 2.1, -7.6], 0.4); void u; },
   // 38 off with the mail
-  38: (c) => { const u = c.t - ST(38); for (let k = 0; k < 4; k++) vik(c, k + 2, [-1.15 + 0.76 * k, 0, -7.6 - 0.5 * (k % 2)], { expr: k % 2 ? "relief_open" : "relief", prop: P("handsUp"), dy: 0.05 * Math.abs(Math.sin(c.t * 7 + k)) }, false); for (let k = 0; k < 6; k++) { const v = u - 0.14 * k + 0.2; if (v < 0) continue; const x = -1.1 + 0.44 * k + (k % 2 ? 0.7 : -0.6) * v, y = 1.5 + 3.1 * v - 4.4 * v * v; if (y < 0.2) { mailShirt(c, [x, 0.22, -6.9 + 0.08 * k], 0.7, 1.2 + k); continue; } mailShirt(c, [x, y, -6.9 + 0.08 * k], 0.72, (k % 2 ? 3 : -3) * v); } },
+  38: (c) => { const u = c.t - ST(38); for (let k = 0; k < 4; k++) vik(c, k + 2, [-1.15 + 0.76 * k, 0, -7.6 - 0.5 * (k % 2)], { expr: k % 2 ? "relief_open" : "relief", prop: P("handsUp"), dy: 0.05 * Math.abs(Math.sin(c.t * 7 + k)) }, false); for (let k = 0; k < 6; k++) { const v = u - 0.14 * k + 0.2; if (v < 0) continue; const x = -1.1 + 0.44 * k + (k % 2 ? 0.7 : -0.6) * v, y = 1.5 + 3.1 * v - 4.4 * v * v; if (y < 0.3) { mailShirt(c, [x, 0.36, -6.9 + 0.08 * k], 0.7, 1.2 + k); continue; } mailShirt(c, [x, y, -6.9 + 0.08 * k], 0.72, (k % 2 ? 3 : -3) * v); } },
   // 39 the empty bridge
   39: (c) => { dust(c, 29, -1.5, 1.5, -2, 0, 2, 0.6); },
   // 40 the parchment
@@ -520,10 +522,10 @@ export const STAGE: Record<number, StageFn> = {
   // 42 the invasion fleet
   42: () => {},
   // 43 a dragon prow
-  43: (c) => { const u = c.t - ST(43); splash(c, ST(43) + 0.1 - (u > 0.8 ? -0.7 : 0), [0.6, 0, 6.0], 2.4); },
+  43: () => {},
   // 44 twenty-four ships
   44: () => {},
   // 45 the survivors look back
-  45: (c) => { const bob = 0.12 * Math.sin(c.t * 1.5), z = -0.4 * (c.t - ST(45)); for (let k = 0; k < 3; k++) vik(c, [2, 5, 10][k], [-0.72 + 0.72 * k, 0.72 + bob, 4.2 - 0.25 * (k % 2) + z], { expr: ["sad", "pained", "sad"][k] as FrontOpts["expr"], look: 0.1 * (1 - k) }, false, 0.95); },
+  45: (c) => { const bob = 0.12 * Math.sin(c.t * 1.5), z = -0.4 * (c.t - ST(45)); for (let k = 0; k < 3; k++) vik(c, [2, 5, 10][k], [0.28 + 0.68 * k, 0.42 + bob, 3.7 - 0.25 * (k % 2) + z], { expr: ["sad", "pained", "sad"][k] as FrontOpts["expr"], look: 0.1 * (1 - k) }, false, 0.95); },
 };
 export type { BearOpts, DogOpts };

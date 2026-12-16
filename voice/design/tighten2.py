@@ -1,6 +1,6 @@
 # shorten sentence pauses longer than MAX to MAX (cut from the middle of the silence, 20 ms crossfades)
 import json, sys, numpy as np, soundfile as sf
-a, sr = sf.read(sys.argv[1], dtype="float32"); W = json.load(open(sys.argv[2]))["words"]; MAX = 0.62; X = int(0.02 * sr)
+a, sr = sf.read(sys.argv[1], dtype="float32"); W = json.load(open(sys.argv[2]))["words"]; MAX = float(sys.argv[4]) if len(sys.argv) > 4 else 0.62; X = int(0.02 * sr)
 cuts = []
 for i in range(len(W) - 1):
     g = W[i + 1]["s"] - W[i]["e"]
