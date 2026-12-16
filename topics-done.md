@@ -49,4 +49,4 @@
 - The Christmas Truce (Western Front, 24-25 Dec 1914: carols, gifts and football in no-man's-land; generals banned it) — 11:00 slot, 14 Dec 2026 (finished the unfinished 10 and 13 Dec claims)
 - USS Barb, the submarine that sank a train (Karafuto, 23 July 1945; 8 sailors went ashore and buried a charge under the rails) — 11:00 slot, 15 Dec 2026 (S1 'An American submarine sank a train.' 6 words/2.8 s)
 - Roy Sullivan, the Shenandoah park ranger struck by lightning seven times (1942-1977; hair on fire, can of water, wife struck too, the bear and the stick) — 19:00 slot, 15 Dec 2026 (S1 'Lightning hit the same man seven times.' 7 words/2.2 s)
-- HMS Farnborough (Q5), Gordon Campbell let a U-boat torpedo his own ship, 17 Feb 1917 (in progress, 11:00 slot of 17 Dec, claimed 16 Dec 2026)
+- HMS Farnborough (Q5), Gordon Campbell let U-83 torpedo his own ship (17 Feb 1917; fake panic party, hidden guns, 'slowly sinking, respectfully wishes you goodbye', timber in the holds, secret VC) — 11:00 slot, 17 Dec 2026 (made a day ahead on 16 Dec; S1 'This captain let a torpedo hit his own ship.' 9 words/2.4 s)

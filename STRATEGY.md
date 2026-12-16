@@ -65,13 +65,13 @@ Shape: one person, one impossible decision, and a title that leaves the outcome 
 so it is a direct test of our packaging against theirs.
 
 ## Topic queue (views are the competitor's; story identity is inferred from the title, so fact-check before scripting)
-1. [war, 11:00, NEXT] **HMS Farnborough**, Gordon Campbell, 17 Feb 1917 (664K): he let a U-boat torpedo his ship on purpose,
+1. [war, DONE, posts 17 Dec 11:00] **HMS Farnborough**, Gordon Campbell, 17 Feb 1917 (664K): he let a U-boat torpedo his ship on purpose,
    a fake "panic party" rowed off, U-83 came in close, and he sank it. Won the VC. Reuse the barb sea + submarine sets.
    Hook: "This captain let a torpedo hit his own ship."
 2. [absurd, 19:00, NEXT] **Captain of Koepenick**, Wilhelm Voigt, 1906 (317K): a broke shoemaker bought a second-hand
    uniform, commandeered soldiers, arrested the mayor and took about 4,000 marks. Hook: "A shoemaker arrested the mayor
    with a second-hand uniform." The Kaiser laughing is only "reported".
-3. [war] **The lone axeman of Stamford Bridge**, 1066 (1.35M): one Norwegian blocked the whole English army until he was
+3. [war, 11:00, NEXT] **The lone axeman of Stamford Bridge**, 1066 (1.35M): one Norwegian blocked the whole English army until he was
    speared from under the bridge. Recorded in the Anglo-Saxon Chronicle; "killed 40" is unsourced, so say "reportedly" or
    skip it. Reuse champions battlefield. Hook: "One man stopped an entire army on a bridge."
 4. [war] **Jules Brunet**, the French officer who fought for the shogun's side, 1868-69 (739K). Not fact-checked yet.
@@ -102,6 +102,7 @@ Allen's taunt at El Guettar, ONLY without a quote: one source says his men dared
 ## Results log (newest first; views/engaged%/avg% from Windsor 30-day window, IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| 12-17 | 11:00 (scheduled 16 Dec, YT 11:06) | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #7 (first one made a day ahead), 74 s. S1 9 words/2.4 s; S2 2.9 s = the fake panic; S3 5.8 s = U-boat 10 yards away; S4 10.3 s = men hiding by the guns; name + year at 16-21 s. Model: Squire Explains 664K. New sea/Q-ship/engine-room/cabin sets |
 | 12-15 | 19:00 (posted 19:12, Buffer limit) | Roy Sullivan, 7 lightning strikes | (pending) | | | IG due 16 Dec 14:00 | E1 #5, 70.4 s. S1 7 words/2.2 s; 5-12 s = next events (strike two through the truck window, truck rolls to a cliff edge); name at 14.4 s, year at 19 s. New park/yard/station sets |
 | 12-15 | 11:00 (YT failed on Buffer limit; re-post 16 Dec 11:03) | USS Barb sank a train | (pending) | | | 130 / 37.5% (<18 h) | E1 #4, 76.8 s. S1 6 words/2.8 s; 5-15 s = next events (8 sailors + 55 lb charge; 'walk to Siberia'), year line at 17.8 s. New coast/sub set |
 | 12-14 | 19:00 | 300 Champions (Sparta vs Argos) | (pending, Windsor lag) | | | 212 / 28.5% (<18 h) | E1 #3: S1 9 words/3.1 s; S3 at 6.9 s is backstory ("wanted the same farmland") -> watch 9-16% |

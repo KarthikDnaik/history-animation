@@ -301,3 +301,13 @@ Buffer's YouTube daily limit behaves like a ROLLING 24 h window per channel: a s
 same slot's post of the day before went out a few seconds after hh:00:00. Barb failed at 11:00:00 and Sullivan at 19:00:00 (15 Dec); Sullivan went
 through on a retry at 19:12. A failed try may count too. So schedule YouTube 2-3 min AFTER the sentAt of yesterday's post in the same slot (16 Dec 19:00
 slot: not before 19:15), and check the post a few minutes after its time, not only when it is created.
+**16 Dec 2026 (HMS Farnborough, 11:00 slot of 17 Dec, made a day ahead):** reusable in `src/videos/farnborough/sets.ts`: an open ocean set `sea` with a 45 m rusty
+tramp steamer `shipK(b, paint)` (two paint jobs; hull along x, bow +x, lens side +z, deck y 3, open bridge floor y 6.2, hinged gun-house walls that drop, 12-pounders
+`gunK()`, red ensign, wake / foam skirt), U-boat `uboatK()`, periscope, torpedo with a foam track, lifeboats with oars, a flooding `engine` room (rising water plane)
+and a wooden `cabin` (order book, wireless, desk). `SP(c, id, p)` puts a character on the tilting ship. Cards: `hit()` torpedo blast with a water column, `muzzle()`,
+`shellHit()`, `holeCard()`, `thinkShip()`, `telegram()`, `vcCard()`, `paperCard()`. LESSONS: with a ship along x, a camera looking toward -x put the near hull in violet
+shade: world.ts now flips the sun side by lens heading. fxSmoke turns into "petals" above t ~0.4: keep t below that. Keep the boom card 3+ m in front of a hull or it clips.
+A pulled-back indoor camera can show sky over the wall: look at the TOP edge of every still. Music tracks can be shorter than the Short (Division is 66 s): check the length.
+gen1.py (max_new_tokens 1400) seed 0 gave a full 78 s take of 202 words, tighten2 -> 73.3 s. Render 4.7-6.4 s/frame at SCALE 1.333 CONC 2. The container restarted twice
+and killed a running chunk each time: use chunks of 150-200 frames (15-20 min), cut on shot starts, and poll in the foreground. A frame-range patch = one more
+chunk (`farnborough-batch.sh 845-890`) spliced in.
