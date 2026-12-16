@@ -311,3 +311,8 @@ A pulled-back indoor camera can show sky over the wall: look at the TOP edge of 
 gen1.py (max_new_tokens 1400) seed 0 gave a full 78 s take of 202 words, tighten2 -> 73.3 s. Render 4.7-6.4 s/frame at SCALE 1.333 CONC 2. The container restarted twice
 and killed a running chunk each time: use chunks of 150-200 frames (15-20 min), cut on shot starts, and poll in the foreground. A frame-range patch = one more
 chunk (`farnborough-batch.sh 845-890`) spliced in.
+**16 Dec 2026, Buffer YouTube limit (likely, not confirmed by Buffer):** Barb failed again at 11:03 and 11:13 IST although only ONE Nuke In Action video had gone
+out in the previous 24 h. Every success and failure since 15 Dec fits ONE limit of 2 YouTube posts per rolling 24 h SHARED by all YouTube channels in this Buffer account: the
+marble channel (6b0942f78541f09ecbbecb42) posts daily at ~14:05-14:10 and uses one. (14 Dec does not fit: 4 posts went out that day, so the limit may have changed.) With
+marble + 19:00, the 11:00 YouTube post is expected to fail every day. Before scheduling, list the posts of BOTH channels for the last 24 h. Do not displace the marble post.
+Instagram is not affected. Barb is still not on YouTube (Buffer 6b209af848a3319c550e3d6a, status error).
