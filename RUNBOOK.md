@@ -316,3 +316,11 @@ out in the previous 24 h. Every success and failure since 15 Dec fits ONE limit 
 marble channel (6b0942f78541f09ecbbecb42) posts daily at ~14:05-14:10 and uses one. (14 Dec does not fit: 4 posts went out that day, so the limit may have changed.) With
 marble + 19:00, the 11:00 YouTube post is expected to fail every day. Before scheduling, list the posts of BOTH channels for the last 24 h. Do not displace the marble post.
 Instagram is not affected. Barb is still not on YouTube (Buffer 6b209af848a3319c550e3d6a, status error).
+**16 Dec 2026 (Captain of Koepenick, 19:00):** reusable in `src/videos/koepenick/sets.ts`: a set `square` holding four places far apart on x: a German brick town hall with stepped
+gable, clock tower, painted townhouses (`townhouse()`) at x 0; a 1906 Berlin street (haussmann fronts, awnings, lamps) at 60; a shooting range (`SCHIESSPLATZ`) at 130; a railway platform with
+a train whose windows are real holes, so soldiers stand inside (`trainCar()`), at 190; an open carriage with turning wheels (`dyn.car`) + `horseK()`. `office` (mayor's office, wall telephone, cash box),
+`shop` (second-hand clothes, mirror; cobbler's bench at x 20), `cell` (bars; prison gate with opening doors at x 20), `stage` (variety theatre; palace with throne at x 20), `grave` (cemetery, coffin).
+Cast: `SOL(v)` Prussian soldiers (toon.ts rifle now has a bayonet), `CAPT`, `POLI`, `KAIS`, `FR(v)` French horizon-blue. Cards: `receipt()`, `photoK()`, `bagK()`, `tag()`, `purse()`, `news()`.
+LESSONS: wall signs at the top of a frame collide with the HEADER (8-17% of the height): put them in a `grp()` and show them only in shots where they sit lower. Props "hose" and "crate" draw a real hose
+and a bottle crate. The frame after the white flash gets a flash-tinted donor: `fix_flash_koepenick.py` rebuilds it too. gen1.py seed 0 spoke slowly (94 s for 216 words); seed 1 gave 77.5 s, tighten2
+(MAX 0.55) -> 73.4 s. Stills take ~8 s each. Render 5.1-6.9 s/frame at SCALE 1.333 CONC 2, 12 chunks of 150-250 frames, 3 h 45 min in all, no restarts.
