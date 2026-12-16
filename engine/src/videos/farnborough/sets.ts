@@ -379,7 +379,7 @@ const cabinSet = (s: SetBuild) => {
   const { b } = s, T = W_("cabT", "#6e4426"), Br = C("#c09a48");
   const PL = lam("cabW", () => ({ map: rep(boardsTex("cabw", [140, 92, 56]), 2, 1) }));
   b.add(boxGeo(V(-4, 0, -2.2), V(4, 3.6, -2.0), 2), PL); for (const sx of [-1, 1]) b.add(boxGeo(V(sx * 3 - 0.1, 0, -2.1), V(sx * 3 + 0.1, 3.6, 3), 2), PL); b.add(plane(-4, 4, -2.1, 3.5, 2, 0), lam("cabF", () => ({ map: rep(boardsTex("cabf", [104, 74, 48]), 1, 1) })));
-  grime(b, -4, 4, -1.98, 3.6); for (let k = 0; k < 5; k++) b.add(boxGeo(V(-3 + 1.5 * k - 0.07, 0, -2.0), V(-3 + 1.5 * k + 0.07, 3.6, -1.93)), T); b.add(boxGeo(V(-4, 3.3, -2.0), V(4, 3.5, -1.85)), T);
+  grime(b, -4, 4, -1.98, 3.6); for (let k = 0; k < 5; k++) b.add(boxGeo(V(-3 + 1.5 * k - 0.07, 0, -2.0), V(-3 + 1.5 * k + 0.07, 3.6, -1.93)), T); b.add(boxGeo(V(-4, 3.3, -2.0), V(4, 3.5, -1.85)), T); b.add(boxGeo(V(-4, 3.5, -2.2), V(4, 5.4, -1.9)), C("#4a2c18"));
   b.add(new THREE.PlaneGeometry(1.5, 1.02).translate(0.75, 2.25, -1.9), lam("atlM", () => ({ map: mapTexA() }))); b.add(boxGeo(V(-0.05, 1.7, -1.94), V(1.55, 2.8, -1.91)), T);
   b.add(new THREE.TorusGeometry(0.4, 0.08, 10, 28).translate(-0.8, 2.3, -1.88), Br); b.add(new THREE.CircleGeometry(0.38, 28).translate(-0.8, 2.3, -1.89), lam("porth", () => ({ color: "#bfe0ea", emissive: "#8ab8c8", emissiveIntensity: 0.6 })));
   plankTable(b, 0, -0.55, 2.2, 0.95, 0.82);
