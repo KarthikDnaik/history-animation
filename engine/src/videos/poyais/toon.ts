@@ -26,6 +26,8 @@ export type Outfit = {
   kilt?: string;
   /** a small scar on the (viewer's right) cheek */
   scar?: boolean;
+  /** bicorne without the tricolour cockade */
+  nocock?: boolean;
 };
 type P2 = [number, number];
 
@@ -560,7 +562,7 @@ const hatOn = (p: Pen, o: Outfit, hp: P2[], H: Blob, cx: number, hc: number, lig
     p.shadedFill(body, col, "#0e0c12", light, 0.6 * W, 0.4);
     if (o.trim) p.clip(body, () => { p.path(body, true); p.g.strokeStyle = o.trim!; p.g.lineWidth = 7 * u; p.g.stroke(); });
     p.poly(body, null, ow);
-    if (!side) { const [rx, ry] = R([[cx + 0.36 * W, yb - 0.24 * HH]])[0]; p.ell(rx, ry, 10 * u, 10 * u, "#c4312e", 1.6 * u); p.ell(rx, ry, 6.5 * u, 6.5 * u, "#f4f0e8", 0); p.ell(rx, ry, 3.2 * u, 3.2 * u, "#2a4aa0", 0); }
+    if (!side && !o.nocock) { const [rx, ry] = R([[cx + 0.36 * W, yb - 0.24 * HH]])[0]; p.ell(rx, ry, 10 * u, 10 * u, "#c4312e", 1.6 * u); p.ell(rx, ry, 6.5 * u, 6.5 * u, "#f4f0e8", 0); p.ell(rx, ry, 3.2 * u, 3.2 * u, "#2a4aa0", 0); }
   } else if (o.hat === "nonla") {
     // Vietnamese conical palm-leaf hat: wide shallow cone, rim shadow line, leaf ribs
     const col = o.hatCol ?? "#e6cf8e", yb = crown + 0.3 * HH, ht = 0.62 * HH, wb = 0.98 * W;

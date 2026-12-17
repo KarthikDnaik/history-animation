@@ -47,9 +47,9 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "office", () => 0],  // 1 hook: selling Poyais over the desk, money flying in
   ["day", "office", () => at(0, "country")],  // 2 close: the map, SOLD stamps
   ["day", "dock", () => lineStart(1)],  // 3 the ship full of people pulls out
-  ["day", "dock", () => at(1, "people")],  // 4 open sea
+  ["day", "dock", () => at(1, "sailed")],  // 4 open sea
   ["day", "office", () => lineStart(2)],  // 5 a family hands over the savings
-  ["day", "office", () => at(2, "banknotes")],  // 6 close: a Bank of Poyais dollar
+  ["day", "office", () => at(2, "all")],  // 6 close: a Bank of Poyais dollar
   ["day", "dock", () => lineStart(3)],  // 7 the banker on the quay
   ["day", "dock", () => at(3, "running")],  // 8 close: his contract
   ["day", "dock", () => lineStart(4)],  // 9 (white flash) MacGregor in the street
@@ -73,7 +73,7 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "beach", () => at(8, "city")],  // 27 the map upside down
   ["day", "beach", () => at(8, "just")],  // 28 just jungle
   ["day", "beach", () => lineStart(9)],  // 29 waving NO
-  ["day", "beach", () => at(9, "second")],  // 30 the second ship
+  ["day", "beach", () => at(9, "a")],  // 30 the second ship
   ["day", "beach", () => at(9, "nearly")],  // 31 two hundred more
   ["night", "beach", () => lineStart(10)],  // 32 the fever camp
   ["night", "beach", () => at(10, "more")],  // 33 the crosses
@@ -81,7 +81,7 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "dock", () => at(11, "some")],  // 35 they defend him
   ["day", "dock", () => at(11, "they")],  // 36 they blame the staff
   ["day", "dock", () => lineStart(12)],  // 37 MacGregor strolls off
-  ["day", "office", () => at(12, "sold")],  // 38 the Paris office
+  ["day", "office", () => at(12, "france")],  // 38 the Paris office
   ["day", "office", () => at(12, "same")],  // 39 close: the same map
   ["day", "office", () => lineStart(13)],  // 40 the passport counter
   ["day", "office", () => at(13, "passports")],  // 41 close: a Poyais passport
