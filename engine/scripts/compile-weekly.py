@@ -19,7 +19,7 @@ for m in reversed(items):
 items = sorted(keep, key=lambda m: m["date"])
 FONT = "/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"
 tmp = tempfile.mkdtemp(); parts = []
-def esc(s): return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,")
+def esc(s): s = "".join(ch for ch in s if ord(ch) < 0x2000).strip(); return s.replace("\\", "\\\\").replace(":", "\\:").replace("'", "’").replace(",", "\\,")
 def card(path, big, small, dur):
     vf = (f"drawtext=fontfile={FONT}:text='{esc(big)}':fontcolor=0xffd23a:fontsize=92:x=(w-tw)/2:y=(h-th)/2-50,"
           f"drawtext=fontfile={FONT}:text='{esc(small)}':fontcolor=white:fontsize=50:x=(w-tw)/2:y=(h-th)/2+70")

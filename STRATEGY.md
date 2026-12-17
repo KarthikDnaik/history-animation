@@ -32,7 +32,19 @@ delete or displace it. So our 11:00 YouTube post fails and 19:00 works. Instagra
 - Reuse sets (engine/src/videos/*). Commit claim + script in the first 45 min; start the render by T-4 h.
 
 ### B. Topic
-- 11:00 = military/war, 19:00 = absurd true story about people or institutions. Take the next item in the Topic queue.
+- **E2 (from 18 Dec, YouTube Studio "Ask Studio" analysis, 90 days): every NEW Short is an "unbelievable animal history" story, both slots,
+  for the next 10 Shorts.** Studio: the channel's top 4 of 90 days are ALL animal-led (Stray dog sergeant 7,312 views / 78.8% stayed;
+  headless chicken 3,995 / 70.9%; bear joins the army 3,805 / 72.0%; CIA spy cat 2,001 / 70.5%), and new-viewer reach FELL 44.5% when we
+  switched to human-only history/war in December. This overrides the 10 Dec "no animal-hero stories" rule (that rule used 30-day
+  Windsor data only; the lifetime numbers say the opposite).
+  - The ANIMAL is the main character in the title, the HEADER and frame 0 (not a human name: "Pigeons steered missiles", not
+    "B.F. Skinner trained pigeons"). The animal must DO something absurd or heroic; keep all E1 opening rules (<= 9-word claim).
+  - Topic queue (animal; fact-check each): Soviet anti-tank dogs that ran back under their OWN tanks; Winnipeg the soldier's bear
+    who became Winnie-the-Pooh; Tama the cat who became a railway stationmaster and saved the line; Bamse the Norwegian navy dog
+    who took drunk sailors back to the ship by bus; Pelorus Jack, the dolphin protected by law for guiding ships; Paul the
+    octopus who predicted the World Cup; Ham the chimp, America's first astronaut; Sergeant Bill the goat who headbutted his
+    way to medals (WW1).
+  - Success test after 10: median views > 1,500 OR median engaged > 62%. Else revert to E1 topics.
 - Favour ONE named person making ONE outrageous decision, or a result that sounds impossible (Champions).
 - **No animal-hero / cute-animal / animal-in-war stories.** An animal is OK only for an absurd human decision (capybara = fish)
   or mortal danger (Tsavo).
@@ -143,6 +155,10 @@ wooden planes" (legend).
 | 11-10 | 11:00 | Lal Bihari, declared dead | 2,638 | 67 | 70 | — | "The Indian government declared a man dead." |
 
 ## Decisions log
+- 2026-12-17 (Karthik shared YouTube Studio analysis): E2 starts: animal-led Shorts in both slots for 10 Shorts (Studio: top 4 of
+  90 days all animal, 2-7K views, 70-79% stayed; new-viewer reach -44.5% after the human-only switch). Studio also says one strong
+  Short a day beats two; our YouTube capacity is already one a day (shared Buffer limit). Long-form "6 Animals That Secretly
+  Changed History" built (videos/longform-6-animals.mp4, 5:32, 16:9) and waiting for Karthik's go-ahead (long-form was paused).
 - 2026-12-17 (night review): E1 kept, judged 19 Dec (5 on YouTube: median 1,173 views vs 1,082; 57% engaged vs 50%). Opening lever
   unchanged: Champions confirms it (event line -14%, backstory line -22%). Ending rule made explicit: outcome goes last, because
   Champions lost 19% right after "Sparta won." (62-65 s). YouTube: plan for ONE post a day at 19:00, since Buffer's limit looks shared with
