@@ -10,6 +10,8 @@ failure since 15 Dec fits this (14 Dec does not; Buffer has not confirmed it). T
 delete or displace it. So our 11:00 YouTube post fails and 19:00 works. Instagram is unaffected: still 2 reels a day.
 - **Test running today:** Farnborough is scheduled on YouTube 17 Dec 11:06 (Buffer 6b21fcbe5737ad86445ff892). Expected: error.
   If it went OUT, the shared-limit theory is wrong: go back to 2 YouTube posts a day (11:0x and 19:1x) and write it here.
+  **RESULT (17 Dec 11:11 IST): it FAILED with the daily-limit error, as expected, so the shared limit holds.** The same post is now scheduled for tonight 19:18
+  (19:00 run: just check it went out; do not schedule it again). The Farnborough reel went out at 11:01.
 - **YouTube order for the 19:00 slot, one a day:** 17 Dec = Farnborough (if 11:06 failed; edit_post the same post to 19:18) ->
   18 Dec = the Short the 19:00 run makes on 17 Dec -> 19 Dec = Stamford Bridge -> then Barb (6b209af848a3319c550e3d6a) ->
   then alternate absurd / war, newest first. Schedule 2-3 min after the previous day's sentAt in that slot.
