@@ -19,6 +19,10 @@ delete or displace it. So our 11:00 YouTube post fails and 19:00 works. Instagra
   "How One Viking Held a Bridge Against an Entire Army (1066)". Description: "In September 1066 a lone Viking with an axe is said to have held Stamford Bridge against King Harold's
   army until three in the afternoon. The story comes from medieval chroniclers, and some historians doubt it. #history #vikings #1066 #stamfordbridge #medieval #militaryhistory #shorts
   Music: "Death and Axes" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
+- **Ready YouTube text for MacGregor (18 Dec slot, ~19:20, 2-3 min after tonight's sentAt; NOT scheduled yet, the 18 Dec 19:00 run does it):** file videos/macgregor-fake-country.mp4, title
+  "The Scammer Who Sold a Fake Country (and 250 People Moved There)". Description: "In 1822 Gregor MacGregor sold land, banknotes and government jobs in Poyais, a Central American country that did not exist.
+  About 250 settlers sailed there and found jungle; more than half of them died. He tried it again in France and was never convicted. #history #gregormacgregor #poyais #scam #truestory #weirdhistory #shorts
+  Music: "Theme for Harold (var. 1)" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
 - **Before any YouTube post:** list_posts for BOTH YouTube channels (6b056f098541f09ecb880bf8, 6b0942f78541f09ecbbecb42), last
   24 h. Already 2 sent = it will fail, so do not schedule. Only 0-1 sent, and the next marble post and 19:00 slot both still
   fit = post the next video in the order above. Never more than 2 of ours a day. Check the post AFTER its due time.
@@ -83,7 +87,7 @@ title, which gives the answer away. (Channel size explains much of that gap, so 
    is on a page added to Chronicle manuscript C in the late 12th century, and historians doubt it. It must be told as "the chronicle
    says" at least once. Supported: he stood alone, an arrow failed, a man went under the bridge and stabbed him from below.
    NOT supported: any number of kills (never say 40). Hook: "One man stopped an entire army on a bridge." Outcome last.
-2. [absurd, 19:00, NEXT, made 17 Dec] **Gregor MacGregor, the man who invented a country** (Poyais, 1822-23). Sibling of Koepenick (one
+2. [DONE 17 Dec, reel 18 Dec 14:00; next absurd item = Great Molasses Flood, or a better checked one] **Gregor MacGregor, the man who invented a country** (Poyais, 1822-23). Sibling of Koepenick (one
    impostor, one outrageous lie). No view count found, so it is a bet, not a proven topic. Checked (history.com, History Today): he
    sold land, printed Poyais banknotes, floated a 200,000-pound loan; about 250 settlers sailed and found jungle; about two thirds
    died; he tried it again in France; never convicted. Sources DISAGREE on the first ship's port, the land price and the trials:
@@ -115,6 +119,7 @@ wooden planes" (legend).
 ## Results log (newest first; views = Buffer 17 Dec or Windsor; engaged % / avg % = Windsor; IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| (YT: order in A, 18 Dec ~19:20) | reel 12-18 14:00 | Gregor MacGregor sold a fake country (Poyais) | (pending) | | | due 18 Dec 14:00 | E1, 77.4 s. S1 2.4 s; S2 250 people sail (2.9 s); S3 savings swapped for its banknotes; S4 a job at its bank; name at 11 s, place + year at 15-16 s; deaths at 48-50 s told straight, music out; "never convicted" + real cathedral is the last line. Sibling of Koepenick, unproven topic |
 | (YT: order in A, 19 Dec) | reel 12-18 11:00 | The axeman of Stamford Bridge (1066) | (pending) | | | due 18 Dec 11:00 | E1, 71.5 s. S1 2.4 s; S2 arrow does nothing (2.9 s); S3 they rush him; place + year at 15-18 s; ship count (300 came, 24 went home) is the last line. Model 1.35M. 'Historians doubt he was real' said at 63 s |
 | (YT tonight, see A) | reel 12-17 11:00 | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #6, 74 s. S1 2.4 s; S2 fake panic; S3 U-boat 10 yards away; year at 16-21 s. Model 664K |
 | 12-16 | 19:15 | Captain of Koepenick | 1,127 (~5 h) | | | due 17 Dec 14:00 | E1 #5, 74.3 s. WATCH 54-59 s: "turned him in. He got four years." settles the story with 3 lines left |
