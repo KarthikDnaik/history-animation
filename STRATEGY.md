@@ -11,7 +11,7 @@ delete or displace it. So our 11:00 YouTube post fails and 19:00 works. Instagra
 - **Test running today:** Farnborough is scheduled on YouTube 17 Dec 11:06 (Buffer 6b21fcbe5737ad86445ff892). Expected: error.
   If it went OUT, the shared-limit theory is wrong: go back to 2 YouTube posts a day (11:0x and 19:1x) and write it here.
   **RESULT (17 Dec 11:11 IST): it FAILED with the daily-limit error, as expected, so the shared limit holds.** The same post is now scheduled for tonight 19:18
-  (19:00 run: just check it went out; do not schedule it again). The Farnborough reel went out at 11:01.
+  (DONE: it went OUT at 19:18:03 IST on 17 Dec, youtube.com/shorts/4b3DEoTTZLE, so one of ours + the marble post fit the limit; next = MacGregor 18 Dec, not before 19:20). The Farnborough reel went out at 11:01.
 - **YouTube order for the 19:00 slot, one a day:** 17 Dec = Farnborough (if 11:06 failed; edit_post the same post to 19:18) ->
   18 Dec = the Short the 19:00 run makes on 17 Dec -> 19 Dec = Stamford Bridge -> then Barb (6b209af848a3319c550e3d6a) ->
   then alternate absurd / war, newest first. Schedule 2-3 min after the previous day's sentAt in that slot.
@@ -121,7 +121,7 @@ wooden planes" (legend).
 |---|---|---|---|---|---|---|---|
 | (YT: order in A, 18 Dec ~19:20) | reel 12-18 14:00 | Gregor MacGregor sold a fake country (Poyais) | (pending) | | | due 18 Dec 14:00 | E1, 77.4 s. S1 2.4 s; S2 250 people sail (2.9 s); S3 savings swapped for its banknotes; S4 a job at its bank; name at 11 s, place + year at 15-16 s; deaths at 48-50 s told straight, music out; "never convicted" + real cathedral is the last line. Sibling of Koepenick, unproven topic |
 | (YT: order in A, 19 Dec) | reel 12-18 11:00 | The axeman of Stamford Bridge (1066) | (pending) | | | due 18 Dec 11:00 | E1, 71.5 s. S1 2.4 s; S2 arrow does nothing (2.9 s); S3 they rush him; place + year at 15-18 s; ship count (300 came, 24 went home) is the last line. Model 1.35M. 'Historians doubt he was real' said at 63 s |
-| (YT tonight, see A) | reel 12-17 11:00 | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #6, 74 s. S1 2.4 s; S2 fake panic; S3 U-boat 10 yards away; year at 16-21 s. Model 664K |
+| 12-17 | 19:18 (reel 12-17 11:00) | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #6, 74 s. S1 2.4 s; S2 fake panic; S3 U-boat 10 yards away; year at 16-21 s. Model 664K |
 | 12-16 | 19:15 | Captain of Koepenick | 1,127 (~5 h) | | | due 17 Dec 14:00 | E1 #5, 74.3 s. WATCH 54-59 s: "turned him in. He got four years." settles the story with 3 lines left |
 | 12-15 | 19:12 | Roy Sullivan, 7 lightning strikes | 1,173 (~29 h) | | | 132 / 25% (<18 h) | E1 #4, 70.4 s. S2 "it kept setting his hair on fire"; episodic, bear twist last |
 | (not on YT) | reel 12-15 11:00 | USS Barb sank a train | (YT limit, failed twice) | | | 130 / 38% | 76.8 s. In the YouTube order, see A |
