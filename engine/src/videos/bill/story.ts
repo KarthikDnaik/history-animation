@@ -66,7 +66,7 @@ const DEF: [Light, SetId, () => number][] = [
   ["day", "front", () => lineStart(10)],  // 20 the front
   ["day", "front", () => at(10, "butted")],  // 21 into the trench
   ["day", "front", () => lineStart(11)],  // 22 the shell
-  ["day", "front", () => at(11, "right")],  // 23 the hole
+  ["day", "front", () => at(11, "theyd")],  // 23 the hole
   ["day", "front", () => lineStart(12)],  // 24 the redcap salutes
   ["day", "front", () => lineStart(13)],  // 25 gas
   ["day", "front", () => at(13, "then")],  // 26 shrapnel
