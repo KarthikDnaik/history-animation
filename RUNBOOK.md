@@ -324,3 +324,11 @@ Cast: `SOL(v)` Prussian soldiers (toon.ts rifle now has a bayonet), `CAPT`, `POL
 LESSONS: wall signs at the top of a frame collide with the HEADER (8-17% of the height): put them in a `grp()` and show them only in shots where they sit lower. Props "hose" and "crate" draw a real hose
 and a bottle crate. The frame after the white flash gets a flash-tinted donor: `fix_flash_koepenick.py` rebuilds it too. gen1.py seed 0 spoke slowly (94 s for 216 words); seed 1 gave 77.5 s, tighten2
 (MAX 0.55) -> 73.4 s. Stills take ~8 s each. Render 5.1-6.9 s/frame at SCALE 1.333 CONC 2, 12 chunks of 150-250 frames, 3 h 45 min in all, no restarts.
+**17 Dec 2026 (The axeman of Stamford Bridge, 11:00 slot of 18 Dec, made a day ahead):** reusable in `src/videos/stamford/sets.ts`: a set `br` (river along x, timber bridge along z at x 0 with a real gap in
+the planks, reeds, oaks `oak()`, striped Viking tents `campTent()`, shield stacks, a church wall with a mass dial at x 60), `ric` (river bank with beached longships and heaps of mail `mailHeap()`), `fleet` (open sea,
+`longship(b, matrix, v, {sail, lo, L})`; `dyn.few` = exactly 24 ships), `scr` (stone scriptorium, desk, page texture, quill). toon.ts: `hat: "nasal"` (conical helmet), `hat: "tonsure"`, outfit `beard` and `mail`,
+two-handed axe prop `["dane", k]` (0 rest, 0.5 raised, 1 swung through) + `axeman()` / `swingK()`; cards `fxRound`, `fxKite`, `fxMailShirt`, `fxRaven`, `fxDial`, `fxBoard`, `fxMile`, `fxSpearV`; a galloping `horse()`.
+LESSONS: a camera looking toward +z mirrors x (screen right = -x). A gallop needs a camera that travels with the horse, otherwise it reads as a treadmill. Captions sit at 70-78% of the height: keep signs and numbers above 66%.
+gen1.py (cap 1400) seed 0 gave a full 81.9 s take of 203 words; `tighten2.py in.wav w.json out.wav 0.48` (max pause is now the 4th argument) -> 70.6 s. Render 5.3-7.3 s/frame at SCALE 1.333 CONC 2, 12 chunks, no restarts.
+The white-flash frames came out clean this time (no fix_flash needed). Sources: Henry of Huntingdon (axe, until the ninth hour = 3 pm, boat, spear through the planks), Chronicle C late-12th-c. addition (arrow failed),
+Heimskringla (armour left behind, riders, reinforcements in mail), Chronicle D (24 ships). 185 miles = Historic England battlefield report.

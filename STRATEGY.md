@@ -73,7 +73,7 @@ decision, and a title that leaves the outcome OPEN. Same 300 Champions story: 88
 title, which gives the answer away. (Channel size explains much of that gap, so treat it as a hint.)
 
 ## Topic queue (views are the competitor's; fact-check before scripting)
-1. [war, 11:00, NEXT, for the 18 Dec reel] **The lone axeman of Stamford Bridge**, 1066 (1.35M). SOURCE CORRECTED 17 Dec: the story
+1. [DONE 17 Dec, reel 18 Dec; next war item = Jules Brunet] **The lone axeman of Stamford Bridge**, 1066 (1.35M). SOURCE CORRECTED 17 Dec: the story
    is on a page added to Chronicle manuscript C in the late 12th century, and historians doubt it. It must be told as "the chronicle
    says" at least once. Supported: he stood alone, an arrow failed, a man went under the bridge and stabbed him from below.
    NOT supported: any number of kills (never say 40). Hook: "One man stopped an entire army on a bridge." Outcome last.
@@ -109,6 +109,7 @@ wooden planes" (legend).
 ## Results log (newest first; views = Buffer 17 Dec or Windsor; engaged % / avg % = Windsor; IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| (YT: order in A, 19 Dec) | reel 12-18 11:00 | The axeman of Stamford Bridge (1066) | (pending) | | | due 18 Dec 11:00 | E1, 71.5 s. S1 2.4 s; S2 arrow does nothing (2.9 s); S3 they rush him; place + year at 15-18 s; ship count (300 came, 24 went home) is the last line. Model 1.35M. 'Historians doubt he was real' said at 63 s |
 | (YT tonight, see A) | reel 12-17 11:00 | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | due 17 Dec 11:00 | E1 #6, 74 s. S1 2.4 s; S2 fake panic; S3 U-boat 10 yards away; year at 16-21 s. Model 664K |
 | 12-16 | 19:15 | Captain of Koepenick | 1,127 (~5 h) | | | due 17 Dec 14:00 | E1 #5, 74.3 s. WATCH 54-59 s: "turned him in. He got four years." settles the story with 3 lines left |
 | 12-15 | 19:12 | Roy Sullivan, 7 lightning strikes | 1,173 (~29 h) | | | 132 / 25% (<18 h) | E1 #4, 70.4 s. S2 "it kept setting his hair on fire"; episodic, bear twist last |

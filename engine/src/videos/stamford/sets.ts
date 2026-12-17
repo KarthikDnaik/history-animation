@@ -480,7 +480,7 @@ export const STAGE: Record<number, StageFn> = {
   // 21 GO!
   21: (c) => { const u = c.t - ST(21); who(c, 2, HARD, "hard", [-0.45, 0, -7.4], { expr: u % 0.5 < 0.28 ? "laugh" : "shock", look: 0.6, prop: P("point"), lean: 0.04 * Math.sin(c.t * 8) }, 1.2); vik(c, 3, [0.95, 0, -8.0], { expr: "nervous", look: -0.5, prop: P("salute") }, false); vik(c, 8, [1.5, 0, -8.6], { expr: "shock", look: -0.5 }, false); crowdV(c, 6, -9.5, -11.5, 1.2); },
   // 22 riders racing
-  22: (c) => { const u = c.t - ST(22); for (let k = 1; k >= 0; k--) { const x = -0.5 - 0.95 * k + 0.25 * u, z = -15.2 - 1.1 * k, bob = 0.14 * Math.abs(Math.sin(c.t * 11 + k)); vik(c, 12 + k, [x - 0.05, 0.62 + bob, z - 0.04], { mode: "sit", expr: k ? "shock" : "stern", look: 0.8, lean: -0.14 }, false, 0.92); horse(c, x, z, Math.sin(c.t * 11 + k), 2.35, k); } dust(c, 23, -2.4, -0.4, -15.4, -14.8, 6, 1.0); },
+  22: (c) => { const u = c.t - ST(22); for (let k = 1; k >= 0; k--) { const x = -2.6 - 0.95 * k + 2.05 * u, z = -15.2 - 1.1 * k, bob = 0.14 * Math.abs(Math.sin(c.t * 11 + k)); vik(c, 12 + k, [x - 0.05, 0.62 + bob, z - 0.04], { mode: "sit", expr: k ? "shock" : "stern", look: 0.8, lean: -0.14 }, false, 0.92); horse(c, x, z, Math.sin(c.t * 11 + k), 2.35, k); } dust(c, 23, -4.2 + 2.05 * u, -2.4 + 2.05 * u, -15.4, -14.8, 6, 1.0); },
   // 23 he just stood there
   23: (c) => { crowdV(c, 5, -7.5, -10, 0.9); axeman(c, AX, 0, { expr: "neutral", look: 0 }); },
   // 24 the chronicler
