@@ -13,6 +13,10 @@ delete or displace it. So our 11:00 YouTube post fails and 19:00 works. Instagra
 - **YouTube order for the 19:00 slot, one a day:** 17 Dec = Farnborough (if 11:06 failed; edit_post the same post to 19:18) ->
   18 Dec = the Short the 19:00 run makes on 17 Dec -> 19 Dec = Stamford Bridge -> then Barb (6b209af848a3319c550e3d6a) ->
   then alternate absurd / war, newest first. Schedule 2-3 min after the previous day's sentAt in that slot.
+- **Ready YouTube text for Stamford Bridge (19 Dec slot; not scheduled yet; reel = Buffer 6b234c05df101201b0c9d2ab):** file videos/stamford-bridge-axeman.mp4, title
+  "How One Viking Held a Bridge Against an Entire Army (1066)". Description: "In September 1066 a lone Viking with an axe is said to have held Stamford Bridge against King Harold's
+  army until three in the afternoon. The story comes from medieval chroniclers, and some historians doubt it. #history #vikings #1066 #stamfordbridge #medieval #militaryhistory #shorts
+  Music: "Death and Axes" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
 - **Before any YouTube post:** list_posts for BOTH YouTube channels (6b056f098541f09ecb880bf8, 6b0942f78541f09ecbbecb42), last
   24 h. Already 2 sent = it will fail, so do not schedule. Only 0-1 sent, and the next marble post and 19:00 slot both still
   fit = post the next video in the order above. Never more than 2 of ours a day. Check the post AFTER its due time.
