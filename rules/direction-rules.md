@@ -60,3 +60,19 @@ Copy the reference "money haircut" short exactly; do not mix in the earlier edit
 - Proven topics only (stories that already have 1M+ view Shorts elsewhere), retold better.
 - Persistent top title line (HEADER) + word-by-word captions with red stakes words / yellow names and numbers.
 - Real composed music (Kevin MacLeod, CC BY 4.0, credit in every description) ~10 LU under the voice instead of the quiet bed.
+
+
+## Story loop (18 Dec 2026, reference reel "dopamine addiction loop") - applies to EVERY script
+Dopamine peaks when the outcome is
+  UNCERTAIN, so build each script as 2-3 cascading loops, each one 4 beats, and start the next loop the instant one pays off:
+  1. STAKES = a character to root for (the ANIMAL in E2) + something at risk + urgency. Not life-or-death necessarily, just personal.
+  2. BIG QUESTION = give just enough context that one question pops up ("will the dogs stop the tanks?"). Never answer it in the
+     same sentence.
+  3. HEAD FAKE = lead the viewer to expect A, then snap to B (contrast). This is the twist, the line that really hooks.
+  4. REHOOK = within one sentence of the head fake, open the next question (no "so", no recap, no breathing line). Final loop: end
+     abruptly on its head fake, no rehook (that is our abrupt ending).
+  Before rendering, label every sentence S/Q/H/R in a comment in story.ts. A script with a loop that has no H, or a gap of more
+  than one sentence between H and the next R, is rewritten. Example (Soviet anti-tank dogs): S "The Soviets strapped bombs to
+  dogs to stop German tanks." Q "Trained to run under a tank... would they?" H "They ran under SOVIET tanks." R "Because of how
+  they were trained." -> loop 2: S/Q the diesel smell, H "the German tanks ran on petrol", R "and the gunfire scared them" ->
+  loop 3: H "so they ran back to their own trenches, bombs still on." END.

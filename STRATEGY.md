@@ -104,6 +104,19 @@ Reserve animals: Winnipeg the bear, Pelorus Jack, Paul the octopus. Soviet anti-
 If E2 stops: Jules Brunet (739K), Cap Trafalgar vs Carmania (560K), Great Molasses Flood, Yamaguchi. None fact-checked.
 
 ## Experiment in progress
+- **STORY LOOP (every script, from 18 Dec; Karthik's reference reel "the dopamine addiction loop").** Dopamine peaks when the outcome is
+  UNCERTAIN, so build each script as 2-3 cascading loops, each one 4 beats, and start the next loop the instant one pays off:
+  1. STAKES = a character to root for (the ANIMAL in E2) + something at risk + urgency. Not life-or-death necessarily, just personal.
+  2. BIG QUESTION = give just enough context that one question pops up ("will the dogs stop the tanks?"). Never answer it in the
+     same sentence.
+  3. HEAD FAKE = lead the viewer to expect A, then snap to B (contrast). This is the twist, the line that really hooks.
+  4. REHOOK = within one sentence of the head fake, open the next question (no "so", no recap, no breathing line). Final loop: end
+     abruptly on its head fake, no rehook (that is our abrupt ending).
+  Before rendering, label every sentence S/Q/H/R in a comment in story.ts. A script with a loop that has no H, or a gap of more
+  than one sentence between H and the next R, is rewritten. Example (Soviet anti-tank dogs): S "The Soviets strapped bombs to
+  dogs to stop German tanks." Q "Trained to run under a tank... would they?" H "They ran under SOVIET tanks." R "Because of how
+  they were trained." -> loop 2: S/Q the diesel smell, H "the German tanks ran on petrol", R "and the gunfire scared them" ->
+  loop 3: H "so they ran back to their own trenches, bombs still on." END.
 - **E2 (from 18 Dec): animal-led stories.** Counts YouTube uploads only; #1 = 19 Dec. Baseline: 30-day median 1,089 views, 51% engaged.
   WIN after 10 = median views > 1,500 OR median engaged > 62%. Otherwise back to E1 topics.
   **Early stop after 4:** median views < 900 AND median engaged < 50% -> stop and go back to E1 topics.
@@ -149,6 +162,8 @@ If E2 stops: Jules Brunet (739K), Cap Trafalgar vs Carmania (560K), Great Molass
 | 11-10 | 11:00 | Lal Bihari, declared dead | 2,638 | 67 | 70 | — | "The Indian government declared a man dead." |
 
 ## Decisions log
+- 2026-12-18: STORY LOOP rule added for every script (stakes -> big question -> head fake -> rehook, 2-3 cascading loops), from
+  Karthik's reference reel. Judge with E2: look at the retention curve right after each head fake.
 - 2026-12-18 (night review): **E1 closed, KEPT** (neither win nor loss): 4 Shorts with data = median 1,199 views (+11% on 1,082) and 55%
   engaged (baseline 50%); targets were 60% / 1,500 / 5,000. Closed a day early because E2 starts today and Farnborough + Koepenick can no
   longer lift either median to its target. **E2 (animals, Karthik's choice) is now the only experiment.** Changes: (1) the old "no animal-hero"
