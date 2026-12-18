@@ -339,3 +339,12 @@ toon.ts (this copy): `nocock: true` removes the tricolour cockade from the bicor
 template as 3rd argument (koepenick is a better start than coffee). gen1.py seed 0 spoke slowly (98 s for 209 words), seed 1 gave 87.3 s, tighten2 (0.42) -> 76.5 s. Render 4.1-7.7 s/frame at SCALE 1.333 CONC 2 (streets and docks are the slow ones),
 12 chunks of 155-240 frames, about 3 h 45 min, no restarts. The flash frame 327 glitched: `fix_flash_poyais.py`. Logs are `log_<first frame>.txt` without zero padding and stay empty until the chunk ends.
 Sources: history.com, Wikipedia, amusingplanet, academickids (passport line), History Today. Weakest line: "running its national bank" (a banker promised a post is in several sources; that he was to head the Bank of Poyais is only in Wikipedia).
+**18 Dec 2026 (Sergeant Bill, the goat, 11:00 slot of 19 Dec, made a day ahead):** reusable in `src/videos/bill/`: a goat card `goatSide()` in toon.ts (stand / walk / run (head lowered
+to charge) / rear (front hooves on a rail) / lie; eyes lid, smug, shock, angry, blink, happy, woozy; chew, talk, a paper list hanging from the mouth, a torn scrap; blue blanket with
+0-3 chevrons and a falling chevron, 0-3 medals, hurt 1 (blood) / 2 (bandages)) drawn through `bill()` in sets.ts. Sets: `court` (a barn courtroom with a dais bench, Union flag, prisoner's
+dock x 0; orderly room with a "BATTALION ROLL" pigeonhole x 20; a stable stall x 40; immigration counter x 60), `rail` (Amesbury platform + train x 0, an orange crate with a stencil and
+loose oranges; Broadview prairie platform with grain elevators and wheat x 100), `front` (a trench cut open like a doll's house x 0 (ground top GY 1.1), a camp yard x 60, a lathe shell
+crater with its front cut away x 120, no-man's-land with a sandbag parapet x 180). Cards: the bitten roll `rollDraw(n)`, ORDERS, chewed scraps, an immigration form, gas as olive smoke
+puffs (fxGas reads neon; fxSmoke tinted [176,172,96] is right). gen1.py seed 0 gave a 69.8 s take of 202 words, no tightening needed. The container restarted once just after the
+render started (the batch re-runs cleanly). Render ~5 s/frame at SCALE 1.333 CONC 2, 12 chunks of 89-211 frames, 2 h 55 min. CRF 20 at 1440p made a 112 MB file that GitHub REFUSES (100 MB limit):
+encode with `-b:v 9500k -maxrate 12M -bufsize 20M` (85 MB). Hook check: frame 0 = goat in the dock with the gavel already banging; no date or name line before 24 s.

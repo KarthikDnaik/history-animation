@@ -17,6 +17,11 @@ displace it. Instagram is unaffected: 2 reels a day.
   Description: "In September 1066 a lone Viking with an axe is said to have held Stamford Bridge against King Harold's army until three in the
   afternoon. The story comes from medieval chroniclers, and some historians doubt it. #history #vikings #1066 #stamfordbridge #medieval
   #militaryhistory #shorts Music: "Death and Axes" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
+- **Sergeant Bill text (YouTube 19 Dec ~19:20, the first E2 Short):** file videos/sergeant-bill-goat-trial.mp4, title "The Army Put This Goat on Trial for Eating Its Paperwork".
+  Description: "In WW1 the 5th Canadian Battalion's goat mascot, Sergeant Bill, ate the battalion's list of soldiers and was court-martialled. He was
+  smuggled to France in an orange crate, reportedly butted three men into a trench seconds before a shell landed, was gassed and wounded, guarded a German
+  prisoner in a shell crater, and came home to Broadview, Saskatchewan with three medals. #history #ww1 #sergeantbill #goat #animalsinwar #canadianhistory
+  #weirdhistory #shorts Music: "Fig Leaf Times Two" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0". Reel already scheduled 19 Dec 11:00 (Buffer 6b248e784487d8c9691414ad).
 - **MacGregor text (reserve):** file videos/macgregor-fake-country.mp4, title "The Scammer Who Sold a Fake Country (and 250 People Moved There)".
   Description: "In 1822 Gregor MacGregor sold land, banknotes and government jobs in Poyais, a Central American country that did not exist.
   About 250 settlers sailed there and found jungle; more than half of them died. He tried it again in France and was never convicted. #history
@@ -81,7 +86,7 @@ displace it. Instagram is unaffected: 2 reels a day.
   already move in the first second, and 16 of 18 explainers hold ONE unbroken shot for the first 6 s. We cut about every 2 s. Candidate E3.
 
 ## Topic queue (no view counts found for these, vidIQ being empty: bets chosen for fit. Fact-check each again before scripting)
-1. [11:00 run, tonight] **Sergeant Bill, the goat court-martialled for eating the paperwork** (Canada, WW1). Closest sibling of Stubby. Hook: "The
+1. [DONE 18 Dec, reel 19 Dec 11:00] **Sergeant Bill, the goat court-martialled for eating the paperwork** (Canada, WW1). Closest sibling of Stubby. Hook: "The
    army put a goat on trial." Checked (Wikipedia, CBC): mascot of the 5th Battalion, smuggled to England against orders, rank of sergeant, ate
    the battalion's personnel roll, court-martialled twice, wounded, 1914 Star + two more medals, went home to his owner; stuffed, now in
    Broadview museum. Say "reportedly" for: hearing shells early, butting men into a trench, cornering three enemy guardsmen. Skip his death year.
@@ -119,6 +124,7 @@ If E2 stops: Jules Brunet (739K), Cap Trafalgar vs Carmania (560K), Great Molass
 ## Results log (newest first; views = Windsor 18 Dec, or Buffer (16 Dec reading) where marked B; engaged % / avg % = Windsor; IG = views / 3-s skip)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| (YT: 19 Dec ~19:20, see A) | reel 12-19 11:00 | Sergeant Bill, the goat put on trial (WW1) | (pending) | | | due 19 Dec 11:00 | E2 #1, 70.7 s. S1 1.6 s (7 words); S2 he ate the list (2.4 s); S3 the search; S4 arrested again for charging an officer; year at 24 s; name only inside "leave Sergeant Bill in England"; outcome (Daisy) at 65 s, the list joke last; music "Fig Leaf Times Two" (comedy) |
 | (YT: reserve, see A) | reel 12-18 14:00 | Gregor MacGregor sold a fake country (Poyais) | (pending) | | | due 18 Dec 14:00 | E1, 77.4 s. S1 2.4 s; S2 250 people sail (2.9 s); S3 savings swapped for its banknotes; S4 a job at its bank; name at 11 s, place + year at 15-16 s; deaths at 48-50 s told straight, music out; "never convicted" + real cathedral is the last line. Sibling of Koepenick, unproven topic |
 | (YT: 18 Dec ~19:20, see A) | reel 12-18 11:00 | The axeman of Stamford Bridge (1066) | (pending) | | | due 18 Dec 11:00 | E1, 71.5 s. S1 2.4 s; S2 arrow does nothing (2.9 s); S3 they rush him; place + year at 15-18 s; ship count (300 came, 24 went home) is the last line. Model 1.35M. 'Historians doubt he was real' said at 63 s |
 | 12-17 | 19:18 (reel 12-17 11:00) | HMS Farnborough, let a torpedo hit his own ship | (pending) | | | 1,856 / 24% (<15 h) | E1 #6, 74 s. S1 2.4 s; S2 fake panic; S3 U-boat 10 yards away; year at 16-21 s. Model 664K |
