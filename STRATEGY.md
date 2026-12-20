@@ -162,6 +162,9 @@ If E2 stops: Jules Brunet (739K), Cap Trafalgar vs Carmania (560K), Great Molass
 | 11-10 | 11:00 | Lal Bihari, declared dead | 2,638 | 67 | 70 | — | "The Indian government declared a man dead." |
 
 ## Decisions log
+- 2026-12-20 23:17 IST: long-form "6 Animals That Secretly Changed History" posted on YouTube (Karthik approved; Buffer 6b2814a71ade8fa540b0b80b,
+  shareNow). It uses one YouTube post in the rolling 24 h: do not schedule a Nuke Short on YouTube before 21 Dec 23:20 IST.
+  YouTube backlog (finished, not yet on YouTube): MacGregor, Stamford Bridge, Sergeant Bill, USS Barb. All runs 19-20 Dec failed on usage limits.
 - 2026-12-18: STORY LOOP rule added for every script (stakes -> big question -> head fake -> rehook, 2-3 cascading loops), from
   Karthik's reference reel. Judge with E2: look at the retention curve right after each head fake.
 - 2026-12-18 (night review): **E1 closed, KEPT** (neither win nor loss): 4 Shorts with data = median 1,199 views (+11% on 1,082) and 55%
