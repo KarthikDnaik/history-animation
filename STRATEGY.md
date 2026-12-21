@@ -31,6 +31,10 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
   Description: "Since 1972 the Norwegian King's Guard has kept a king penguin at Edinburgh Zoo as its mascot, and promoted him every few visits. When the first Nils Olav died
   in 1987, a lookalike took his name and rank. He was knighted in 2008, and the third Nils Olav became a major general in 2023. #history #penguin #nilsolav #norway
   #edinburghzoo #animalsinwar #weirdhistory #shorts Music: "March of the Spoons" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
+- **Tama text (E2, finished 21 Dec, reel 22 Dec 14:00):** file videos/tama-stationmaster-cat.mp4, title "A Dying Railway Hired a Stray Cat (Then Made Her an Executive)".
+  Description: "In 2007 Japan's struggling Kishigawa line made Tama, a stray calico, stationmaster of Kishi Station, paid in cat food. Passengers came back, tourists
+  followed, a governor knighted her, the railway made her an executive, and one study credited her with 1.1 billion yen. After a Shinto funeral in 2015 she was
+  enshrined as a goddess, and a cat still holds the job. #history #cat #tama #japan #stationmaster #animals #weirdhistory #shorts Music: "Two Finger Johnny" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
 - **Instagram:** 2 reels a day, 11:00 and 14:00 IST. Every finished Short is ALREADY on Instagram (last reel 19 Dec), so reels need NEW builds.
   If only one Short gets built in a day, it takes the 11:00 reel (11:00 reels: 1,836-1,866 views; 14:00 reels mostly 130-353).
 - **Each run builds ONE new animal Short** (reel: 11:00 run -> tomorrow 11:00, 19:00 run -> tomorrow 14:00) and writes its ready YouTube text
@@ -88,7 +92,7 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
 1. ~~Nils Olav~~ DONE 21 Dec (11:00 run). Next: **Tama** below. (was: Nils Olav, the penguin who is a major general (Norwegian King's Guard, Edinburgh Zoo). Line 1 as a choice: "Norway's army promoted
    a penguin to general." Checked: lance corporal 1972, sergeant 1987, knighted 2008 with ~130 guardsmen on parade, brigadier 2016, major general
    21 Aug 2023. Skip "third-highest rank", "named after King Olav" and that man's 1961 rank. Check how many penguins have held the name.
-2. **Tama, the cat who became a railway executive** (Japan). Stationmaster 5 Jan 2007, executive officer 2011, paid in cat food, passengers
+2. ~~Tama~~ DONE 21 Dec (19:00 run, reel 22 Dec 14:00). (was: **Tama, the cat who became a railway executive** (Japan). Stationmaster 5 Jan 2007, executive officer 2011, paid in cat food, passengers
    1.92M -> 2.27M, Shinto funeral, made a goddess Aug 2015. Say "credited with" saving the line.
 3. **Bamse, the navy dog who took the bus to fetch his sailors** (Norwegian ship in Scotland, WW2). Crew member 9 Feb 1940, own bus pass,
    military funeral 1944, PDSA Gold Medal 2006. The bus, knife and rescue stories rest on one book: say "the story goes".
@@ -121,6 +125,7 @@ Yamaguchi, Great Molasses Flood. None fact-checked.
 ## Results log (newest first; YouTube = Windsor 20 Dec; IG = views / 3-s skip / avg watch s)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| (YT: backlog, E2) | reel 12-22 14:00 | Tama, the stray cat made stationmaster, executive, goddess | (pending) | | | (pending) | E2 (animal with a JOB + RANK), 74.2 s, Farnborough template: S1 2.7 s (choice), reveal "last hope" 13 s, name/year at 22 s, ends "It still goes to a cat." Music Two Finger Johnny |
 | (YT: backlog, E2) | reel 12-21 11:00 | Nils Olav, the penguin knighted + made major general | (pending) | | | (pending) | E2 #2-4 (animal with a RANK), 78.6 s, Farnborough template: S1 2.5 s, reveal at 14.7 s, end on 'still ranks above'. Music March of the Spoons |
 | (YT: 22 Dec ~23:30) | reel 12-19 11:00 | Sergeant Bill, the goat put on trial (WW1) | (pending) | | | 1,866 / 22% / 30 | E2 #1, 70.7 s. S1 1.6 s; outcome at 65 s, list joke last; comedy music. Best reel of the month |
 | (YT: 21 Dec 23:25) | reel 12-18 11:00 | The axeman of Stamford Bridge (1066) | (pending) | | | 1,836 / 25% / 34 | 2x sibling of Farnborough, 71.5 s. Model 1.35M. Same-time control for E2 |
