@@ -348,3 +348,10 @@ crater with its front cut away x 120, no-man's-land with a sandbag parapet x 180
 puffs (fxGas reads neon; fxSmoke tinted [176,172,96] is right). gen1.py seed 0 gave a 69.8 s take of 202 words, no tightening needed. The container restarted once just after the
 render started (the batch re-runs cleanly). Render ~5 s/frame at SCALE 1.333 CONC 2, 12 chunks of 89-211 frames, 2 h 55 min. CRF 20 at 1440p made a 112 MB file that GitHub REFUSES (100 MB limit):
 encode with `-b:v 9500k -maxrate 12M -bufsize 20M` (85 MB). Hook check: frame 0 = goat in the dock with the gavel already banging; no date or name line before 24 s.
+**21 Dec 2026 (Nils Olav, the penguin general, 11:00 slot):** reusable in `src/videos/nils/`: a king penguin card `penguinSide()` in toon.ts (stand / walk; eyes lid, smug, proud, shock, happy, sad, blink;
+`flip`/`flipF` raise the flippers, `head`, `talk`, `young` (0.9 size), `knight` (star on a red ribbon), `rank` 0-7 drawn as a red band on the near flipper: 1-3 chevrons, 4 crown, 5 crown + 2 stars, 6 crown + 3 stars,
+7 star + crossed sword/baton) and `fxRankBand(p, rank)` for close-ups; a `zoo` set in sets.ts (paved parade lawn, stone kerb + iron railing at z -2.4, pool, boulder wall, Norwegian flags, PENGUINS ROCK sign; a rock shelf for
+the colony at x ZR 40, top y 0.33); King's Guard cast `GRD(v)`, officer `EGL(old)`, a khaki general `GEN`; `column()` (marching column relative to shot start), `ranks()`, sword / letter / service record / photo / plaque /
+rank-ladder cards. LESSONS: penguin cards look ~1.35x bigger in close-ups than the metre maths says: frame close-ups from ~2.8 m and look at y ~1.05. A full-height paper card in a close-up runs into the captions:
+use h 0.8 at y look+0.1. gen1.py seed 0 gave 85.9 s for 221 words, tighten2 0.42 -> 77.7 s; words2 put "A hundred and thirty" and two short lines on zero length: re-timed from librosa.effects.split by hand.
+Render 4.5-5.0 s/frame at SCALE 1.333 CONC 2, 11 chunks of 175-262 frames, 3 h 15 min, no restarts; fill_bad_nils.py (tiledet) filled 28-35 frames per chunk, grids clean, the flash frames were clean.

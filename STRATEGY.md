@@ -27,6 +27,10 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
   Description: "In 1822 Gregor MacGregor sold land, banknotes and government jobs in Poyais, a Central American country that did not exist.
   About 250 settlers sailed there and found jungle; more than half of them died. He tried it again in France and was never convicted. #history
   #gregormacgregor #poyais #scam #truestory #weirdhistory #shorts Music: "Theme for Harold (var. 1)" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
+- **Nils Olav text (E2, finished 21 Dec, reel 21 Dec 11:00):** file videos/nils-olav-penguin-general.mp4, title "Norway's Army Knighted a Penguin (Then Made Him a General)".
+  Description: "Since 1972 the Norwegian King's Guard has kept a king penguin at Edinburgh Zoo as its mascot, and promoted him every few visits. When the first Nils Olav died
+  in 1987, a lookalike took his name and rank. He was knighted in 2008, and the third Nils Olav became a major general in 2023. #history #penguin #nilsolav #norway
+  #edinburghzoo #animalsinwar #weirdhistory #shorts Music: "March of the Spoons" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0".
 - **Instagram:** 2 reels a day, 11:00 and 14:00 IST. Every finished Short is ALREADY on Instagram (last reel 19 Dec), so reels need NEW builds.
   If only one Short gets built in a day, it takes the 11:00 reel (11:00 reels: 1,836-1,866 views; 14:00 reels mostly 130-353).
 - **Each run builds ONE new animal Short** (reel: 11:00 run -> tomorrow 11:00, 19:00 run -> tomorrow 14:00) and writes its ready YouTube text
@@ -81,7 +85,7 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
 - Hook study of 46 animated Shorts with 60M+ views: 43 move in the first second; 16 of 18 explainers hold ONE shot for the first 6 s (E3 candidate).
 
 ## Topic queue (fact-check again before scripting; vidIQ empty, so no view counts)
-1. **Nils Olav, the penguin who is a major general** (Norwegian King's Guard, Edinburgh Zoo). Line 1 as a choice: "Norway's army promoted
+1. ~~Nils Olav~~ DONE 21 Dec (11:00 run). Next: **Tama** below. (was: Nils Olav, the penguin who is a major general (Norwegian King's Guard, Edinburgh Zoo). Line 1 as a choice: "Norway's army promoted
    a penguin to general." Checked: lance corporal 1972, sergeant 1987, knighted 2008 with ~130 guardsmen on parade, brigadier 2016, major general
    21 Aug 2023. Skip "third-highest rank", "named after King Olav" and that man's 1961 rank. Check how many penguins have held the name.
 2. **Tama, the cat who became a railway executive** (Japan). Stationmaster 5 Jan 2007, executive officer 2011, paid in cat food, passengers
@@ -117,6 +121,7 @@ Yamaguchi, Great Molasses Flood. None fact-checked.
 ## Results log (newest first; YouTube = Windsor 20 Dec; IG = views / 3-s skip / avg watch s)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| (YT: backlog, E2) | reel 12-21 11:00 | Nils Olav, the penguin knighted + made major general | (pending) | | | (pending) | E2 #2-4 (animal with a RANK), 78.6 s, Farnborough template: S1 2.5 s, reveal at 14.7 s, end on 'still ranks above'. Music March of the Spoons |
 | (YT: 22 Dec ~23:30) | reel 12-19 11:00 | Sergeant Bill, the goat put on trial (WW1) | (pending) | | | 1,866 / 22% / 30 | E2 #1, 70.7 s. S1 1.6 s; outcome at 65 s, list joke last; comedy music. Best reel of the month |
 | (YT: 21 Dec 23:25) | reel 12-18 11:00 | The axeman of Stamford Bridge (1066) | (pending) | | | 1,836 / 25% / 34 | 2x sibling of Farnborough, 71.5 s. Model 1.35M. Same-time control for E2 |
 | (YT: reserve) | reel 12-18 14:00 | Gregor MacGregor sold a fake country | (pending) | | | 1,334 / 25% / 30 | 77.4 s. Best 14:00 reel since Tsavo |
