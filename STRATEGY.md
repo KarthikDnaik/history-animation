@@ -1,5 +1,7 @@
 # Nuke In Action: live growth strategy
 
+> **OVERRIDE (21 Dec 2026, Karthik): every new Short is made in the 3D Sketchfab style (section "3D Sketchfab Shorts are the standard" at the bottom) — NOT the flat 2D cartoon house style. Zero mistakes; never cut quality or cost. Reference build: engine/src/videos/dogs. Voice: ElevenLabs MCP (Declan Sage). If you cannot reach that quality in this run, do not post a lesser video: post nothing and say so.**
+
 The daily review task rewrites this file. Both Short runs (11:00 and 19:00 IST) read it FIRST. Where it
 differs from RUNBOOK.md or the run's own prompt, this file wins.
 
