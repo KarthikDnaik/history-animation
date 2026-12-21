@@ -167,3 +167,11 @@ Yamaguchi, Great Molasses Flood. None fact-checked.
 - 2026-12-15: "Ship every slot" made lever #1 after 8 of 10 slots were missed 10-13 Dec.
 - 2026-12-10: animal-hero topics dropped (5 Shorts at 219-512 views); REVERSED 17 Dec by E2.
 - 2026-12-09: E1 started: the swipe-away in the first seconds is the bottleneck. Sentence 1 <= 9 words / <= 3 s.
+
+## 21 Dec 2026 — 3D Sketchfab Shorts are the standard (E3)
+- Karthik: "zero mistakes", "don't make lame videos to cut cost". New Shorts are full 3D (Remotion + three.js): real CC-BY/CC0 Sketchfab models, lively world (fog, snow, fire, lights), smooth moving cameras, no cost-cutting. Engine: engine/src/videos/dogs (reference build).
+- Voice: ElevenLabs MCP, "Declan Sage" voice_id kqVT88a5QfII1HNAEPTJ, model eleven_v4, 1 take. Word timings via faster-whisper -> words.json drives cuts/captions.
+- Lessons: tanks must drive laterally with a tracking camera (creeping toward a fixed camera reads as "enlarging"); soldiers need looping/ping-pong idle clips, frustumCulled=false; keep cameras out of geometry; per-shot fog override.
+- Render CONC=1, ~1h40 for 1433 frames @1080x1920. Check contact sheet before posting.
+- Credits in every description: music (Kevin MacLeod CC BY) + model creators. Sketchfab token only via env SKETCHFAB_TOKEN, never committed.
+- Posted: Soviet anti-tank dogs -> YouTube 22 Dec 23:30 IST, Instagram 22 Dec 11:00 IST.
