@@ -121,8 +121,8 @@ function build(): Promise<World> {
     const tuftM = new THREE.MeshStandardMaterial({ vertexColors: true, side: THREE.DoubleSide, roughness: 0.95 });
     const scatter = (x0: number, x1: number, z0: number, z1: number, nRock: number, nGrass: number, nStake: number) => { const M = new THREE.Matrix4(), Q = new THREE.Quaternion();
       const inst = (g: THREE.BufferGeometry, m: THREE.Material, n: number, f: (i: number) => [THREE.Vector3, THREE.Euler, THREE.Vector3] | null) => { const I = new THREE.InstancedMesh(g, m, n); let k = 0; for (let i = 0; i < n; i++) { const r = f(i); if (!r) continue; M.compose(r[0], Q.setFromEuler(r[1]), r[2]); I.setMatrixAt(k++, M); } I.count = k; I.castShadow = g !== tuft; I.receiveShadow = true; I.frustumCulled = false; I.userData.all = (I.instanceMatrix.array as Float32Array).slice(0, k * 16); I.userData.far = g === tuft ? 42 : 75; CULL.push(I); scene.add(I); };
-      inst(bGeo, bMat, nRock, () => { const x = lerp(x0, x1, rr()), z = lerp(z0, z1, rr()), s = 0.05 + 0.27 * rr() ** 3; if (inTrench(x, z)) return null; return [V(x, ground(x, z) + s * 0.1, z), new THREE.Euler(rr() * 0.6, rr() * 6.28, rr() * 0.6), V(s, s * (0.7 + 0.5 * rr()), s)]; });
-      let cx = 0, cz = 0; inst(tuft, tuftM, nGrass, (i) => { if (i % 9 === 0) { cx = lerp(x0, x1, rr()); cz = lerp(z0, z1, rr()); } const x = cx + (rr() - 0.5) * 1.5, z = cz + (rr() - 0.5) * 1.5, s = 0.6 + 0.8 * rr(); if (inTrench(x, z)) return null; return [V(x, ground(x, z) - 0.015, z), new THREE.Euler((rr() - 0.5) * 0.25, rr() * 6.28, (rr() - 0.5) * 0.25), V(s, s, s)]; });
+      inst(bGeo, bMat, nRock, () => { const x = lerp(x0, x1, rr()), z = lerp(z0, z1, rr()), s = 0.05 + 0.27 * rr() ** 3; if (inTrench(x, z)) return null; return [V(x, meshY(x, z) + s * 0.1, z), new THREE.Euler(rr() * 0.6, rr() * 6.28, rr() * 0.6), V(s, s * (0.7 + 0.5 * rr()), s)]; });
+      let cx = 0, cz = 0; inst(tuft, tuftM, nGrass, (i) => { if (i % 9 === 0) { cx = lerp(x0, x1, rr()); cz = lerp(z0, z1, rr()); } const x = cx + (rr() - 0.5) * 1.5, z = cz + (rr() - 0.5) * 1.5, s = 0.6 + 0.8 * rr(); if (inTrench(x, z)) return null; return [V(x, meshY(x, z) - 0.015, z), new THREE.Euler((rr() - 0.5) * 0.25, rr() * 6.28, (rr() - 0.5) * 0.25), V(s, s, s)]; });
       inst(new THREE.CylinderGeometry(0.025, 0.045, 1, 7), woodM, nStake, () => { const x = lerp(x0, x1, rr()), z = lerp(z0, Math.min(z1, -4), rr()), h = 0.5 + 0.9 * rr(); return [V(x, ground(x, z) + h * 0.35, z), new THREE.Euler((rr() - 0.5) * 0.9, 0, (rr() - 0.5) * 0.9), V(1, h, 1)]; }); };
     scatter(-36, 60, -60, 30, 420, 5200, 60); scatter(CAMP_X - 30, CAMP_X + 30, -30, 30, 110, 1500, 0);
     // bare birches (white trunks, dark marks), around the field edges and the camp
@@ -219,7 +219,9 @@ type DogPose = { p: THREE.Vector3; yaw: number; a: number; from?: number; fw?: n
 type TankPose = { p: THREE.Vector3; yaw: number; v?: number };
 type Blast = { t0: number; p: THREE.Vector3; s?: number };
 type Frame = { cam: THREE.Vector3; look: THREE.Vector3; fov: number; dogs: DogPose[]; t34: TankPose[]; pz: TankPose[]; blasts: Blast[]; muzzle?: { t0: number; p: THREE.Vector3 }; exhaust?: { p: THREE.Vector3; dark: boolean }; bowl?: THREE.Vector3; duck?: number; shake?: number; lamp?: number; fog?: number };
-const on = (x: number, z: number) => V(x, ground(x, z), z);
+/** height of the DRAWN terrain (1 m triangles), so feet sit on the mesh and not on the smoother formula */
+const meshY = (x: number, z: number) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz; const a = ground(ix, iz), b = ground(ix, iz + 1), c = ground(ix + 1, iz + 1), d = ground(ix + 1, iz); return fx + fz <= 1 ? a + (d - a) * fx + (b - a) * fz : c + (b - c) * (1 - fx) + (d - c) * (1 - fz); };
+const on = (x: number, z: number) => V(x, meshY(x, z), z);
 const hd = (dx: number, dz: number) => Math.atan2(dx, dz);           // yaw that faces the direction (dx, dz)
 /** a dog running along a straight line from a to b at speed v starting at time t0 */
 const runLine = (t: number, t0: number, a: [number, number], b: [number, number], v: number): DogPose => {
@@ -239,18 +241,18 @@ export function frameAt(f: number): Frame {
     case 1: { const d = runLine(t, -0.4, [0.3, -12], [0.6, 12], 4.2); F.dogs = [d]; F.blasts = [{ t0: 0.55, p: on(-3.5, -9), s: 1.2 }, { t0: 1.6, p: on(5, -16) }];
       F.cam = d.p.clone().add(V(0.25, 0.55, 2.4 - 0.5 * lt)); F.look = d.p.clone().add(V(0, 0.45, 0)); F.fov = 44; F.shake = 0.55; break; }
     case 2: { const p = on(-9 + 3.4 * lt, -11); F.pz = [{ p, yaw: Math.PI / 2, v: 1 }]; F.cam = p.clone().add(V(2.0 - 1.0 * u, 1.3 + 0.2 * u, 13.5 - 1.5 * u)); F.look = p.clone().add(V(0.8, 1.3, 0)); F.fov = 42; F.blasts = [{ t0: at(0, "tanks") - 0.05, p: p.clone().add(V(-4, 0, 3)) }]; break; }
-    case 3: { const d = runLine(t, SH(3) - 1, [-6, 7], [6, 7], 4.2); F.dogs = [d]; F.cam = d.p.clone().add(V(-0.1, 0.5, 1.9)); F.look = d.p.clone().add(V(0.25, 0.45, 0)); F.fov = 38; break; }
+    case 3: { const d = runLine(t, SH(3) - 1, [-10, 7], [16, 7], 4.2); F.dogs = [d]; F.cam = d.p.clone().add(V(-0.1, 0.5, 1.9)); F.look = d.p.clone().add(V(0.25, 0.45, 0)); F.fov = 38; break; }
     case 4: { const d: DogPose = { p: on(0, 7), yaw: -0.3, a: ANIM.idle(t), pack: true }; F.dogs = [d]; const a = d.yaw + Math.PI - 0.7 + 1.0 * u; F.cam = d.p.clone().add(V(Math.sin(a) * 0.95, 1.05, Math.cos(a) * 0.95)); F.look = d.p.clone().add(V(0, 0.62, 0)); F.fov = 32; break; }
     case 5: { const pzp = on(0, -8); F.pz = [{ p: pzp, yaw: 0 }]; const d = runLine(t, SH(5) - 0.2, [0.2, -1.5], [0.1, -6.6], 3.2); F.dogs = [d]; F.cam = pzp.clone().add(V(3.4 - 0.5 * u, 1.55, 9.0 - 1.2 * u)); F.look = pzp.clone().add(V(0.1, 0.75, 3.4)); F.fov = 44; break; }
-    case 6: { const pzp = on(0, -8); F.pz = [{ p: pzp, yaw: 0 }]; const d: DogPose = { p: on(0.1, -6.6), yaw: Math.PI, a: ANIM.run(t * 0.5), pack: true, lever: smooth(u * 3 - 0.6) }; F.dogs = [d];
-      F.cam = d.p.clone().add(V(1.1, 0.75, 1.3)); F.look = d.p.clone().add(V(0, 0.7, -0.1)); F.fov = 34; F.lamp = 1; break; }
+    case 6: { const pzp = on(0, -8); F.pz = [{ p: pzp, yaw: 0 }]; const go = smooth(u * 2.2); const d: DogPose = { p: on(0.35, lerp(-3.7, -4.75, go)), yaw: Math.PI, a: go < 1 ? ANIM.run(t * 0.55) : ANIM.sniff(t), pack: true, lever: smooth(u * 3.2 - 0.9) }; if (go >= 1) { d.from = ANIM.run((SH(6) + (s.b - s.a) / FPS / 2.2) * 0.55); d.fw = 1 - smooth((u - 1 / 2.2) * 4); } F.dogs = [d];
+      const c = on(0.35, -4.3); F.cam = c.clone().add(V(2.35 - 0.25 * u, 0.95, 1.75 - 0.3 * u)); F.look = c.clone().add(V(-0.05, 0.74, -0.85)); F.fov = 48; F.lamp = 1; break; }
     case 7: { const pzp = on(0, -8); F.pz = [{ p: pzp, yaw: 0 }]; F.blasts = [{ t0: SH(7) + 0.02, p: pzp.clone().add(V(0, 0.6, 1)), s: 2.2 }, { t0: SH(7) + 0.35, p: pzp.clone().add(V(1.5, 1.6, -1)), s: 1.3 }];
       F.cam = pzp.clone().add(V(9 + 2 * u, 2.2 + 0.6 * u, 15 + 3 * u)); F.look = pzp.clone().add(V(0, 1.5, 0)); F.fov = 40; F.shake = 1.0; break; }
     case 8: { // camp: hungry dogs sitting by the kennels, snow, the fire
-      F.dogs = [0, 1, 2, 3].map((i) => ({ p: V(CAMP_X - 9 + i * 2.2 + 0.2, 0, 7.7), yaw: Math.PI + (i - 1.5) * 0.15, a: i % 2 ? ANIM.sit(t + i) : ANIM.idle(t + i * 1.3) }));
+      F.dogs = ([[-10.55, 2.75, 0.75, 0], [-9.55, 2.0, -2.35, 1], [-11.5, 0.9, 1.1, 2]] as number[][]).map(([x, z, yaw, i]) => ({ p: on(CAMP_X + x, z), yaw, a: i === 1 ? ANIM.idle(t + 1.3) : ANIM.sit(t + i * 0.6), pack: false }));
       F.cam = V(CAMP_X - 8.5 + 1.2 * u, 1.35, 5.6); F.look = V(CAMP_X - 13 + 1.5 * u, 1.0, -1); F.fov = 46; F.lamp = 0.6; break; }
     case 9: { const tp = CAMP_T34().p; F.bowl = tp.clone().add(V(0.05, 0, 3.55)); const d = runLine(t, SH(9) - 0.9, [CAMP_X - 3.2, 7.4], [CAMP_X - 0.15, 1.36], 4.0); const ar = d.a < 52; if (ar) { d.a = ANIM.sniff(t); d.yaw = lerp(d.yaw, Math.PI - 0.25, 1 - (d.fw ?? 0)); } F.dogs = [{ ...d, pack: false }];
-      F.cam = tp.clone().add(V(3.3 - 0.7 * u, 0.7, 7.6 - 0.6 * u)); F.look = tp.clone().add(V(-0.1, 0.95, 3.0)); F.fov = 46; F.lamp = 1; break; }
+      F.cam = tp.clone().add(V(3.3 - 0.7 * u, 0.7, 7.6 - 0.6 * u)); F.look = tp.clone().add(V(-0.1, 0.5, 3.0)); F.fov = 46; F.lamp = 1; break; }
     case 10: { // dogs leap out of the trench over the bags and race away
       F.dogs = [0, 1, 2].map((i) => { const t0 = SH(10) + i * 0.35, k = t - t0, x = [0.15, 0.95, -0.55][i]; if (k < 0.55) return { p: V(x, lerp(-1.2, ground(x, TRENCH_Z - 1.2), smooth(k / 0.55)) + Math.sin(Math.PI * clamp01(k / 0.55)) * 0.6, lerp(TRENCH_Z + 0.9, TRENCH_Z - 1.2, clamp01(k / 0.55))), yaw: Math.PI, a: ANIM.leap(k / 0.55), pack: true };
         return runLine(t, t0 + 0.55, [x, TRENCH_Z - 1.2], [x * 2, -20], 4.4); });
@@ -279,12 +281,12 @@ export function frameAt(f: number): Frame {
     case 22: { const pzp = on(-3, -10); F.pz = [{ p: pzp, yaw: 0.35 }]; const fire = SH(22) + 0.15; F.muzzle = { t0: fire, p: pzp.clone().add(V(Math.sin(0.35) * 4.8, 2.05, Math.cos(0.35) * 4.8)) };
       F.blasts = [{ t0: fire + 0.12, p: on(2.6, -4.2), s: 1.4 }]; const d: DogPose = { p: on(1.2, -2), yaw: Math.PI, a: t < fire + 0.15 ? ANIM.run(t) : ANIM.idle(t * 1.3), ...(t < fire + 0.15 ? {} : { from: ANIM.run(fire + 0.15), fw: 1 - smooth((t - fire - 0.15) / 0.28) }), pack: true }; F.dogs = [d];
       F.cam = V(3.6 - 0.6 * u, 1.2, 2.0 - 0.4 * u); F.look = V(-0.5, 1.0, -6); F.fov = 44; F.shake = t > fire + 0.12 ? 0.9 : 0; break; }
-    case 23: { const p = on(1.2, -2); const turn = smooth((lt - 0.15) / 0.5); const d: DogPose = { p, yaw: Math.PI - Math.PI * turn, a: turn < 1 ? ANIM.trot(t) : ANIM.run(t), ...(turn >= 1 ? { from: ANIM.trot(SH(23) + 0.65), fw: 1 - smooth((lt - 0.65) / 0.2) } : {}), pack: true }; if (turn >= 1) { const k = lt - 0.65; d.p = on(1.2, -2 + 4.4 * Math.max(0, k)); }
-      F.dogs = [d]; F.cam = V(1.9, ground(1.9, 2.1) + 0.6, 2.1); F.look = d.p.clone().add(V(0, 0.5, 0)); F.fov = 38; break; }
+    case 23: { const p = on(1.2, -11); const turn = smooth((lt - 0.15) / 0.5); const d: DogPose = { p, yaw: Math.PI - Math.PI * turn, a: turn < 1 ? ANIM.trot(t) : ANIM.run(t), ...(turn >= 1 ? { from: ANIM.trot(SH(23) + 0.65), fw: 1 - smooth((lt - 0.65) / 0.2) } : {}), pack: true }; if (turn >= 1) { const k = lt - 0.65; d.p = on(1.2, -11 + 4.4 * Math.max(0, k)); }
+      F.dogs = [d]; const cz = d.p.z + 4.0 - 1.1 * smooth(u); F.cam = V(1.85 - 0.35 * u, meshY(1.85, cz) + 0.62, cz); F.look = d.p.clone().add(V(0, 0.52, 0)); F.fov = 40; break; }
     case 24: { F.dogs = [0, 1, 2].map((i) => runLine(t, SH(24) - 0.8 - i * 0.25, [-3 + i * 2.6, -12], [-2 + i * 2, TRENCH_Z - 2], 4.8)); const c = F.dogs[0].p;
       F.cam = c.clone().add(V(0.6, 0.6, -2.8 + 0)); F.cam.z = c.z + 3.4; F.look = c.clone().add(V(0, 0.4, -6)); F.fov = 42; F.blasts = [{ t0: SH(24) + 0.2, p: on(-6, -16), s: 1.5 }, { t0: SH(24) + 1.0, p: on(6, -20), s: 1.3 }]; break; }
-    case 25: { F.dogs = [0, 1].map((i) => runLine(t, SH(25) - 0.2 - i * 0.3, [-2 + i * 3, -2], [-1.5 + i * 2.5, TRENCH_Z - 1.4], 4.8)); F.duck = smooth((lt - 0.4) / 0.6);
-      F.cam = V(-1.5 + 0.5 * u, 0.9, -6.5 + 1.2 * u); F.look = V(0.2, 0.3, TRENCH_Z); F.fov = 40; break; }
+    case 25: { F.dogs = [0, 1].map((i) => runLine(t, SH(25) - 0.12 - i * 0.22, [-1.25 + i * 2.0, 5.7], [-1.0 + i * 1.5, TRENCH_Z - 1.15], 3.5)); F.duck = lerp(-0.75, 1, smooth((lt - 0.75) / 0.5));
+      F.cam = V(-0.5 + 0.4 * u, meshY(0, 5) + 1.25 - 0.1 * u, 5.25 + 0.9 * smooth(u)); F.look = V(-0.15, 0.45, TRENCH_Z); F.fov = 48; F.shake = 0.5; F.blasts = [{ t0: SH(25) + 0.55, p: on(5.5, 9.2), s: 0.9 }]; break; }
     case 26: { // the last dog leaps the sandbags toward us, slow motion; hard cut to black at the end
       const k = lt / Math.max(0.5, (s.b - s.a) / FPS), kk = 0.1 + 0.62 * k; const x = -9.4, z = lerp(TRENCH_Z - 2.9, TRENCH_Z + 0.75, k), g0 = ground(x, TRENCH_Z - 2.9);
       F.dogs = [{ p: V(x, g0 + 0.9 * Math.sin(Math.PI * clamp01(0.06 + k * 0.72)), z), yaw: 0.05, a: 52.32 + 0.26 * k, pack: true, lever: 0.1 * Math.sin(t * 9) }];
