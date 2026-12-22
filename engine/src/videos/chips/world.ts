@@ -74,6 +74,11 @@ const mkActor = (src: any, scale: (o: THREE.Object3D) => THREE.Group): Actor => 
 };
 /** deterministic pose: clip at local time t (loops) */
 export const pose = (a: Actor, clip: string, t: number, loop = true) => {
+  const win = (a as any).win?.[clip] as [number, number] | undefined;
+  if (win) { const c = a.clips[0]; const raw = (a.bones as any); for (const k of Object.keys(a.rest)) { const b = raw[k]; if (b) b.quaternion.copy(a.rest[k]); }
+    if (a.cur !== "_all") { a.mixer.stopAllAction(); a.mixer.clipAction(c).play(); a.cur = "_all"; }
+    const L = win[1] - win[0]; a.mixer.clipAction(c).time = win[0] + (loop ? ((t % L) + L) % L : Math.min(Math.max(t, 0), L - 0.001));
+    a.mixer.update(0); a.root.updateMatrixWorld(true); return; }
   const c = a.clips.find((x) => x.name === clip) || a.clips[0];
   const raw = (a.bones as any); for (const k of Object.keys(a.rest)) { const b = raw[k]; if (b) b.quaternion.copy(a.rest[k]); }
   if (a.cur !== clip) { a.mixer.stopAllAction(); a.mixer.clipAction(c).play(); a.cur = clip; }
@@ -128,34 +133,39 @@ const soldier = (src: any, kind: "us" | "it" | "gen" | "mp", skin: string, hair:
 // ---------- dog
 export type Dog = Actor & { collar: THREE.Group; medals: THREE.Group; ribbon: THREE.Group; bandage: THREE.Group; ball: THREE.Mesh };
 const mkDog = (src: any): Dog => {
-  const a = mkActor(src, (o) => normalise(o, 1.02)) as Dog;
-  // Chips: a shepherd / collie / husky mix: lighter coat, dark saddle
-  a.inner.traverse((m: any) => { if (m.isMesh || m.isSkinnedMesh) { const mt = (m.material as THREE.MeshStandardMaterial).clone(); m.material = mt; mt.roughness = 0.95;
-    if (mt.name === "Light") mt.color.multiply(new THREE.Color("#f3e6cf")); if (mt.name === "material") mt.color.multiply(new THREE.Color("#e2c9a0")); } });
+  // KingKush99's German Shepherd (the same model as the 3D reference build): one long clip, cut into named windows
+  const a = mkActor(src, (o) => normalise(o, 1.08)) as Dog;
+  (a as any).win = { Idle1: [0.4, 3.3], Bark: [5.0, 6.6], Growl: [7.0, 9.8], IdleSit: [10.9, 13.3], LayDown: [13.3, 14.6], IdleLieDown: [14.7, 17.0],
+    IdleEarTwitch: [19.8, 21.4], WalkCycle: [50.7, 51.75], RunCycle: [52.3, 52.9], Rear: [54.3, 55.0], Jump: [55.6, 56.9] };
+  const raw = a.bones as any; const B = (n: string) => raw["GermanShepherd_" + n];
+  const alias: Record<string, string> = { "spine011_metarig": "Head_07", "spine010_metarig": "Neck_06", "SnoutLower_metarig": "Jaw_010", "SnoutUpper_metarig": "Nose_015",
+    "EarL_metarig": "L_Ear_08", "EarR_metarig": "R_Ear_09", "spine_metarig": "Spine_03", "spine008_metarig": "Neck_06" };
+  const tgt: any = {}; for (const [k, v] of Object.entries(alias)) tgt[k] = B(v);
+  a.bones = new Proxy(a.bones, { get: (b, k: string) => { const kk = String(k).replace(/[.:\/\[\]]/g, ""); return tgt[kk] ?? (b as any)[k]; } });
+  a.inner.traverse((m: any) => { if (m.isMesh || m.isSkinnedMesh) { const mt = (m.material as THREE.MeshStandardMaterial).clone(); m.material = mt; mt.roughness = Math.max(mt.roughness, 0.75); } });
   pose(a, "Idle1", 0);
-  const neck = a.bones["spine.008_metarig"] || a.bones["spine.007_metarig"]; const np = neck.getWorldPosition(new THREE.Vector3());
-  const collar = new THREE.Group(); const cm = new THREE.Mesh(new THREE.TorusGeometry(0.085, 0.014, 8, 28), std("#5a3a22", 0.7)); cm.scale.set(1, 1.15, 1); cm.rotation.x = 0.5; collar.add(cm);
-  const medals = new THREE.Group(); medals.position.set(0, -0.15, 0.07); collar.add(medals);
-  const ribbon = new THREE.Group(); ribbon.position.set(0, -0.07, 0.045); collar.add(ribbon);
+  const neck = B("Neck_06"), head = B("Head_07"); const np = (B("Tag_016") || neck).getWorldPosition(new THREE.Vector3());
+  const collar = new THREE.Group();
+  const medals = new THREE.Group(); medals.position.set(0, -0.06, 0.03); collar.add(medals);
+  const ribbon = new THREE.Group(); ribbon.position.set(0, -0.0, 0.03); collar.add(ribbon);
   collar.position.copy(np); a.root.add(collar); a.root.updateMatrixWorld(true); neck.attach(collar); shadowy(collar);
-  const head = a.bones["spine.011_metarig"] || a.bones["spine.010_metarig"]; const hp = a.bones["Ear.L_metarig"].getWorldPosition(new THREE.Vector3()).add(a.bones["Ear.R_metarig"].getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5);
-  const bandage = new THREE.Group(); const bm = new THREE.Mesh(new THREE.TorusGeometry(0.078, 0.022, 8, 28), std("#f1eee6", 0.95)); bm.rotation.y = Math.PI / 2; bm.scale.set(1, 1.1, 1.3); bm.position.z = -0.025; bandage.add(bm);
-  const pad = new THREE.Mesh(new THREE.BoxGeometry(0.06, 0.012, 0.05), std("#f4f1ea", 0.9)); pad.position.set(0, 0.07, 0.0); bandage.add(pad);
-  const spot = new THREE.Mesh(new THREE.CircleGeometry(0.012, 12), std("#7a1d18", 0.9)); spot.rotation.x = -Math.PI / 2; spot.position.set(0.01, 0.0775, 0.0); bandage.add(spot);
-  bandage.position.copy(hp).add(new THREE.Vector3(0, -0.03, 0.03)); a.root.add(bandage); a.root.updateMatrixWorld(true); head.attach(bandage); bandage.visible = false;
+  const hp = B("L_Ear_08").getWorldPosition(new THREE.Vector3()).add(B("R_Ear_09").getWorldPosition(new THREE.Vector3())).multiplyScalar(0.5);
+  const bandage = new THREE.Group(); const bm = new THREE.Mesh(new THREE.TorusGeometry(0.13, 0.03, 8, 32), std("#f1eee6", 0.95)); bm.rotation.y = Math.PI / 2; bm.scale.set(1, 1.05, 1.5); bandage.add(bm);
+  const spot = new THREE.Mesh(new THREE.CircleGeometry(0.013, 12), std("#7a1d18", 0.9)); spot.rotation.y = Math.PI / 2; spot.position.set(0.032, 0.155, 0.0); bandage.add(spot);
+  bandage.position.copy(hp).add(new THREE.Vector3(0, -0.06, 0.02)); a.root.add(bandage); a.root.updateMatrixWorld(true); head.attach(bandage); bandage.visible = false;
   const ball = new THREE.Mesh(new THREE.SphereGeometry(0.075, 24, 16), std("#c8312a", 0.5)); shadowy(ball);
   a.collar = collar; a.medals = medals; a.ribbon = ribbon; a.bandage = bandage; a.ball = ball; return a;
 };
 
 // ---------- medals
 export const silverStar = () => { const g = new THREE.Group();
-  const gold = std("#d2a63c", 0.28, 1), silver = std("#e6e6ea", 0.2, 1);
+  const gold = std("#c89a3a", 0.5, 0.75), silver = std("#d6d6da", 0.45, 0.75);
   const s = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(0.05, 0.022), { depth: 0.006, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.002, bevelSegments: 2 }), gold); g.add(s);
   const s2 = new THREE.Mesh(new THREE.ExtrudeGeometry(starShape(0.016, 0.0072), { depth: 0.004, bevelEnabled: false }), silver); s2.position.z = 0.009; g.add(s2);
   const rib = ribbonBar(["#1f3a7a", 3, "#f2f2f0", 2, "#1f3a7a", 3, "#f2f2f0", 2, "#b8222c", 4, "#f2f2f0", 2, "#1f3a7a", 3, "#f2f2f0", 2, "#1f3a7a", 3], 0.06, 0.07);
   rib.position.y = 0.085; g.add(rib); shadowy(g); return g; };
 export const purpleHeart = () => { const g = new THREE.Group();
-  const gold = std("#c99a3a", 0.3, 1), purple = std("#5b2a7a", 0.35, 0.2);
+  const gold = std("#c0913a", 0.5, 0.75), purple = std("#5b2a7a", 0.5, 0.1);
   const h = new THREE.Mesh(new THREE.ExtrudeGeometry(heartShape(0.045), { depth: 0.006, bevelEnabled: true, bevelThickness: 0.003, bevelSize: 0.003, bevelSegments: 2 }), gold); g.add(h);
   const h2 = new THREE.Mesh(new THREE.ExtrudeGeometry(heartShape(0.036), { depth: 0.004, bevelEnabled: false }), purple); h2.position.z = 0.007; g.add(h2);
   const bust = new THREE.Mesh(new THREE.CircleGeometry(0.014, 20), gold); bust.position.set(0, 0.004, 0.0115); g.add(bust);
@@ -197,7 +207,7 @@ export function build(renderer: THREE.WebGLRenderer): Promise<World> {
   if (WORLD) return WORLD;
   WORLD = (async () => {
     const [dg, adv, cas, sack, rifle, crate, ammo, rocks, boulder, hSun, hMorn, hMist] = await Promise.all([
-      load("sf/dog.glb"), load("chips/adventurer.gltf"), load("chips/casual2.gltf"), load("chips/sacktrench.gltf"),
+      load("sf/dog2.glb"), load("chips/adventurer.gltf"), load("chips/casual2.gltf"), load("chips/sacktrench.gltf"),
       load("chips/bolt_action_rifle_7_62/bolt_action_rifle_7_62.gltf"), load("chips/wooden_military_crate/wooden_military_crate.gltf"),
       load("chips/ammo_box/ammo_box.gltf"), load("chips/coast_rocks_01/coast_rocks_01.gltf"), load("chips/boulder_01/boulder_01.gltf"),
       hdr("chips/qwantani_sunrise_puresky.hdr"), hdr("chips/qwantani_morning_puresky.hdr"), hdr("chips/kloofendal_misty_morning_puresky.hdr")]);
@@ -448,7 +458,7 @@ export function build(renderer: THREE.WebGLRenderer): Promise<World> {
     const rif = normalise(rifle.scene, 1.15); us.forEach((a, i) => { if (i > 5) return; const r = rif.clone(); const w = a.bones["Wrist.R"]; pose(a, "Idle", 0);
       const p = w.getWorldPosition(new THREE.Vector3()); r.position.copy(p).add(new THREE.Vector3(0, -0.02, 0)); r.rotation.set(0, Math.PI / 2, 0); a.root.add(r); a.root.updateMatrixWorld(true); w.attach(r); (a as any).rifle = r; shadowy(r); });
     const dog = mkDog(dg); scene.add(dog.root); scene.add(dog.ball);
-    const ss2 = silverStar(), ph2 = purpleHeart(); ss2.scale.setScalar(1.4); ph2.scale.setScalar(1.4); ss2.position.x = -0.06; ph2.position.x = 0.06; dog.medals.add(ss2, ph2);
+    const ss2 = silverStar(), ph2 = purpleHeart(); ss2.scale.setScalar(1.3); ph2.scale.setScalar(1.3); ss2.position.x = -0.055; ph2.position.x = 0.055; dog.medals.add(ss2, ph2);
     const tr2 = theatreRibbon(); tr2.scale.setScalar(0.32); dog.ribbon.add(tr2); (dog as any).ribbonStars = (tr2 as any).stars;
 
     // ---------- lights

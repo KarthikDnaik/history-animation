@@ -147,18 +147,18 @@ const SHOTS: Shot[] = [
   { a: L(4), set: "beach", at: BEACH, look: "dawn", run: ({ Wd, t, lt }) => { const hb = HB(Wd);
       const s = Wd.people.it[0]; const fw = ease(lt / 1.8) * 2.0; const sp = hb.clone().add(V(0.1 + 0.2 * Math.sin(lt * 3), 0, 0.2 + fw)); sp.y = Math.max(hb.y, Wd.hBeach(sp.x, sp.z));
       place(s, sp, 0.15 + 0.15 * Math.sin(lt * 4)); pose(s, "HitRecieve", 0.25 + lt * 0.3, false); twist(s, "UpperArm.L", 0.9, 0, -0.5); twist(s, "UpperArm.R", 0.9, 0, 0.5);
-      const dp = sp.clone().add(V(0.02, 0.32, 0.5)); dogPose(Wd, "Jump", 0.5, dp, Math.PI + 0.15, false); rear(Wd, 1.05); twist(Wd.dog, "SnoutLower_metarig", 0.35, 0, 0);
+      const dp = sp.clone().add(V(0.02, 0.05, 0.62)); dogPose(Wd, "Rear", 0.35 + 0.08 * Math.sin(t * 9), dp, Math.PI + 0.15, false); twist(Wd.dog, "SnoutLower_metarig", 0.35, 0, 0);
       smoke(Wd, t, BEACH); return { p: hb.clone().add(V(3.0, 1.15, 5.6)), l: sp.clone().add(V(0, 1.05, 0.2)), fov: 36, focus: 5.2, ap: 0.0012 }; } },
   // 8  closer: the stumble
   { a: 14.2, set: "beach", at: BEACH, look: "dawn", run: ({ Wd, t, lt }) => { const hb = HB(Wd);
       const s = Wd.people.it[0]; const sp = hb.clone().add(V(0.2 + lt * 0.1, 0, 2.2 + lt * 0.4)); sp.y = Math.max(hb.y, Wd.hBeach(sp.x, sp.z));
       place(s, sp, -0.2 + 0.1 * Math.sin(lt * 5)); pose(s, "HitRecieve_2", 0.2 + lt * 0.3, false); twist(s, "UpperArm.L", 0.9, 0, -0.5); twist(s, "UpperArm.R", 0.9, 0, 0.5);
-      const dp = sp.clone().add(V(-0.06, 0.5, 0.42)); dogPose(Wd, "Jump", 0.5, dp, Math.PI - 0.2, false); rear(Wd, 1.2); twist(Wd.dog, "SnoutLower_metarig", 0.3 + 0.15 * Math.sin(t * 22), 0, 0);
+      const dp = sp.clone().add(V(-0.06, 0.05, 0.62)); dogPose(Wd, "Rear", 0.35 + 0.08 * Math.sin(t * 9), dp, Math.PI - 0.2, false); twist(Wd.dog, "SnoutLower_metarig", 0.3 + 0.15 * Math.sin(t * 22), 0, 0);
       smoke(Wd, t, BEACH); return { p: sp.clone().add(V(1.5, 1.15, 2.1)), l: sp.clone().add(V(-0.1, 1.0, 0.35)), fov: 38, focus: 2.6, ap: 0.002 }; } },
   // 9  "Three more came out behind him, hands up."
   { a: L(5), set: "beach", at: BEACH, look: "dawn", run: ({ Wd, t, lt }) => { const hb = HB(Wd);
       const s0 = Wd.people.it[0]; const p0 = hb.clone().add(V(1.3, 0, 3.6)); p0.y = Math.max(hb.y, Wd.hBeach(p0.x, p0.z)); place(s0, p0, Math.PI - 0.4); pose(s0, "Idle", t); handsUp(s0, 0.9);
-      const dp = hb.clone().add(V(0.6, 0, 4.6)); dp.y = Math.max(hb.y, Wd.hBeach(dp.x, dp.z)); dogPose(Wd, "Idle1", t, dp, Math.PI + 0.35); twist(Wd.dog, "SnoutLower_metarig", 0.25 + 0.1 * Math.sin(t * 9), 0, 0);
+      const dp = hb.clone().add(V(0.6, 0, 4.6)); dp.y = Math.max(hb.y, Wd.hBeach(dp.x, dp.z)); dogPose(Wd, "Growl", t, dp, Math.PI + 0.35);
       [1, 2, 3].forEach((k) => { const a = Wd.people.it[k]; const tt = lt - (k - 1) * 0.6; const zz = Math.min(0.1 + Math.max(0, tt) * 1.2, 2.1); const xx = -1.2 + (k - 1) * 0.95;
         const p = hb.clone().add(V(lerp(0, xx, cl((zz - 0.6) / 1.2)), 0, zz)); p.y = Math.max(hb.y, Wd.hBeach(p.x, p.z)); place(a, p, Math.PI); a.root.visible = tt > -0.3;
         pose(a, zz < 2.1 && tt > 0 ? "Walk" : "Idle", t + k); handsUp(a, 1); });
@@ -186,7 +186,7 @@ const SHOTS: Shot[] = [
       dustOn(Wd, V(T.x, 0, -1), t);
       return { p: V(T.x + 1.35 - lt * 0.1, 1.0, 0.1), l: V(T.x + 0.35, 0.78, -0.6), fov: 40, focus: 1.3, ap: 0.0025 }; } },
   // 15 "And that same night," : ears up in the dark
-  { a: L(10), set: "beach", at: BEACH, look: "night", run: ({ Wd, t, lt }) => { const dp = G(Wd, -4, 0, 7.5); dogPose(Wd, "IdleEarTwitch", t, dp, 0.5); twist(Wd.dog, "spine.011_metarig", 0, -0.35 * ease(lt / 0.6), 0); Wd.dog.bandage.visible = true;
+  { a: L(10), set: "beach", at: BEACH, look: "night", run: ({ Wd, t, lt }) => { const dp = G(Wd, -4, 0, 5.8); dogPose(Wd, "IdleEarTwitch", t, dp, 0.5); twist(Wd.dog, "spine.011_metarig", 0, -0.35 * ease(lt / 0.6), 0); Wd.dog.bandage.visible = true;
       waves(Wd, t); const sn = DH(Wd); return { p: sn.clone().add(V(0.75, 0.12, 1.25)), l: sn.clone().add(V(-0.05, 0.02, -0.15)), fov: 36, focus: 1.45, ap: 0.0025 }; } },
   // 16 "...he caught ten more." : ten prisoners, hands up, in the moonlight
   { a: 29.95, set: "beach", at: BEACH, look: "night", run: ({ Wd, t, lt }) => { waves(Wd, t);
@@ -233,9 +233,9 @@ const SHOTS: Shot[] = [
       const m = Wd.people.mp; place(m, V(Vv.x - 1.25, 0, 0.8), 0.05); pose(m, "Idle", t);
       return { p: V(Vv.x - 0.1 + lt * 0.15, 1.5, 8.5 - lt * 0.3), l: V(Vv.x, 1.8, 0), fov: 42, focus: 8, ap: 0.0006 }; } },
   // 27 closer: on guard; cigar smoke drifting from the lit window
-  { a: 56.85, set: "villa", at: VILLA, look: "villa", run: ({ Wd, t, lt }) => { const Vv = VILLA; const dp = V(Vv.x + 1.0, 0, 0.9); dogPose(Wd, "IdleEarTwitch", t, dp, -0.35);
+  { a: 56.85, set: "villa", at: VILLA, look: "villa", run: ({ Wd, t, lt }) => { const Vv = VILLA; const dp = V(Vv.x + 1.0, 0, 0.9); dogPose(Wd, "IdleSit", t, dp, -0.25);
       Wd.fx.cigar.forEach((s) => { const u = (t * 0.25 + s.userData.ph) % 1; s.visible = true; s.position.set(Vv.x + 4.5 + 0.4 * u + 0.15 * Math.sin(u * 9), 2.6 + 1.6 * u, -0.3 + 0.5 * u); const k = 0.3 + 0.9 * u; s.scale.set(k, k, 1); s.material.opacity = 0.35 * Math.sin(Math.PI * u); });
-      const sn = DH(Wd); return { p: sn.clone().add(V(0.55, 0.2, 1.3 - lt * 0.1)), l: sn.clone().add(V(-0.1, 0.05, 0)), fov: 40, focus: 1.4, ap: 0.002 }; } },
+      return { p: dp.clone().add(V(-0.25, 0.75, 2.0 - lt * 0.12)), l: dp.clone().add(V(0.0, 0.62, 0)), fov: 40, focus: 2.0, ap: 0.0018 }; } },
   // 28 "Then General Eisenhower came to meet the hero." : four stars, walking in from the tents, past the waiting dog
   { a: L(19), set: "camp", at: CAMP, look: "day", run: ({ Wd, t, lt }) => { const C = CAMP; wave(Wd, t); const dp = V(C.x, 0, 1.5); dogPose(Wd, "IdleSit", t, dp, Math.PI);
       const g = Wd.people.gen; starCount(g, 4); const gp = V(C.x + 0.25, 0, -4.8 + 5.3 * ease(lt / 2.7)); place(g, gp, 0.0); pose(g, lt < 2.6 ? "Walk" : "Idle", t);
@@ -254,7 +254,7 @@ const SHOTS: Shot[] = [
   { a: WORD("chips", 1) - 0.05, set: "camp", at: CAMP, look: "day", run: ({ Wd, t, lt }) => { const C = CAMP; const dp = V(C.x, 0, 1.5);
       const tb = WORD("bit", 0) - WORD("chips", 1) + 0.05; const k = ease((lt - tb + 0.16) / 0.13), back = ease((lt - tb - 0.03) / 0.22), drop = ease((lt - tb - 0.25) / 0.3);
       const up = k * (1 - drop);
-      dogPose(Wd, up > 0.05 ? "Jump" : "IdleSit", up > 0.05 ? 0.5 : t, dp.clone().add(V(0, 0.22 * up, -0.3 * up)), Math.PI, up <= 0.05); if (up > 0.05) rear(Wd, 0.95 * up);
+      dogPose(Wd, up > 0.05 ? "Rear" : "IdleSit", up > 0.05 ? 0.1 + 0.35 * up : t, dp.clone().add(V(0, 0, -0.25 * up)), Math.PI, up <= 0.05);
       twist(Wd.dog, "SnoutLower_metarig", 0.75 * Math.sin(Math.PI * cl((lt - tb + 0.16) / 0.26)), 0, 0); twist(Wd.dog, "Ear.L_metarig", 0, 0, 0.45); twist(Wd.dog, "Ear.R_metarig", 0, 0, -0.45);
       const g = Wd.people.gen; starCount(g, 4); const gp = V(C.x + 0.35, 0, 0.6 - 0.4 * back); place(g, gp, 0.0); pose(g, back > 0 ? "HitRecieve" : "Idle", back > 0 ? 0.15 + (lt - tb) * 1.1 : t, back <= 0); reach(g, 1.0 * (1 - back));
       const sh = k > 0 && lt - tb < 0.3 ? 0.03 * Math.sin(lt * 90) : 0; const m = V(C.x, 0.72, 0.9);
