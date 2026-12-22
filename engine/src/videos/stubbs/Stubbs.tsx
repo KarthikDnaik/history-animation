@@ -102,7 +102,7 @@ const SHOTS: Shot[] = [
   // 0  "A cat ran this town for twenty years." : the mayor on his porch, low; the store sign above, tourists pass
   { a: 0, set: "street", at: S0, look: "summer", run: ({ Wd, t, lt }) => { catPose(Wd, "Sit", t, PORCH, 0.15);
       stand(P(Wd, 0), V(-3.2 + lt * 0.9, 0, -2.6), Math.PI / 2, "Walk", t); stand(P(Wd, 1), V(3.5 - lt * 0.8, 0, -1.6), -Math.PI / 2, "Walk", t + 0.4);
-      return { p: PORCH.clone().add(V(0.22, 0.3, 0.95 - lt * 0.1)), l: PORCH.clone().add(V(0.0, 0.3, 0)), fov: 44, focus: 0.95, ap: 0.0022 }; } },
+      return { p: PORCH.clone().add(V(0.22, 0.34, 1.0 - lt * 0.1)), l: PORCH.clone().add(V(0.0, 0.04, 0)), fov: 34, focus: 1.0, ap: 0.0022 }; } },
   // 1  wide: he walks down the middle of Main Street, people step aside
   { a: 1.35, set: "street", at: S0, look: "summer", run: ({ Wd, t, lt }) => { const p = V(-1.0 + lt * 0.55, 0, -1.0); catPose(Wd, "WalkClean", t, p, Math.PI / 2);
       stand(P(Wd, 2), V(-4.0, 0, -4.2), 0.4, "Idle", t); stand(P(Wd, 3), V(3.0, 0, -4.6), -0.5, "Idle", t + 1); photo(P(Wd, 3), 1); stand(P(Wd, 4), V(1.8, 0, 4.0), Math.PI + 0.3, "Idle", t + 2);

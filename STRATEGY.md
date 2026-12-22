@@ -15,10 +15,11 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
   channel 6b0942f78541f09ecbbecb42). Check the post after its due time.
 - **YouTube order (alternate 2D backlog / new 3D, so E3 gets a same-week comparison):**
   22 Dec = Soviet anti-tank dogs (3D, scheduled 18:00 UTC, Buffer 6b2953c64dfb42af070a5d60). **23 Dec ~23:35 = Sergeant Bill** (2D,
-  best reel of the month). 24 Dec = **Chips the war dog (3D), ALREADY SCHEDULED 23:45 IST (Buffer 6b29d7b48ce2727aa1119795)**; the 19:00 run's 3D Short takes 26 Dec. 25 Dec = Nils Olav or Tama. Then keep alternating.
+  best reel of the month). 24 Dec = **Chips the war dog (3D), ALREADY SCHEDULED 23:45 IST (Buffer 6b29d7b48ce2727aa1119795)**; **23 Dec Bill SCHEDULED 23:35 IST (Buffer 6b2a2d2663db521ce1324a93); 25 Dec = Nils Olav SCHEDULED 23:50 IST (Buffer 6b2a3dc683d86b2a4aef5d58); 26 Dec = Stubbs the cat mayor (3D) SCHEDULED 27 Dec 00:05 IST (Buffer 6b2a5eb2706b0a7980895a2d; Buffer refused 23:55, only +5 min after Nils).** 27 Dec = Tama (2D): use +15 min, not +5 (>= 28 Dec 00:20 IST), or reset the chain to ~23:30. Then keep alternating.
   Reserve: MacGregor, Barb (Buffer 6b209af848a3319c550e3d6a). Because the backlog covers YouTube, a 3D build that is not perfect waits a day.
 - **Backlog texts (file / title / description):**
   - Chips (3D, scheduled 24 Dec): videos/chips-war-dog-medals.mp4 / "A Family Pet Stormed a Machine Gun Nest (Then the Army Took Back His Medals)" / text in Buffer post 6b29d7b48ce2727aa1119795.
+  - Stubbs (3D, scheduled 27 Dec 00:05): videos/stubbs-cat-mayor-talkeetna.mp4 / "A Cat Was Mayor of This Alaska Town for 20 Years (It Has No Mayor)" / text in its Buffer post.
   - Bill: videos/sergeant-bill-goat-trial.mp4 / "The Army Put This Goat on Trial for Eating Its Paperwork" / "In WW1 the 5th Canadian
     Battalion's goat mascot, Sergeant Bill, ate the battalion's list of soldiers and was court-martialled. He was smuggled to France in an
     orange crate, reportedly butted three men into a trench seconds before a shell landed, was gassed and wounded, guarded a German prisoner
@@ -38,7 +39,7 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
     there and found jungle; more than half of them died. He tried it again in France and was never convicted. #history #gregormacgregor
     #poyais #scam #truestory #weirdhistory #shorts Music: "Theme for Harold (var. 1)" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
 - **Instagram:** 2 reels a day, 11:00 and 14:00 IST; every finished Short is already on Instagram, so reels need NEW 3D builds.
-  **23 Dec 11:00 = Chips (Buffer 6b29d7abb3fbd43a63a57d6a); 23 Dec 14:00 still open.** If only one Short is finished in a day it takes 11:00 (11:00 reels 1,406-1,866; 14:00 mostly 130-1,334).
+  **23 Dec 11:00 = Chips (Buffer 6b29d7abb3fbd43a63a57d6a); 23 Dec 14:00 = Stubbs the cat mayor (3D, Buffer 6b2a5ea4450091ed1502d56b).** If only one Short is finished in a day it takes 11:00 (11:00 reels 1,406-1,866; 14:00 mostly 130-1,334).
 - **Each run builds ONE new 3D animal Short** (11:00 run -> tomorrow 11:00 reel; 19:00 run -> tomorrow 14:00 reel) and writes its ready
   YouTube text into the list above. Commit the claim + script in the first 45 min.
 - **Commit the full engine source of every 3D build** (engine/src/videos/<slug>/*, models list, credits.md; never the Sketchfab token).
@@ -91,7 +92,7 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
 ## Topic queue (fact-check again before scripting)
 1. **Bamse, the navy dog who took the bus to fetch his sailors** (Norwegian ship in Scotland, WW2). Crew member 9 Feb 1940, own bus
    pass, military funeral 1944, PDSA Gold Medal 2006. Bus/knife/rescue stories rest on one book: say "the story goes".
-2. **Santino, the zoo chimp who stockpiled rocks to throw at visitors** (Furuvik Zoo, Sweden; studied 1997-2010, published 2009/2012):
+2. **Santino** (fact-checked 22 Dec: Osvath 2009 Current Biology + Osvath & Karvonen 2012 PLoS ONE: hay heaps he carried out himself, 35 of 46 stones hidden, no display before hidden throws; castrated; shot after escaping Dec 2022). **BLOCKED: needs a rigged chimp model; none free outside Sketchfab, and the runs have no SKETCHFAB_TOKEN.** **Santino, the zoo chimp who stockpiled rocks to throw at visitors** (Furuvik Zoo, Sweden; studied 1997-2010, published 2009/2012):
    3M-view outlier this month. Line 1 as a choice: "This chimp planned an attack for hours before the zoo opened." Not fact-checked.
 3. **Ham the chimp, the astronaut before the astronauts** (NASA, 31 Jan 1961). Not fact-checked.
 4. **Winnipeg, the army bear who became Winnie-the-Pooh** (Canadian Army mascot, WW1, London Zoo). Not fact-checked.
@@ -122,6 +123,7 @@ the enemy (560K), Jules Brunet (739K), Yamaguchi, Great Molasses Flood.
 ## Results log (newest first; YouTube = Windsor 21 Dec; IG = views / 3-s skip / avg watch s)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| 12-27 00:05 (sched.) | reel 12-23 14:00 | Stubbs, the cat 'mayor' of Talkeetna (town has no mayor) (3D) | (pending) | | | (pending) | E2 (animal with a human JOB) + E3 (3D). 65.0 s. S1 'A cat ran this town for twenty years.' 8 words/2.5 s; reveal 'Talkeetna doesn't have a mayor' 26 s. Ends on 'Where's the mayor?' |
 | 12-24 23:45 (sched.) | reel 12-23 11:00 | Chips, war dog: machine-gun nest, medals revoked, bit Eisenhower (3D) | (pending) | | | (pending) | E2 (animal with rank/medals shape) + E3 (3D). 67.2 s. S1 2.3 s, reveal 'One dog. Four prisoners.' 19 s |
 | 12-22 23:30 (sched.) | reel 12-22 11:00 | Soviet anti-tank dogs (3D) | (pending) | | | (pending) | E2 #1, first 3D Short. Animal-as-weapon shape (risk) |
 | (YT backlog) | reel 12-22 14:00 | Tama, stray cat -> stationmaster -> goddess | (pending) | | | (pending) | E2, 2D, 74.2 s. S1 2.7 s, reveal 13 s |
@@ -176,3 +178,5 @@ Use ANY free source, including individual creators who give models away. Order: 
 - Also search: itch.io free asset packs, Mixamo (free rigs/animations), NASA 3D resources, Blendswap, Free3D, creators' own GitHub/portfolio pages.
 - Licence rule: only CC0, CC-BY, or an explicit "free for commercial use" grant. NEVER NonCommercial/NoDerivatives or "personal use only". Record the licence URL, creator and source in the video description credits and in credits.md next to the build.
 - Convert to .glb (Blender/gltf-transform if needed), check scale/orientation/animations in a still before building shots.
+
+- 22 Dec (Stubbs build, 19:00 run): DreamNoms' Somali cat (public/sf/cat.glb, CC BY) forward = -z; clips Idle, WalkClean, SitDown (end at 1.49 s = upright sit), SittingIdle (= lying loaf, use for sleep/vet), StandUp. Eyes can't close: fur-coloured lid caps over the eye meshes (Object_7-9 / 11-13) in stubbs/world.ts. **Engine bug found: pose() applied a freshly started clip only on its SECOND mixer update, so the first frame after every clip switch (most cuts + the first frame of each render chunk) showed the previous pose. Fixed in stubbs/world.ts (reset + update twice). chips/world.ts has the same bug: the Chips Short may have 1-frame pose pops at cuts.** Only 2 CPU cores / 7 GB: never render chunks in parallel (3 parallel renders got OOM-killed); sequential 3 chunks of ~650 frames take ~30 min each. A CRF render of 65 s is ~190 MB: re-encode at -b:v 7M (58 MB) before publishing (GitHub limit 100 MB). Free CC0 cat recordings: opengameart cat-purr-meow (Kerzoven), meow (IgnasD).
