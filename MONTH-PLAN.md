@@ -39,3 +39,18 @@ ElevenLabs "Declan Sage" kqVT88a5QfII1HNAEPTJ, eleven_v4, ONE take (about 640-1,
   tier is "free": end the YouTube title with "(voice: elevenlabs.io)" and put "Voice: elevenlabs.io" first in the credits/caption.
 - On a paid tier: no title credit.
 - Credits too low for the script: use the Qwen narrator (voice/design/vdesign.py), one take, never a cut-down script.
+
+## Build queue (work from the top; set by the 22 Dec check)
+1. **Chips the war dog: REBUILD the picture** (script, ElevenLabs take, word timings and sound exist, so no voice credits). Failed: blown-out
+   white skies, sandbags floating beside the soldier, soldiers with stuck-out arms, low-poly bushes, medals cut off by the frame, an empty
+   beige letter shot, captions popping over each other, true peak -0.5 dB. Both posts are Buffer DRAFTS (reel 6b29d7abb3fbd43a63a57d6a,
+   YouTube 6b29d7b48ce2727aa1119795): after a pass, publish under a NEW file name, attach it, add the voice credit, schedule.
+2. **Stubbs the cat mayor: REBUILD the picture** (voice and sound exist). Failed: paws detached from the cat in shot 1, glowing orange fur,
+   plain coloured boxes as bottles, near-empty floor/window shots, cat tiny or cropped, town sign cut off, black sets, captions popping over
+   each other. Drafts: reel 6b2a5ea4450091ed1502d56b, YouTube 6b2a5eb2706b0a7980895a2d.
+3. Then the topic queue in STRATEGY.md. Never schedule a video straight from an old build without the 12-point check.
+
+## Calendar on 22 Dec, 17:00 IST
+- YouTube ~23:30: 22 Dec anti-tank dogs v5 (if it passes; else Sergeant Bill), 23 Dec the other of the two, 24 Dec Nils Olav (scheduled),
+  then Tama, MacGregor, Barb alternating with new builds that passed.
+- Instagram 11:00: 23 Dec Tama (scheduled), 24 Dec on = the newest build that passed.
