@@ -2,15 +2,13 @@
 "For one month we post ONE video per day. It should be so detailed there is no room for error: smoother animation, good
 voiceover, proper lighting." **This file beats STRATEGY.md, RUNBOOK.md and any run prompt. The nightly review must not edit it.**
 
-## Posting
-- ONE video a day: one YouTube Short at ~23:30 IST and one Instagram reel at 11:00 IST. Never a second reel or a second YouTube post
-  on this channel in a day. If Buffer shows two on one day, move the later one to the next empty day.
-- YouTube dueAt = previous YouTube sentAt + 24 h + 5 min, and at most 2 YouTube posts per rolling 24 h over BOTH YouTube channels
-  (look at, but never touch, the marble channel).
+## Posting (Karthik, 22 Dec 23:40: "each at 2 pm including tomorrow")
+- ONE video a day, on BOTH platforms at **14:00 IST**. Never a second reel or a second YouTube post on this channel in a day.
+- Buffer counts a rolling 24 h from the real sentAt, so each YouTube dueAt = previous sentAt + 24 h + 3 min (14:00, 14:03, 14:06 ...).
+  Never touch the marble channel.
 - Buffer refuses a second YouTube post within 24 h of the last one (seen 22 Dec), so a post cannot be pulled earlier than previous sentAt + 24 h.
-- One build a day (the 03:17 run; the 13:17 run is off). A finished build joins the END of the queue. Nothing is posted the day it is
-  built unless the queue is empty, so nobody ever has to rush. If a build fails QA, it waits. The finished 2D Shorts (Bill, Nils Olav,
-  Tama, MacGregor, Barb) are the reserve that keeps the day covered.
+- Builds run ahead of posting. A finished build joins the queue; only a video that passed the quality gate AND a second look by the
+  posting run or by the main session is scheduled. Reserve for an empty day: the finished 2D Shorts (Bill, Nils Olav, Tama, MacGregor, Barb).
 
 ## Quality gate (every item, every video; write the results into the build's qa.md)
 1. **Look at the motion, not at a few stills.** Contact sheet of EVERY 6th frame (270 px wide), read all of it; then every single frame
@@ -42,17 +40,20 @@ ElevenLabs "Declan Sage" kqVT88a5QfII1HNAEPTJ, eleven_v4, ONE take (about 640-1,
 - On a paid tier: no title credit.
 - Credits too low for the script: use the Qwen narrator (voice/design/vdesign.py), one take, never a cut-down script.
 
-## Build queue (work from the top; set by the 22 Dec check)
-1. **Chips the war dog: REBUILD the picture** (script, ElevenLabs take, word timings and sound exist, so no voice credits). Failed: blown-out
-   white skies, sandbags floating beside the soldier, soldiers with stuck-out arms, low-poly bushes, medals cut off by the frame, an empty
-   beige letter shot, captions popping over each other, true peak -0.5 dB. Both posts are Buffer DRAFTS (reel 6b29d7abb3fbd43a63a57d6a,
-   YouTube 6b29d7b48ce2727aa1119795): after a pass, publish under a NEW file name, attach it, add the voice credit, schedule.
-2. **Stubbs the cat mayor: REBUILD the picture** (voice and sound exist). Failed: paws detached from the cat in shot 1, glowing orange fur,
-   plain coloured boxes as bottles, near-empty floor/window shots, cat tiny or cropped, town sign cut off, black sets, captions popping over
-   each other. Drafts: reel 6b2a5ea4450091ed1502d56b, YouTube 6b2a5eb2706b0a7980895a2d.
-3. Then the topic queue in STRATEGY.md. Never schedule a video straight from an old build without the 12-point check.
+## The five builds of 22-23 Dec (one separate run each, all at the same time; do not take another run's topic)
+A. **chips**: REBUILD the picture. Failed: blown-out white skies, sandbags floating beside the soldier, soldiers with stuck-out arms, low-poly bushes,
+   medals cut off by the frame, an empty beige letter shot, captions popping over each other, true peak -0.5 dB. Keep script, voice take, words.json.
+B. **stubbs**: REBUILD the picture with cast/orangecat.glb. Failed: paws detached from the cat in shot 1, glowing orange fur, plain coloured boxes as bottles,
+   near-empty floor/window shots, cat tiny or cropped, town sign cut off, black sets. Keep script, voice take, words.json.
+C. **winnipeg-bear**: Lt Harry Colebourn buys a bear cub for $20 at White River (24 Aug 1914), names her Winnipeg, she becomes the regiment's mascot on Salisbury Plain,
+   he leaves her at London Zoo, she is so gentle that children ride her, and one boy is Christopher Robin Milne. Cast: cast/bear.glb (scale it down for the cub).
+   Never draw or imitate the storybook/Disney bear.
+D. **simpson-donkey**: John Simpson Kirkpatrick, Gallipoli, 25 Apr to 19 May 1915: a stretcher-bearer who used stray donkeys to bring wounded men down Shrapnel Valley under
+   fire; killed after 24 days. "300 men" is disputed: hedge. Cast: cast/donkey.glb.
+E. **red-ghost-camel**: the Red Ghost of Arizona, 1883-1893: a huge red camel left from the US Army Camel Corps, seen with a dead man strapped to its back; a skull fell
+   off; shot in 1893 with leather straps grown into its hide. Legend mixed with fact: say "the story goes". Cast: cast/camel.glb, cast/gunslinger.glb.
 
-## Calendar on 22 Dec, 17:00 IST
-- YouTube ~23:30: 22 Dec anti-tank dogs v6 (scheduled; v5 is a Buffer draft, do not post it too), 23 Dec Sergeant Bill (scheduled 23:35), 24 Dec Nils Olav (scheduled 23:40),
-  then Tama, MacGregor, Barb alternating with new builds that passed. The Buffer draft of the OLD dogs video (6b2953c64dfb42af070a5d60) must never go out.
-- Instagram 11:00: 23 Dec Tama (scheduled), 24 Dec on = the newest build that passed.
+## Calendar
+- 23 Dec 14:00: Instagram Tama (scheduled); YouTube only if a new video passed and Karthik says yes to posting it through vidIQ (Buffer is blocked until 23:32).
+- From 24 Dec 14:00 both platforms: the five builds in the order they pass. Placeholders now in Buffer (replace them): YouTube 24 Dec Sergeant Bill, 25 Dec Nils Olav.
+- Buffer drafts that must never go out: 6b2953c64dfb42af070a5d60 (old dogs), 6b2a677c567320170e74b5e4 (dogs v5), and the drafts of the OLD Chips and Stubbs files.

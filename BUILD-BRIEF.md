@@ -1,0 +1,23 @@
+# Brief for one Short (every build run follows this)
+Karthik's order: so detailed there is no room for error; smooth animation, good voice, proper light; never save effort or cost.
+1. Clone (--depth 1) to /home/claude/history-animation. Read MONTH-PLAN.md (quality gate + your topic), rules/cinema-light.md, STRATEGY.md (script shape, title rules),
+   engine/public/cast/CREDITS.md, then engine/src/videos/dogs/{Dogs.tsx,story.ts,captions.tsx,qa.md} and engine/src/lib3d/cine.ts. Run setup.sh. ln -s the engine to
+   /home/claude/shorts (the scripts use that path).
+2. Work ONLY on your own topic. Your code: engine/src/videos/<slug>/ plus its own entry file and its own copies of the dogs-stills/dogs-seq scripts. Do not edit dogs/ or
+   another run's folder. Shared-file edits (topics-done.md, manifest.json) are one line each, with git pull --rebase before every push.
+3. Script (new topics): 45-60 s, facts from two sources, STRATEGY.md shape; first sentence is the strangest true thing, last line short. Every line needs a picture you can
+   really build. Voice: MONTH-PLAN.md; check the ElevenLabs credits first, one take, then faster-whisper word timings.
+4. Look at 2-4 reference photos of each main object and the place. Build a world as rich as dogs: PBR ground, sky with clouds, layered background, vegetation or street detail,
+   props with real textures, weather, small living movement (smoke, birds, cloth, people). A different place and palette from dogs: no copied trench.
+   People: only properly textured, animated models; never a T-pose, stiff arms or a faceless low-poly dummy. If no good model fits, show people from behind, in
+   silhouette, as hands or far away, and say so in qa.md.
+5. Pull the camera path and every character path through your own height function; feet stand on the DRAWN mesh (meshY in dogs).
+6. Stills of the start, middle and end of EVERY shot before rendering. Look at them at 400 px or wider. Fix until each would be a good poster.
+7. Render as image sequences with TWO processes on different ranges (one core each), about 3-6 s a frame. Keep polling in the foreground: do not end your turn while a
+   render runs. After stopping a render, check with ps that it is really gone.
+8. Check the finished frames: every 6th frame of the whole film, plus a frame-difference pass over all frames; every jump must be a cut, blast or flash.
+   Re-render bad shots. Write qa.md: what you looked at, what failed, what you changed. Do not claim a check you did not do.
+9. Sound: real CC0 foley on the exact frame, one ambience per place, Kevin MacLeod music, -14 LUFS, true peak <= -1 dB. Transcribe the final file against the script.
+10. Publish with engine/scripts/publish.sh as <slug>-3d (a new file name), commit source, assets, credits.md, qa.md and post.md (YouTube title and description, Instagram
+   caption, all credits, voice credit per MONTH-PLAN.md). No API token in the repo. Do NOT create or change any Buffer post: a second look comes first.
+11. If you run short of time, finish fewer shots well rather than all of them badly, and say plainly what is missing.
