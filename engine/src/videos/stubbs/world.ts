@@ -65,12 +65,13 @@ export const pose = (a: Actor, clip: string, t: number, loop = true) => {
   const win = (a as any).win?.[clip] as [number, number] | undefined;
   if (win) { const c = a.clips[0];
     if (a.cur !== "_all") { a.mixer.stopAllAction(); a.mixer.clipAction(c).play(); a.cur = "_all"; }
-    const L = win[1] - win[0]; a.mixer.clipAction(c).time = win[0] + (loop ? ((t % L) + L) % L : Math.min(Math.max(t, 0), L - 0.001));
-    a.mixer.update(0); a.root.updateMatrixWorld(true); return; }
+    const L = win[1] - win[0]; const tt = win[0] + (loop ? ((t % L) + L) % L : Math.min(Math.max(t, 0), L - 0.001));
+    for (let k = 0; k < 2; k++) { a.mixer.clipAction(c).time = tt; a.mixer.update(0); } a.root.updateMatrixWorld(true); return; }
   const c = a.clips.find((x) => x.name === clip) || a.clips[0];
   if (a.cur !== clip) { a.mixer.stopAllAction(); a.mixer.clipAction(c).play(); a.cur = clip; }
-  const act = a.mixer.clipAction(c); act.time = loop ? ((t % c.duration) + c.duration) % c.duration : Math.min(Math.max(t, 0), c.duration - 0.001);
-  a.mixer.update(0); a.root.updateMatrixWorld(true);
+  const act = a.mixer.clipAction(c); const tt = loop ? ((t % c.duration) + c.duration) % c.duration : Math.min(Math.max(t, 0), c.duration - 0.001);
+  // a freshly started action is only applied on its second update: always update twice (the first frame after a clip switch kept the old pose)
+  for (let k = 0; k < 2; k++) { for (const k2 of Object.keys(a.rest)) { const bn = (a.bones as any)[k2]; if (bn) bn.quaternion.copy(a.rest[k2]); } act.time = tt; a.mixer.update(0); } a.root.updateMatrixWorld(true);
 };
 export const twist = (a: Actor, bone: string, x: number, y = 0, z = 0) => { const b = a.bones[bone]; if (!b) return; b.quaternion.multiply(new THREE.Quaternion().setFromEuler(new THREE.Euler(x, y, z))); };
 const recolor = (o: THREE.Object3D, map: Record<string, string>) => o.traverse((m: any) => {
@@ -104,7 +105,7 @@ const mkCat = (src: any): Cat => {
 };
 /** Manx stub + eyes shut; call after pose() */
 export const catFix = (c: Cat, eyesShut = 0) => {
-  const B = c.bones as any; const tb = B["TailBaseMiddle_10"] as THREE.Bone; if (tb) tb.scale.setScalar(0.02); const t0 = B["TailBase_11"] as THREE.Bone; if (t0) t0.scale.setScalar(0.55);
+  const B = c.bones as any; const tb = B["TailBaseMiddle_10"] as THREE.Bone; if (tb) tb.scale.setScalar(0.02); const t0 = B["TailBase_11"] as THREE.Bone; if (t0) t0.scale.setScalar(0.2); for (const k of ["TailTipMiddle_9", "TailTip_8"]) { const b = B[k] as THREE.Bone; if (b) b.scale.setScalar(0.05); }
   c.lids.forEach((l) => { l.visible = eyesShut > 0.5; });
   c.root.updateMatrixWorld(true);
 };

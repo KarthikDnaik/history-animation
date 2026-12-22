@@ -139,7 +139,7 @@ const SHOTS: Shot[] = [
   { a: L(5), set: "street", at: S0, look: "summer", run: ({ Wd, t, lt }) => { const hit = 0.55; const up = lt > hit + 0.05;
       catPose(Wd, up ? "StandUp" : "Sit", up ? (lt - hit) * 1.6 : t, PORCH.clone().add(V(1.65, 0, 0.25)), 0.6, !up); if (up) twist(Wd.cat, "Head_22", 0, 0.5, 0);
       const post = V(STORE.x + 4.5 * 0.97 / 2, 1.0, STORE.z + 2.45 + 0.1); Wd.fx.puffs.forEach((s, i) => { const u = (lt - hit) * 2.2 - i * 0.05; if (u < 0 || u > 1) return; s.visible = true; s.position.copy(post).add(V(-0.1 - 0.4 * u * Math.cos(i), 0.15 * Math.sin(i * 3) * u, 0.3 * u)); s.scale.setScalar(0.08 + 0.25 * u); s.material.opacity = 0.9 * (1 - u); });
-      return { p: PORCH.clone().add(V(1.15, 0.5, 1.6)), l: PORCH.clone().add(V(1.95, 0.42, 0.25)), fov: 46, focus: 1.55, ap: 0.0012 }; } },
+      return { p: PORCH.clone().add(V(1.3, 0.42, 1.75)), l: PORCH.clone().add(V(1.72, 0.28, 0.25)), fov: 46, focus: 1.55, ap: 0.0012 }; } },
   // 11 the copper BB rolling on the boards
   { a: 14.55, set: "street", at: S0, look: "summer", run: ({ Wd, t, lt }) => { const b = Wd.props.bb as THREE.Mesh; b.visible = true; const bp = PORCH.clone().add(V(1.6 - lt * 0.06, 0.006, 0.55)); b.position.copy(bp); b.rotation.z = lt * 4;
             return { p: bp.clone().add(V(0.12, 0.05, 0.22)), l: bp.clone().add(V(-0.02, 0.02, 0)), fov: 34, focus: 0.25, ap: 0.003 }; } },
