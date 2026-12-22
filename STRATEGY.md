@@ -13,9 +13,10 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
   channel 6b0942f78541f09ecbbecb42). Check the post after its due time.
 - **YouTube order (alternate 2D backlog / new 3D, so E3 gets a same-week comparison):**
   22 Dec = Soviet anti-tank dogs (3D, scheduled 18:00 UTC, Buffer 6b2953c64dfb42af070a5d60). **23 Dec ~23:35 = Sergeant Bill** (2D,
-  best reel of the month). 24 Dec = the newest finished 3D Short, else Nils Olav. 25 Dec = Nils Olav or Tama. Then keep alternating.
+  best reel of the month). 24 Dec = **Chips the war dog (3D), ALREADY SCHEDULED 23:45 IST (Buffer 6b29d7b48ce2727aa1119795)**; the 19:00 run's 3D Short takes 26 Dec. 25 Dec = Nils Olav or Tama. Then keep alternating.
   Reserve: MacGregor, Barb (Buffer 6b209af848a3319c550e3d6a). Because the backlog covers YouTube, a 3D build that is not perfect waits a day.
 - **Backlog texts (file / title / description):**
+  - Chips (3D, scheduled 24 Dec): videos/chips-war-dog-medals.mp4 / "A Family Pet Stormed a Machine Gun Nest (Then the Army Took Back His Medals)" / text in Buffer post 6b29d7b48ce2727aa1119795.
   - Bill: videos/sergeant-bill-goat-trial.mp4 / "The Army Put This Goat on Trial for Eating Its Paperwork" / "In WW1 the 5th Canadian
     Battalion's goat mascot, Sergeant Bill, ate the battalion's list of soldiers and was court-martialled. He was smuggled to France in an
     orange crate, reportedly butted three men into a trench seconds before a shell landed, was gassed and wounded, guarded a German prisoner
@@ -35,7 +36,7 @@ differs from RUNBOOK.md or the run's own prompt, this file wins.
     there and found jungle; more than half of them died. He tried it again in France and was never convicted. #history #gregormacgregor
     #poyais #scam #truestory #weirdhistory #shorts Music: "Theme for Harold (var. 1)" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0"
 - **Instagram:** 2 reels a day, 11:00 and 14:00 IST; every finished Short is already on Instagram, so reels need NEW 3D builds.
-  **23 Dec has no reel yet.** If only one Short is finished in a day it takes 11:00 (11:00 reels 1,406-1,866; 14:00 mostly 130-1,334).
+  **23 Dec 11:00 = Chips (Buffer 6b29d7abb3fbd43a63a57d6a); 23 Dec 14:00 still open.** If only one Short is finished in a day it takes 11:00 (11:00 reels 1,406-1,866; 14:00 mostly 130-1,334).
 - **Each run builds ONE new 3D animal Short** (11:00 run -> tomorrow 11:00 reel; 19:00 run -> tomorrow 14:00 reel) and writes its ready
   YouTube text into the list above. Commit the claim + script in the first 45 min.
 - **Commit the full engine source of every 3D build** (engine/src/videos/<slug>/*, models list, credits.md; never the Sketchfab token).
@@ -119,6 +120,7 @@ the enemy (560K), Jules Brunet (739K), Yamaguchi, Great Molasses Flood.
 ## Results log (newest first; YouTube = Windsor 21 Dec; IG = views / 3-s skip / avg watch s)
 | Posted | Slot | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|---|
+| 12-24 23:45 (sched.) | reel 12-23 11:00 | Chips, war dog: machine-gun nest, medals revoked, bit Eisenhower (3D) | (pending) | | | (pending) | E2 (animal with rank/medals shape) + E3 (3D). 67.2 s. S1 2.3 s, reveal 'One dog. Four prisoners.' 19 s |
 | 12-22 23:30 (sched.) | reel 12-22 11:00 | Soviet anti-tank dogs (3D) | (pending) | | | (pending) | E2 #1, first 3D Short. Animal-as-weapon shape (risk) |
 | (YT backlog) | reel 12-22 14:00 | Tama, stray cat -> stationmaster -> goddess | (pending) | | | (pending) | E2, 2D, 74.2 s. S1 2.7 s, reveal 13 s |
 | (YT backlog) | reel 12-21 11:00 | Nils Olav, penguin knighted + made general | (pending) | | | 1,540 / 23% / 28 | E2, 2D, 78.6 s. 4 shares day 1 |
@@ -162,6 +164,8 @@ the enemy (560K), Jules Brunet (739K), Yamaguchi, Great Molasses Flood.
 - Render CONC=1, ~1h40 for 1433 frames @1080x1920. Check contact sheet before posting.
 - Credits in every description: music (Kevin MacLeod CC BY) + model creators. Sketchfab token only via env SKETCHFAB_TOKEN, never committed.
 - Posted: Soviet anti-tank dogs -> YouTube 22 Dec 23:30 IST, Instagram 22 Dec 11:00 IST.
+
+- 22 Dec (Chips build, no SKETCHFAB_TOKEN in this run): Quaternius packs download via the Google Drive connector (anonymous Drive download hits "quota exceeded"; mcp__Google_Drive__download_file_content works). Poly Haven API needs a User-Agent header. KingKush99's dog2.glb has ONE 57.8 s clip; named windows in engine/src/videos/chips/world.ts (run 52.3-52.9, rear-up 54.3-55.0, leap 55.6-56.9, sit 10.9-13.3, lie 14.7-17.0, growl 7.0-9.8, bark 5.0-6.6). Render: 2017 frames at 1080x1920 in 3 chunks took ~1h35 total (CONC=1). Portrait horizontal FOV is narrow (half-angle = atan(tan(fov/2)*9/16)): keep subjects near the centre line. Twists on bones accumulate unless bones are reset to rest every frame (pose() does it now).
 
 ### 3D model sources (not only Sketchfab) — Karthik 21 Dec 2026
 Use ANY free source, including individual creators who give models away. Order: look at several sources and pick the best-looking, rigged/animated model, not the first hit.
