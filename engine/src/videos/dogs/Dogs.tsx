@@ -12,6 +12,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
+import { CinePass, withDepth, addRim, RIM } from "../../lib3d/cine";
 import { FPS, TOTAL, SHOTS, shotAt, flashAt, HEADER, at, ls } from "./story";
 import { Captions } from "./captions";
 
@@ -147,10 +148,10 @@ function build(): Promise<World> {
     bags.castShadow = true; bags.receiveShadow = true; scene.add(bags);
     const soldiers: THREE.Group[] = [];
     const SCLIP = [0, 1, 0, 1, 0, 1];
-    for (let i = 0; i < 6; i++) { const s = normalise(SkeletonUtils.clone(sold.scene), 1.78, "y"); shadowy(s); s.position.set(-7 + i * 2.6 + (i % 2) * 0.4, -1.55, TRENCH_Z + 0.9); s.rotation.y = Math.PI; scene.add(s);
+    for (let i = 0; i < 6; i++) { const s = normalise(SkeletonUtils.clone(sold.scene), 1.78, "y"); shadowy(s); addRim(s); s.position.set(-7 + i * 2.6 + (i % 2) * 0.4, -1.55, TRENCH_Z + 0.9); s.rotation.y = Math.PI; scene.add(s);
       const mx = new THREE.AnimationMixer(s); const cl = sold.animations[SCLIP[i]]; mx.clipAction(cl).play(); s.userData.mx = mx; s.userData.dur = cl.duration; soldiers.push(s); }
     // camp soldiers warming themselves around the fire (alive, breathing, glancing about)
-    [[-2.6, -1.4, 0], [2.4, -1.8, 1], [-0.9, -3.0, 1], [3.4, -0.8, 0]].forEach(([dx, dz, c], i) => { const fx = CAMP_X - 13 + dx, fz = -1 + dz; const s = normalise(SkeletonUtils.clone(sold.scene), 1.78, "y"); shadowy(s); s.position.set(fx, ground(fx, fz), fz); s.rotation.y = Math.atan2(-dx, -dz) + (dz > 0 ? 0 : 0); scene.add(s);
+    [[-2.6, -1.4, 0], [2.4, -1.8, 1], [-0.9, -3.0, 1], [3.4, -0.8, 0]].forEach(([dx, dz, c], i) => { const fx = CAMP_X - 13 + dx, fz = -1 + dz; const s = normalise(SkeletonUtils.clone(sold.scene), 1.78, "y"); shadowy(s); addRim(s); s.position.set(fx, ground(fx, fz), fz); s.rotation.y = Math.atan2(-dx, -dz) + (dz > 0 ? 0 : 0); scene.add(s);
       const mx = new THREE.AnimationMixer(s); const cl = sold.animations[c]; mx.clipAction(cl).play(); s.userData.mx = mx; s.userData.dur = cl.duration; s.userData.camp = { y: s.position.y, yaw: s.rotation.y }; soldiers.push(s); });
     // wire obstacles in no-man's-land
     for (let i = 0; i < 9; i++) { const w = normalise(wire.scene.clone(), 5.2); shadowy(w); const x = -24 + i * 6 + (i % 2) * 1.5; w.position.set(x, ground(x, 3), 3 + (i % 3) * 0.8); w.rotation.y = (i % 2 ? 0.1 : -0.12); scene.add(w); }
@@ -177,7 +178,7 @@ function build(): Promise<World> {
     // ---- dogs: up to 6 clones, each with a mine pack (canvas bag, straps, wooden lever on a hinge)
     const dogs: Dog[] = [];
     const bagMat = hessM.clone(); bagMat.color.set("#6f6c48"); bagMat.normalScale.set(0.8, 0.8); const rbox = (w: number, h: number, d: number, r: number) => { const g = new RoundedBoxGeometry(w, h, d, 5, r); return g; }; const buckM = new THREE.MeshStandardMaterial({ color: "#8d8a80", metalness: 0.9, roughness: 0.4 }), strapM = new THREE.MeshStandardMaterial({ color: "#3a3226", roughness: 0.9 }), leverM = plankPM.clone(); leverM.color.set("#c79a68");
-    for (let i = 0; i < 6; i++) { const raw = SkeletonUtils.clone(dg.scene); const g = normalise(raw, 1.1); shadowy(g); scene.add(g); const dh = box(g).getSize(V()).y;
+    for (let i = 0; i < 6; i++) { const raw = SkeletonUtils.clone(dg.scene); const g = normalise(raw, 1.1); shadowy(g); addRim(g); scene.add(g); const dh = box(g).getSize(V()).y;
       const mixer = new THREE.AnimationMixer(raw); mixer.clipAction(dg.animations[0]).play();
       const bones: THREE.Object3D[] = []; raw.traverse((o: any) => { if (o.isBone && /spine/i.test(o.name)) bones.push(o); });
       const pack = new THREE.Group();
@@ -218,7 +219,7 @@ const ANIM = { run: (t: number) => 52.3 + (t % 0.6), trot: (t: number) => 53.0 +
 type DogPose = { p: THREE.Vector3; yaw: number; a: number; from?: number; fw?: number; lever?: number; pack?: boolean };
 type TankPose = { p: THREE.Vector3; yaw: number; v?: number };
 type Blast = { t0: number; p: THREE.Vector3; s?: number };
-type Frame = { cam: THREE.Vector3; look: THREE.Vector3; fov: number; dogs: DogPose[]; t34: TankPose[]; pz: TankPose[]; blasts: Blast[]; muzzle?: { t0: number; p: THREE.Vector3 }; exhaust?: { p: THREE.Vector3; dark: boolean }; bowl?: THREE.Vector3; duck?: number; shake?: number; lamp?: number; fog?: number };
+type Frame = { cam: THREE.Vector3; look: THREE.Vector3; fov: number; dogs: DogPose[]; t34: TankPose[]; pz: TankPose[]; blasts: Blast[]; muzzle?: { t0: number; p: THREE.Vector3 }; exhaust?: { p: THREE.Vector3; dark: boolean }; bowl?: THREE.Vector3; duck?: number; shake?: number; lamp?: number; fog?: number; focus?: number; ap?: number };
 /** height of the DRAWN terrain (1 m triangles), so feet sit on the mesh and not on the smoother formula */
 const meshY = (x: number, z: number) => { const ix = Math.floor(x), iz = Math.floor(z), fx = x - ix, fz = z - iz; const a = ground(ix, iz), b = ground(ix, iz + 1), c = ground(ix + 1, iz + 1), d = ground(ix + 1, iz); return fx + fz <= 1 ? a + (d - a) * fx + (b - a) * fz : c + (b - c) * (1 - fx) + (d - c) * (1 - fz); };
 const on = (x: number, z: number) => V(x, meshY(x, z), z);
@@ -296,7 +297,7 @@ export function frameAt(f: number): Frame {
 }
 
 // ---------------- render ----------------
-type Rig = { renderer: THREE.WebGLRenderer; composer: EffectComposer; cam: THREE.PerspectiveCamera; grain: ShaderPass };
+type Rig = { renderer: THREE.WebGLRenderer; composer: EffectComposer; cam: THREE.PerspectiveCamera; grain: ShaderPass; cine: CinePass };
 let RIG: Rig | null = null;
 function rig(scene: THREE.Scene): Rig {
   if (RIG) return RIG; const canvas = document.createElement("canvas"); canvas.width = W; canvas.height = H;
@@ -304,11 +305,11 @@ function rig(scene: THREE.Scene): Rig {
   renderer.setSize(W, H, false); renderer.shadowMap.enabled = true; renderer.shadowMap.type = THREE.PCFSoftShadowMap;
   renderer.toneMapping = THREE.ACESFilmicToneMapping; renderer.toneMappingExposure = 1.12; renderer.outputColorSpace = THREE.SRGBColorSpace;
   const cam = new THREE.PerspectiveCamera(40, W / H, 0.03, 1200);
-  const composer = new EffectComposer(renderer); composer.setSize(W, H); composer.addPass(new RenderPass(scene, cam));
+  const composer = new EffectComposer(renderer); composer.setSize(W, H); withDepth(composer); composer.addPass(new RenderPass(scene, cam)); const cine = new CinePass(cam); composer.addPass(cine);
   composer.addPass(new UnrealBloomPass(new THREE.Vector2(W / 2, H / 2), 0.25, 0.5, 0.86)); composer.addPass(new OutputPass());
   const grain = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }",
     fragmentShader: "uniform sampler2D tDiffuse; uniform float t; varying vec2 v; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))+t)*43758.5453); } void main(){ vec4 c = texture2D(tDiffuse, v); float d = distance(v, vec2(.5)); c.rgb *= 1. - 0.5*smoothstep(.38,.9,d); c.rgb += (h(v*vec2(1080.,1920.))-.5)*0.045; c.rgb = mix(c.rgb, c.rgb*vec3(1.05,1.0,0.93), .6); gl_FragColor = c; }" });
-  composer.addPass(grain); RIG = { renderer, composer, cam, grain }; return RIG;
+  composer.addPass(grain); RIG = { renderer, composer, cam, grain, cine }; return RIG;
 }
 /** loop windows whose first and last pose differ: the last 0.2 s is cross-faded into the lead-in, so the loop has no pop */
 const LOOPS: [number, number][] = [[0.2, 4.8], [11.2, 12.8], [38.0, 39.4]];
@@ -332,6 +333,9 @@ function apply(Wd: World, F: Frame, t: number, f: number) {
   // camera (+ shake)
   const sh = F.shake ?? 0; const shake = V(Math.sin(t * 61) * 0.03, Math.sin(t * 47 + 1) * 0.03, 0).multiplyScalar(sh * Math.max(0, ...F.blasts.map((b) => clamp01(1 - (t - b.t0) / 0.6) * (t > b.t0 ? 1 : 0)), F.muzzle ? clamp01(1 - (t - F.muzzle.t0) / 0.4) * (t > F.muzzle.t0 ? 1 : 0) : 0));
   { const fg: any = scene.fog; if (fg) fg.density = F.fog ?? 0.016; } const R = rig(scene); R.cam.position.copy(F.cam).add(shake); { const lamp = scene.getObjectByName("lamp") as THREE.PointLight; lamp.position.copy(F.cam).add(V(0.3, 0.4, 0)); lamp.intensity = 6 * (F.lamp ?? 0.35); } R.cam.lookAt(F.look); R.cam.fov = F.fov; R.cam.updateProjectionMatrix(); cull(R.cam);
+  { // focus: the dog nearest the middle of the frame, else the look point; motion blur from the camera one frame earlier (never across a cut)
+    let fd = F.focus ?? F.cam.distanceTo(F.look), near = 15, track = 0; const q = V(); if (F.focus === undefined) for (const d of F.dogs) { q.copy(d.p).add(V(0, 0.5, 0)); const dist = q.distanceTo(F.cam); q.project(R.cam); if (q.z < 1 && Math.abs(q.x) < 0.85 && Math.abs(q.y) < 0.8 && dist < near) { near = dist; fd = dist; track = 0.8; } }
+    const a = frameAt(f), b = f > 0 ? frameAt(f - 1) : null; const same = b && Math.abs(a.fov - b.fov) < 3 && a.cam.distanceTo(b.cam) < 0.9 && a.look.distanceTo(b.look) < 1.6; R.cine.shot({ focus: fd, ap: F.ap ?? 11, track: track || (F.pz.some((p) => p.v) && F.focus === undefined ? 2.8 : 0), prev: same ? { pos: b!.cam, look: b!.look, fov: b!.fov } : null }); }
   // sun + shadow box follow what we look at
   const focus = F.cam.clone().lerp(F.look, 0.5); Wd.sun.position.copy(focus).add(V(-28, 26, -52)); Wd.sun.target.position.copy(focus); Wd.sun.target.updateMatrixWorld();
   // effects: blasts (fireball, smoke, light, debris) + muzzle flash

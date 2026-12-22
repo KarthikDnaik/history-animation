@@ -7,6 +7,7 @@ voiceover, proper lighting." **This file beats STRATEGY.md, RUNBOOK.md and any r
   on this channel in a day. If Buffer shows two on one day, move the later one to the next empty day.
 - YouTube dueAt = previous YouTube sentAt + 24 h + 5 min, and at most 2 YouTube posts per rolling 24 h over BOTH YouTube channels
   (look at, but never touch, the marble channel).
+- Buffer refuses a second YouTube post within 24 h of the last one (seen 22 Dec), so a post cannot be pulled earlier than previous sentAt + 24 h.
 - One build a day (the 03:17 run; the 13:17 run is off). A finished build joins the END of the queue. Nothing is posted the day it is
   built unless the queue is empty, so nobody ever has to rush. If a build fails QA, it waits. The finished 2D Shorts (Bill, Nils Olav,
   Tama, MacGregor, Barb) are the reserve that keeps the day covered.
@@ -29,6 +30,7 @@ voiceover, proper lighting." **This file beats STRATEGY.md, RUNBOOK.md and any r
 If any item fails and cannot be fixed in the run: do not post it. Post the next finished video in the queue and say so.
 
 ## Reference build
+**Read rules/cinema-light.md first: its light, lens and motion rules are part of the quality gate (item 7).** Use engine/src/lib3d/cine.ts in every build.
 engine/src/videos/dogs (committed with its assets). Reuse: PBR ground with snow mask, grass tufts, rocks, per-frame instance culling
 (keeps ~3 s/frame), cloud sky shader, flame sprites, pose cross-fades, sandbags, plank walls.
 Heavy models: simplify with `npx @gltf-transform/cli simplify`; log renderer.info triangles and keep a frame under ~4.5M.
