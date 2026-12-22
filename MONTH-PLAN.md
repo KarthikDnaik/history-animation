@@ -6,6 +6,9 @@ voiceover, proper lighting." **This file beats STRATEGY.md, RUNBOOK.md and any r
 - ONE video a day, on BOTH platforms at **14:00 IST**. Never a second reel or a second YouTube post on this channel in a day.
 - Buffer counts a rolling 24 h from the real sentAt, so each YouTube dueAt = previous sentAt + 24 h + 3 min (14:00, 14:03, 14:06 ...).
   Never touch the marble channel.
+- **If that formula gives a time after 14:30, do NOT post on YouTube that day** (a late post pushes every later day off 14:00). So on 23 Dec Buffer gets no
+  YouTube post: the main session handles that day through vidIQ, only with Karthik's yes. If a video went out through vidIQ, it counts as that day's post.
+- Builds that are still running count as stock: do not start a sixth build while any of the five below is unfinished.
 - Buffer refuses a second YouTube post within 24 h of the last one (seen 22 Dec), so a post cannot be pulled earlier than previous sentAt + 24 h.
 - Builds run ahead of posting. A finished build joins the queue; only a video that passed the quality gate AND a second look by the
   posting run or by the main session is scheduled. Reserve for an empty day: the finished 2D Shorts (Bill, Nils Olav, Tama, MacGregor, Barb).
