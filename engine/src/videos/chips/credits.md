@@ -1,7 +1,7 @@
 # Chips (3D) — asset credits and licences
 
 Models
-- Stylized Low Poly German Shepherd — DreamNoms (https://sketchfab.com/DreamNoms), CC BY 4.0 — https://sketchfab.com/3d-models/stylized-low-poly-german-shepherd-18d8fbe184c5448283762893b6ea9752 (public/sf/dog.glb)
+- German Shepherd (hero dog) — KingKush99 (https://sketchfab.com/connor.kudeba), CC BY 4.0 — https://sketchfab.com/3d-models/german-shepherd-4686f3647cd843648e7f59d3682f422c (public/sf/dog2.glb)
 - Ultimate Modular Characters (Adventurer, Casual 2) — Quaternius, CC0 — https://quaternius.com/packs/ultimatemodularcharacters.html (public/chips/*.gltf; downloaded via the pack's Google Drive)
 - SackTrench (Toon Shooter Game Kit) — Quaternius, CC0 — https://quaternius.com/packs/toonshootergamekit.html
 - Bolt action rifle 7.62, wooden military crate, ammo box, coast rocks 01, boulder 01 — Poly Haven, CC0 — https://polyhaven.com/models
