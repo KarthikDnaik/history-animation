@@ -51,6 +51,6 @@ ElevenLabs "Declan Sage" kqVT88a5QfII1HNAEPTJ, eleven_v4, ONE take (about 640-1,
 3. Then the topic queue in STRATEGY.md. Never schedule a video straight from an old build without the 12-point check.
 
 ## Calendar on 22 Dec, 17:00 IST
-- YouTube ~23:30: 22 Dec anti-tank dogs v5 (if it passes; else Sergeant Bill), 23 Dec the other of the two, 24 Dec Nils Olav (scheduled),
-  then Tama, MacGregor, Barb alternating with new builds that passed.
+- YouTube ~23:30: 22 Dec anti-tank dogs v5 (scheduled), 23 Dec Sergeant Bill (scheduled 23:35), 24 Dec Nils Olav (scheduled 23:40),
+  then Tama, MacGregor, Barb alternating with new builds that passed. The Buffer draft of the OLD dogs video (6b2953c64dfb42af070a5d60) must never go out.
 - Instagram 11:00: 23 Dec Tama (scheduled), 24 Dec on = the newest build that passed.
