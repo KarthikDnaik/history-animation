@@ -65,5 +65,7 @@ B Stubbs (24 Dec 11:30), D donkey (24 Dec 20:00), all IST; times move if a build
   posted on Instagram (tirpitz-pig) has a corrupted frame (918) and bare boxes. YouTube: no post (Buffer blocked until 23:34; last sentAt 22 Dec 23:31 IST).
 - **All 2D reserves fail item 9** (same 1.28 caption pop in every 2D captions.tsx). So the posting run moved the YouTube placeholders Bill 6b2a2d2663db521ce1324a93
   (24 Dec 14:00) and Nils 6b2a3dc683d86b2a4aef5d58 (25 Dec 14:03) to drafts (times kept). Re-schedule one only after its captions are re-rendered and it passes.
-- From 24 Dec 14:00 both platforms: the five builds in the order they pass. Nothing is scheduled in Buffer now: Bill/Nils/Tama are drafts (see 23 Dec).
+- **24 Dec 14:00: Winnipeg v2 (videos/winnipeg-bear-3d-v2.mp4) is SCHEDULED on both platforms by the main session (Instagram 6b2bc16793abdf75b0ff23af + one YouTube post). Checked in full: do not replace or add to it.**
+- Buffer: attach videos by raw GitHub URL (assets video.url); upload_asset lacks permission.
+- From 25 Dec 14:00 both platforms: the other builds in the order they pass. Nothing is scheduled in Buffer now: Bill/Nils/Tama are drafts (see 23 Dec).
 - Buffer drafts that must never go out: 6b2953c64dfb42af070a5d60 (old dogs), 6b2a677c567320170e74b5e4 (dogs v5), and the drafts of the OLD Chips and Stubbs files.

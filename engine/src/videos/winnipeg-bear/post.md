@@ -1,6 +1,6 @@
 # Post text (nothing scheduled: second look first)
 **File:** videos/winnipeg-bear-3d-v2.mp4
-**YouTube title:** A Soldier Bought a Bear for $20 on His Way to War (voice: elevenlabs.io)
+**YouTube title:** The True Story of the Real Winnie the Pooh (voice: elevenlabs.io)
 
 **YouTube description:**
 In August 1914 a Canadian army vet, Harry Colebourn, bought a bear cub for $20 at a railway stop in White River, Ontario. He named her Winnipeg, Winnie for short. She became a mascot at the army camp on Salisbury Plain, moved to London Zoo that December, and grew so gentle that children rode on her back. One of the children who loved her was Christopher Robin Milne.
