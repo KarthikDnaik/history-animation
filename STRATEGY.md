@@ -7,6 +7,8 @@
 The daily review rewrites this file. Every Short run reads it FIRST (after MONTH-PLAN.md). Where it differs from RUNBOOK.md or
 the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 
+> **NO 2D, EVER (Karthik, 23 Dec 2026).** Ignore every line below that uses a 2D Short as a reserve, a placeholder, an E2 slot or half of an alternation. Keep this line in every review.
+
 ## Current levers (what the next Shorts must do)
 ### A. Shipping (details in MONTH-PLAN.md)
 - One video a day at 14:00 IST on YouTube AND Instagram. YouTube dueAt = previous sentAt + 24 h + 3 min; never later than 14:30.

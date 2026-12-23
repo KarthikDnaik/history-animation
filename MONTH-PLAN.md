@@ -11,7 +11,7 @@ voiceover, proper lighting." **This file beats STRATEGY.md, RUNBOOK.md and any r
 - Builds that are still running count as stock: do not start a sixth build while any of the five below is unfinished.
 - Buffer refuses a second YouTube post within 24 h of the last one (seen 22 Dec), so a post cannot be pulled earlier than previous sentAt + 24 h.
 - Builds run ahead of posting. A finished build joins the queue; only a video that passed the quality gate AND a second look by the
-  posting run or by the main session is scheduled. Reserve for an empty day: the finished 2D Shorts (Bill, Nils Olav, Tama, MacGregor, Barb).
+  posting run or by the main session is scheduled. **NO 2D, EVER (Karthik, 23 Dec: "you switched to old theme, don't do that"):** the old 2D Shorts (Bill, Nils Olav, Tama, MacGregor, Barb...) are not a reserve. Never schedule, propose or draft one. No finished 3D video = post nothing that day.
 
 ## Quality gate (every item, every video; write the results into the build's qa.md)
 1. **Look at the motion, not at a few stills.** Contact sheet of EVERY 6th frame (270 px wide), read all of it; then every single frame
