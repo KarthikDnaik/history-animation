@@ -1,5 +1,5 @@
 # Post text (nothing scheduled: second look first)
-**File:** videos/winnipeg-bear-3d.mp4
+**File:** videos/winnipeg-bear-3d-v2.mp4
 **YouTube title:** A Soldier Bought a Bear for $20 on His Way to War (voice: elevenlabs.io)
 
 **YouTube description:**

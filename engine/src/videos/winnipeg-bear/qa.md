@@ -23,3 +23,10 @@ Canadian Encyclopedia, Manitoba Historical Society, CBC Kids, Wikipedia (Colebou
 Weaker: "climbed the tent poles" and "followed him like a puppy" are only in History.com and Nature World News, whose wording is so close that they are probably one source.
 Units differ (Fort Garry Horse / 2nd Canadian Infantry Brigade), so the film names none. "Trapper" is History.com and the Canadian Encyclopedia; others say hunter.
 No storybook or film bear is shown: the last shot is a plain period teddy and a real bear's shadow.
+
+## Second look, 23 Dec evening (main session): PASSED after 3 fixes. File to post: videos/winnipeg-bear-3d-v2.mp4
+Every 6th frame of the whole film at 270 px, difference pass, loudness (-14.0 LUFS, -1.5 dB), final audio transcribed: matches script.txt and the captions.
+- hook: the opening frame cut off the officer's face behind the header. Camera moved back and up: face visible from frame 0.
+- pole: she hung in the air beside the pole with no paws in sight. Now in profile, all four paws on the pole, moving in turn.
+- promise: his fingers were in her nose. The hand now strokes the top of her head.
+The three shots were re-rendered and spliced into the first file (one extra encode at crf 16).
