@@ -1,7 +1,2 @@
-# Winnipeg bear: progress
-- [x] Script and paid voice take (voice.mp3) checked; words.json = word timings (small.en + energy check).
-- [x] Cast: people are Microsoft Rocketbox avatars (MIT) repainted into 1914 khaki and period clothes; bear.glb repainted black, fur shells, dark eyes, collar. Clips baked to public/winnie/clips.bin.
-- [x] Set 1 station (shots hook, train, money, stop).
-- [x] All six sets and 26 shots; low-resolution pass of every 4th frame read; faults fixed (hats inside out, clip duck in the rise, leash hand, signs).
-- [x] Sound: voice/winnipeg-bear/winnie_sound.py (needs freesound files, ids in credits.md, and engine shot list).
-- [ ] Final render in 13 ranges (one place each, two processes; one process per whole half runs out of memory), frame check, publish.
+# Winnipeg bear: finished 23 Dec 2026. File: videos/winnipeg-bear-3d.mp4. See qa.md (faults left) and post.md. Waiting for the second look; nothing is scheduled.
+Re-render one shot: scripts/winnie-seq.sh a-b dir (frame ranges in story.ts). Asset tools: tools/ (paint.py, cast.mjs, bake.mjs). Sound: voice/winnipeg-bear/winnie_sound.py.

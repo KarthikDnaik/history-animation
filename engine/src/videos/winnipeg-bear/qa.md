@@ -1,0 +1,25 @@
+# QA, 23 Dec 2026 (1764 frames, 58.8 s, 1080x1920)
+## What was checked
+- Before rendering: start, middle and end of the shots as stills in several rounds, then every 4th frame of the whole film at low resolution (once, before the final asset fixes).
+- After the final render: every 6th frame of the film on contact sheets (150 px wide tiles, smaller than the 270 px in MONTH-PLAN item 1), about 15 single frames at larger size, and a frame-difference pass over all 1764 frames.
+  I did NOT look at every single frame of the shots where a character starts, stops or stands up; those rest on the difference pass and the sheets.
+- Sound file: -14.0 LUFS, true peak -1.5 dB. Final mp4 transcribed with small.en and medium.en: both match script.txt word for word (153 of 153).
+- No frozen or missing frames. Jumps left: cuts, the 3-frame flash at each change of place, gun flashes (702, 720), snow melting/falling in "years" (1028, 1049-1050, 1058-1059).
+## Found and fixed
+- Fur shells 100x too long; hats turned inside out; leash in the wrong hand; captions hanging over a cut; captions over the teddy's face and over lettering.
+- Bear ducked under the ground when rising (source clip): now blends straight into the rise with planted feet. Orange, angry eyes repainted dark brown; hard diamond patch on her forehead removed.
+- Pilot's wings on Harry's chest and cap (from the source model) removed; leftover camouflage on the soldiers smoothed to plain khaki; hands turned the wrong way on the name board.
+- "Four years" flashed 7 times in 1.3 s (strobe risk): slowed to two season cycles with a blended sky. Exposure trimmed in 16 shots.
+- Two whole-half renders ran out of memory: render in 13 short ranges, two processes, never a third browser at the same time (scripts/winnie-seq.sh).
+## Still weak
+- Uniforms are repainted modern models, not true 1914 patterns: soft patrol caps, cargo pockets, lounge collar and cuff rings on Harry, no cap badge. Women's blouses are modern in cut.
+- Harry sleeps in his cap (it is part of the head model). In "robin" the boy's right hand does not quite touch the teddy. Riding boy's hands hover above the bear's shoulders.
+- Fingers are stiff in several shots. The zoo, station and camp are reconstructions, not copies of photographs; no reference photos were studied (brief, step 4).
+- Two season cycles stand for four years. White snow shots are near the top of the brightness range.
+- 58.8 s: shorter than the 65-80 s in STRATEGY.md, because the paid voice take is 58 s.
+## Facts (two or more sources unless noted)
+$20, White River, 24 Aug 1914; named for Winnipeg; slept under his cot; London Zoo 9 Dec 1914; hoped to take her home; children rode her; stayed in London after the war; Christopher Robin renamed his teddy: History.com,
+Canadian Encyclopedia, Manitoba Historical Society, CBC Kids, Wikipedia (Colebourn).
+Weaker: "climbed the tent poles" and "followed him like a puppy" are only in History.com and Nature World News, whose wording is so close that they are probably one source.
+Units differ (Fort Garry Horse / 2nd Canadian Infantry Brigade), so the film names none. "Trapper" is History.com and the Canadian Encyclopedia; others say hunter.
+No storybook or film bear is shown: the last shot is a plain period teddy and a real bear's shadow.
