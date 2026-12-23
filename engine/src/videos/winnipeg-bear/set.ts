@@ -1,7 +1,8 @@
 // Common types for the sets, the cast (one global copy of every actor, moved into the scene that needs it) and scene light helpers.
 import * as THREE from "three";
 import { RGBELoader } from "three/examples/jsm/loaders/RGBELoader.js";
-import { V, pbr, makePerson, makeBear, hats, skirt, attach, mesh, Person, Bear, PersonPose, BearPose, Puff, puffPool, contact, tex, canvasTex, rng } from "./kit";
+import { RoundedBoxGeometry } from "three/examples/jsm/geometries/RoundedBoxGeometry.js";
+import { prop, V, pbr, makePerson, makeBear, hats, skirt, attach, mesh, Person, Bear, PersonPose, BearPose, Puff, puffPool, contact, tex, canvasTex, rng } from "./kit";
 
 export type Frame = { cam: THREE.Vector3; look: THREE.Vector3; fov: number; people?: PersonPose[]; bears?: BearPose[]; focus?: number; ap?: number; track?: number; roll?: number; puffs?: Puff[]; rope?: { hand: string; h: "L" | "R"; slack?: number }[]; after?: (S: SetT) => void; sb?: number; exp?: number; grade?: [number, number, number]; tint?: number; shake?: number; sunK?: number; still?: boolean };
 export type SetT = { scene: THREE.Scene; sun: THREE.DirectionalLight; sunDir: THREE.Vector3; rim: string; rimK?: number; shots: Record<string, (lt: number, u: number, t: number) => Frame>; tick?: (t: number, F: Frame, shot: string) => void; puffs: ReturnType<typeof puffPool>; exp?: number };
@@ -26,6 +27,8 @@ export const cast = () => (CAST ??= (async () => {
   const navy = await pbr("poly_wool_herringbone", 5, 3, "#3c4256"), brown = await pbr("poly_wool_herringbone", 5, 3, "#6a5444"), cream = await pbr("poly_wool_herringbone", 4, 2, "#e8dcc6"), blue = await pbr("poly_wool_herringbone", 4, 2, "#5d7898");
   for (const [m] of [[navy], [brown], [cream], [blue]] as THREE.MeshStandardMaterial[][]) m.side = THREE.DoubleSide;
   attach(p.lady1, "Pelvis", skirt(navy, 0.93, 0.165, 0.33), V(0, 1.06, 0.0)); attach(p.lady2, "Pelvis", skirt(brown, 0.93, 0.165, 0.33), V(0, 1.06, 0.0)); attach(p.girl1, "Pelvis", skirt(blue, 0.42, 0.135, 0.27, 18), V(0, 0.86, 0)); attach(p.girl2, "Pelvis", skirt(cream, 0.42, 0.135, 0.27, 18), V(0, 0.86, 0));
+  // marching order: rifle slung on the shoulder and a canvas pack
+  { const rf = await prop("rifle"); rf.traverse((o: any) => { if (/accesor|glass|bullet/i.test(o.name) || /accesor/i.test(o.material?.name ?? "")) o.visible = false; }); const hes = await pbr("hess", 1, 1, "#a8925e"), lea = new THREE.MeshStandardMaterial({ color: "#5a3a22", roughness: 0.7 }); for (const id of ["priv1", "priv2", "priv3", "priv4", "priv5", "priv6", "sgt", "sgt2"]) { const g = new THREE.Group(); const r1 = rf.clone(true); r1.position.set(-0.19, 0.02, -0.17); r1.rotation.set(0, Math.PI / 2, Math.PI / 2 - 0.08, "YXZ"); r1.scale.setScalar(0.98); g.add(r1); const pk = new RoundedBoxGeometry(0.3, 0.34, 0.15, 4, 0.045); g.add(mesh(pk, hes, 0.03, 0.1, -0.2)); const roll = mesh(new THREE.CylinderGeometry(0.065, 0.065, 0.36, 18), hes, 0.03, 0.31, -0.2); roll.rotation.z = Math.PI / 2; g.add(roll); for (const sx of [-1, 1]) g.add(mesh(new THREE.BoxGeometry(0.025, 0.36, 0.012), lea, 0.03 + sx * 0.08, 0.1, -0.28)); attach(p[id], "Spine2", g, V(0, 1.22, 0.0), new THREE.Euler(), "march", true); } }
   const bear = await makeBear(12), bear2 = await makeBear(8); const blobs = Array.from({ length: 16 }, contact); const rt = await tex("tex/hess_d.jpg", 8, 1, true);
   return { p, bear, bear2, blobs, ropeM: new THREE.MeshStandardMaterial({ map: rt, color: "#c8a878", roughness: 1 }) };
 })());
