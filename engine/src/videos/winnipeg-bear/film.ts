@@ -6,7 +6,7 @@ import { UnrealBloomPass } from "three/examples/jsm/postprocessing/UnrealBloomPa
 import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { CinePass, withDepth, RIM } from "../../lib3d/cine";
-import { V, setBase, loadClips, posePerson, poseBear, bearHead } from "./kit";
+import { V, setBase, loadClips, posePerson, poseBear, bearHead, B0 } from "./kit";
 import { cast, setHdrBase, SetT, Frame, Cast } from "./set";
 import { FPS, shotAt, SHOTS, Place } from "./story";
 import { buildStation } from "./station";
@@ -32,6 +32,8 @@ const place = (S: SetT, C: Cast, F: Frame) => { for (const k in C.p) C.p[k].root
   (F.bears ?? []).forEach((q, i) => { const B = i ? C.bear2 : C.bear; if (B.root.parent !== S.scene) S.scene.add(B.root); poseBear(B, q); for (const m of [...B.base, ...B.shells]) { const mt = m.material as THREE.Material; mt.colorWrite = !q.shadowOnly; mt.depthWrite = !q.shadowOnly; } B.root.traverse((o) => { if (o.name === "eye") o.visible = !q.shadowOnly; }); if (q.shadowOnly) { B.shells.forEach((s) => (s.visible = false)); B.collar.visible = false; } else B.shells.forEach((s) => (s.visible = true)); if (q.ground !== false && !q.shadowOnly) blob.push({ p: q.p.clone().add(V(Math.sin(q.yaw), 0, Math.cos(q.yaw)).multiplyScalar(0)), sx: 1.3 * q.s, sz: 2.5 * q.s, yaw: q.yaw, o: 1 }); });
   for (const q of F.people ?? []) { const P = C.p[q.who]; if (!P) throw new Error("cast " + q.who); if (P.root.parent !== S.scene) S.scene.add(P.root); posePerson(P, q.on ? { ...q, pelvisAt: q.on(C.bear) } : q); if (!q.lie && !q.on && !q.pelvisAt && q.lift === undefined) for (const f of ["L_Foot", "R_Foot"]) { const w = P.by[f].getWorldPosition(V()); blob.push({ p: V(w.x, q.p.y, w.z), sx: 0.3, sz: 0.42, yaw: q.yaw, o: 1 }); } }
   C.blobs.forEach((m, i) => { const b = blob[i]; m.visible = !!b; if (!b) return; if (m.parent !== S.scene) S.scene.add(m); m.position.copy(b.p).add(V(0, 0.012, 0)); m.rotation.y = b.yaw; m.scale.set(b.sx, 1, b.sz); }); };
+/** exposure trims measured on the rendered frames (median of a day exterior 115-150) */
+const GAIN: Record<string, number> = { hook: 1.2, train: 1.32, money: 1.32, puppy: 0.84, sign: 0.95, winnie: 0.88, months: 0.72, gentle: 1.22, ride: 1.22, london: 1.25, boy: 1.22, home: 1.08, stay: 1.08, teddy: 0.72, robin: 0.72, pooh: 0.68 };
 export const lastInfo: any = {};
 export const render = async (f: number, W = 1080, H = 1920): Promise<HTMLCanvasElement> => { const s = shotAt(f), t = f / FPS, dur = (s.b - s.a) / FPS, lt = (f - s.a) / FPS, u = lt / dur; const S = await getSet(s.place), C = await cast(); const F = S.shots[s.name](lt, u, t); const R = rig(W, H); const t0 = performance.now();
   place(S, C, F); S.scene.updateMatrixWorld(); S.tick?.(t, F, s.name); F.after?.(S); S.puffs.set(F.puffs ?? []);
@@ -42,5 +44,5 @@ export const render = async (f: number, W = 1080, H = 1920): Promise<HTMLCanvasE
   // focus: the bear when she is in frame, else the look point
   let fd = F.focus; if (fd === undefined) { fd = fd0; if (F.bears?.length && !F.bears[0].shadowOnly) { const h = bearHead(C.bear); const q = h.clone().project(cam); if (q.z < 1 && Math.abs(q.x) < 0.9 && Math.abs(q.y) < 0.9) fd = h.distanceTo(cam.position); } }
   const b = f > s.a ? S.shots[s.name]((f - 1 - s.a) / FPS, (f - 1 - s.a) / (s.b - s.a), (f - 1) / FPS) : null; const px = W / 1080; R.cine.shot({ focus: fd, ap: (F.ap ?? 11) * px, track: F.track ?? 0, tint: F.tint ?? 1, prev: b ? { pos: b.cam, look: b.look, fov: b.fov } : null });
-  R.r.toneMappingExposure = F.exp ?? S.exp ?? 1.0; (R.grain.uniforms as any).t.value = f * 0.731; (R.grain.uniforms as any).g.value.set(...(F.grade ?? [1.03, 1.0, 0.96])); R.rp.scene = S.scene; R.r.info.reset(); R.comp.render(); Object.assign(lastInfo, { tris: R.r.info.render.triangles, calls: R.r.info.render.calls, ms: Math.round(performance.now() - t0), shot: s.name }); return R.r.domElement; };
+  R.r.toneMappingExposure = (F.exp ?? S.exp ?? 1.0) * (GAIN[s.name] ?? 1); (R.grain.uniforms as any).t.value = f * 0.731; (R.grain.uniforms as any).g.value.set(...(F.grade ?? [1.03, 1.0, 0.96])); R.rp.scene = S.scene; R.r.info.reset(); R.comp.render(); Object.assign(lastInfo, { eye: B0.eye, tris: R.r.info.render.triangles, calls: R.r.info.render.calls, ms: Math.round(performance.now() - t0), shot: s.name }); return R.r.domElement; };
 export { SHOTS };

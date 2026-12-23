@@ -1,0 +1,6 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder} from 'meshoptimizer';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
+const f=process.argv[2];const d=await io.read(f);const p=new Map();for(const n of d.getRoot().listNodes())for(const c of n.listChildren())p.set(c,n);
+const pr=(n,k)=>{console.log(' '.repeat(k)+n.getName(),n.getTranslation().map(x=>+x.toFixed(2)).join(','),n.getMesh()?'MESH':'',n.getScale()[0].toFixed(3));if(k<+(process.argv[3]||30))n.listChildren().forEach(c=>pr(c,k+1))};
+d.getRoot().listScenes()[0].listChildren().forEach(c=>pr(c,0));
+for(const a of d.getRoot().listAnimations()){const w=process.argv[4]?.split(',');if(w&&!w.includes(a.getName()))continue;const paths={};let s='';for(const c of a.listChannels()){paths[c.getTargetPath()]=(paths[c.getTargetPath()]||0)+1;if(c.getTargetPath()==='translation'){const o=c.getSampler().getOutput(),n=o.getCount(),A=o.getElement(0,[]),B=o.getElement(n-1,[]);const D=Math.hypot(...A.map((v,i)=>B[i]-v));if(D>5||D>.2)s+=` ${c.getTargetNode().getName()} ${A.map(x=>x.toFixed(1))}->${B.map(x=>x.toFixed(1))} n${n}`}}console.log(a.getName(),JSON.stringify(paths),s.slice(0,300))}

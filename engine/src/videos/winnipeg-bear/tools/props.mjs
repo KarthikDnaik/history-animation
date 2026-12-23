@@ -1,0 +1,5 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {prune,dedup,simplify,weld} from '@gltf-transform/functions';import {MeshoptSimplifier} from 'meshoptimizer';import sharp from 'sharp';import fs from 'fs';
+const io=new NodeIO().registerExtensions(ALL_EXTENSIONS);const O='/home/claude/history-animation/engine/public/winnie/props/';
+for(const n of process.argv.slice(2)){const d=await io.read(`../ph/${n}/${n}.gltf`);await d.transform(dedup(),weld());let tr=0;for(const m of d.getRoot().listMeshes())for(const p of m.listPrimitives())tr+=(p.getIndices()?.getCount()??0)/3;if(tr>14000)await d.transform(simplify({simplifier:MeshoptSimplifier,ratio:14000/tr,error:.004}));
+for(const t of d.getRoot().listTextures()){const h=(await sharp(t.getImage()).metadata()).hasAlpha;if(!h)t.setImage(await sharp(t.getImage()).jpeg({quality:88}).toBuffer()).setMimeType('image/jpeg')}
+await d.transform(prune());await io.write(O+n+'.glb',d);console.log(n,Math.round(tr),fs.statSync(O+n+'.glb').size>>10)}

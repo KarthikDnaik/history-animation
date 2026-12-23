@@ -9,7 +9,7 @@ import { FPS } from "./story";
 type W = { w: string; s: number; e: number; line: number };
 const WORDS = (WJ as unknown as { words: W[] }).words;
 const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-import { CAP_RED, CAP_YEL } from "./story";
+import { CAP_RED, CAP_YEL, shotAt } from "./story";
 const RED = new Set(CAP_RED.map(n));
 // yellow: the listed key words, plus every number and every capitalised name that is not the first word of a sentence
 const YEL = new Set([...CAP_YEL.map(n), ...WORDS.filter((w, i) => /\d/.test(w.w) || (i > 0 && /^[A-Z]/.test(w.w) && !/[.!?]$/.test(WORDS[i - 1].w))).map((w) => n(w.w))]);
@@ -41,6 +41,7 @@ export const Captions: React.FC<{ y?: number }> = ({ y = 0.73 }) => {
   const f = useCurrentFrame(), t = f / FPS + 1 / FPS;
   const p = PHRASES.find((x) => t >= x.a && t < x.b);
   if (!p) return null;
+  { const end = p.words[p.words.length - 1].e; if (t > end && shotAt(f).id !== shotAt(Math.floor(end * FPS)).id) return null; } // a finished phrase never hangs over a cut
   const shown = p.words.filter((w) => t >= w.s);
   const big = p.solo;
   return (
