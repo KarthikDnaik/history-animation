@@ -1,4 +1,10 @@
 # One-month plan: 22 Dec 2026 to 21 Jan 2027 (Karthik's order, 22 Dec 2026)
+> **NEW DIRECTION (Karthik, 23 Dec 18:27): "Sound effects are childish ... this lame video ... you didn't watch the MagnatesMedia video ... Stick to high rpm usa niche."**
+> - **Winnipeg is ON HOLD** (Buffer drafts 6b2bc16793abdf75b0ff23af and 6b2bc17db7d50c6fa2b5e870). The daily posting run must NOT schedule it, or any other animal/war Short, until Karthik says so.
+> - New niche: US business and money stories (company rise and fall, scams, how companies really make money), US audience, MagnatesMedia-level documentary look.
+> - Reference: "The INSANE Truth About YouTube" (YouTube Qbe0I3X6R-o; Drive folder Empirefiles). **Nobody has watched it yet from this project.** Watch it at full frame rate and write a shot-by-shot document BEFORE building anything in this niche.
+> - Sound: no game sound packs (Kenney, Oculus), no cartoon pops, squeaks, jingles or comedy hits. Real recordings, room tone, low restrained hits and risers only where the story turns, and silence.
+
 "For one month we post ONE video per day. It should be so detailed there is no room for error: smoother animation, good
 voiceover, proper lighting." **This file beats STRATEGY.md, RUNBOOK.md and any run prompt. The nightly review must not edit it.**
 
@@ -65,7 +71,7 @@ B Stubbs (24 Dec 11:30), D donkey (24 Dec 20:00), all IST; times move if a build
   posted on Instagram (tirpitz-pig) has a corrupted frame (918) and bare boxes. YouTube: no post (Buffer blocked until 23:34; last sentAt 22 Dec 23:31 IST).
 - **All 2D reserves fail item 9** (same 1.28 caption pop in every 2D captions.tsx). So the posting run moved the YouTube placeholders Bill 6b2a2d2663db521ce1324a93
   (24 Dec 14:00) and Nils 6b2a3dc683d86b2a4aef5d58 (25 Dec 14:03) to drafts (times kept). Re-schedule one only after its captions are re-rendered and it passes.
-- **24 Dec 14:00: Winnipeg v2 (videos/winnipeg-bear-3d-v2.mp4) is SCHEDULED on both platforms by the main session (Instagram 6b2bc16793abdf75b0ff23af + one YouTube post). Checked in full: do not replace or add to it.**
+- **24 Dec 14:00: Winnipeg v2 (videos/winnipeg-bear-3d-v2.mp4) was taken OFF the schedule on 23 Dec 18:28 (see NEW DIRECTION at the top) (Instagram 6b2bc16793abdf75b0ff23af + one YouTube post). Checked in full: do not replace or add to it.**
 - Buffer: attach videos by raw GitHub URL (assets video.url); upload_asset lacks permission.
 - From 25 Dec 14:00 both platforms: the other builds in the order they pass. Nothing is scheduled in Buffer now: Bill/Nils/Tama are drafts (see 23 Dec).
 - Buffer drafts that must never go out: 6b2953c64dfb42af070a5d60 (old dogs), 6b2a677c567320170e74b5e4 (dogs v5), and the drafts of the OLD Chips and Stubbs files.
