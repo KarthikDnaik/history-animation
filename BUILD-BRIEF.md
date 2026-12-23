@@ -39,3 +39,16 @@ All five runs of 22 Dec were stopped after about 35 minutes by the account's usa
   (a gunshot, a train). Model: voice/winnipeg-bear/winnie_sound_clean.py. If a build's old mix has foley, remake the mix.
 - Read rules/magnates-style.md and use what fits: light as an event, one accent colour, one hero object per shot, air between sentences. Animated true history stays the niche.
 - After the final mix, transcribe it and compare with the script AND the captions.
+
+
+## Rigging rules (Karthik, 23 Dec 23:28: "everything was off like rigging was not done properly")
+The first Winnipeg cut had stiff open fingers, hands beside the things they were meant to hold, dead straight arms and a floating collar. Every build must pass these before a full render:
+1. People move with real animation clips (Rocketbox, `public/winnie/clips.*`). Never pose a body by hand-bending bones from the bind pose.
+2. Copy the rig helpers from `engine/src/videos/winnipeg-bear/kit.ts`: `closeHands` (finger curl measured from the hand; every hand gets a relaxed 0.42 curl, a grip is 0.8-1), `ik` with ext 0.965 (elbows never lock), `swivel` (elbow down, knee forward), `palm` on a reach, `feet` for riding or sitting astride.
+3. A hand that touches or holds something is aimed at the thing itself (`reach.on: (B) => bone position + offset`), not at a fixed point. The handle, rope, note or bread sits inside the fist.
+4. Riders sit on the back with a leg down each side and hands on the fur. Seated people touch the seat. Feet stay on the ground.
+5. Straps, collars and harness are skinned to the body under them (see the collar in `kit.ts`). If one does not sit right, leave it out.
+6. Check clothing textures for dark smudges at the seams.
+7. No arms spread like a scarecrow, no sleepwalker arms, no crowd member standing dead still in the foreground.
+8. Gate: render two frames per shot at full size, crop to the people, look at every hand, elbow, foot, seat and contact, fix, repeat until clean. Then the full render. Then the same check again on the finished video.
+9. Disk: delete `/tmp/remotion-webpack-bundle-*` after every still test (they filled the disk on 23 Dec). Never while a render is running.
