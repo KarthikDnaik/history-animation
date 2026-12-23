@@ -54,7 +54,7 @@ export const Captions: React.FC<{ y?: number }> = ({ y = 0.73 }) => {
       }}>
         {shown.map((w, i) => {
           const k = f - Math.round((w.s - 1 / FPS) * FPS);
-          const sc = k >= 3 ? 1 : big ? [1.4, 0.93, 1.03][Math.max(0, k)] : [1.28, 1.08, 1.02][Math.max(0, k)];
+          const sc = k >= 3 ? 1 : big ? [1.4, 0.93, 1.03][Math.max(0, k)] : [0.82, 0.93, 0.98][Math.max(0, k)]  /* 23 Dec: pop from below 1 so a new word never overlaps the one before (gate item 9) */;
           const hot = !big && RED.has(n(w.w)); // two-size captions (2026-11-23 reel): the stakes word is set ~1.45x
           return <span key={i} style={{ display: "inline-block", color: colOf(w.w), transform: `scale(${sc})`, margin: big ? 0 : "0 0.14em", fontSize: hot ? "1.45em" : undefined, lineHeight: hot ? 1.0 : undefined }}>{w.w.replace(/[,]$/, "")}</span>;
         })}

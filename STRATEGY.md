@@ -96,9 +96,9 @@ Pope and "Satan's drink" coffee (3.9M), Cap Trafalgar (560K), Jules Brunet (739K
 ## Results log (newest first; YouTube = Windsor unless marked B = Buffer views; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
-| YT 12-25 14:03 (sched.) | Nils Olav, penguin knighted + general (2D) | | | | 1,543 / 23% / 28 | E2 #3. 78.6 s |
-| YT 12-24 14:00 (sched.) | Sergeant Bill, goat on trial (2D) | | | | 1,866 / 22% / 30 | E2 #2. 70.7 s. Best reel of the month |
-| reel 12-22 14:00 | Tama, stray cat -> stationmaster (2D) | (YT reserve) | | | (not in Windsor yet) | 74.2 s |
+| YT 12-25 (draft, not sched.) | Nils Olav, penguin knighted + general (2D) | | | | 1,543 / 23% / 28 | E2 #3. 78.6 s |
+| YT 12-24 (draft, not sched.) | Sergeant Bill, goat on trial (2D) | | | | 1,866 / 22% / 30 | E2 #2. 70.7 s. Best reel of the month |
+| 12-23 | (nothing posted) | | | | | Tama failed the second look (hook says "its station.", caption pop overlap); reel moved to drafts. Bill/Nils YT placeholders moved to drafts (same caption fault) |
 | 12-22 23:31 | Soviet anti-tank dogs v6 (3D) | B 616 @1.5 h | (lag) | (lag) | 1,814 / 28% / 23 | E2 #1, first 3D. 47 s. 42 likes, 5 comments in 90 min |
 | 12-21 23:25 | Axeman of Stamford Bridge (2D) | B 1,078 @17 h | (lag) | (lag) | 1,836 / 25% / 34 | Farnborough sibling, 71.5 s: not a 2x |
 | 12-20 23:17 | long-form "6 Animals That Secretly Changed History" | 76 | 71 | 15 | - | 5:32. Not repeated |

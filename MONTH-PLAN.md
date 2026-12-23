@@ -60,6 +60,10 @@ E. **red-ghost-camel**: the Red Ghost of Arizona, 1883-1893: a huge red camel le
 B Stubbs (24 Dec 01:00), D donkey (06:20), all IST. See the restart notes in BUILD-BRIEF.md.
 
 ## Calendar
-- 23 Dec 14:00: Instagram Tama (scheduled); YouTube only if a new video passed and Karthik says yes to posting it through vidIQ (Buffer is blocked until 23:32).
-- From 24 Dec 14:00 both platforms: the five builds in the order they pass. Placeholders now in Buffer (replace them): YouTube 24 Dec Sergeant Bill, 25 Dec Nils Olav.
+- 23 Dec: **nothing posted.** The posting run's second look failed Tama (voice says "its station." where script and caption say "stationmaster" in the hook; caption
+  pop overlap, item 9; details in engine/src/videos/tama/qa.md) and moved its reel 6b290aae63080adef6dc4741 to drafts. No finished 3D build; the only other Short never
+  posted on Instagram (tirpitz-pig) has a corrupted frame (918) and bare boxes. YouTube: no post (Buffer blocked until 23:34; last sentAt 22 Dec 23:31 IST).
+- **All 2D reserves fail item 9** (same 1.28 caption pop in every 2D captions.tsx). So the posting run moved the YouTube placeholders Bill 6b2a2d2663db521ce1324a93
+  (24 Dec 14:00) and Nils 6b2a3dc683d86b2a4aef5d58 (25 Dec 14:03) to drafts (times kept). Re-schedule one only after its captions are re-rendered and it passes.
+- From 24 Dec 14:00 both platforms: the five builds in the order they pass. Nothing is scheduled in Buffer now: Bill/Nils/Tama are drafts (see 23 Dec).
 - Buffer drafts that must never go out: 6b2953c64dfb42af070a5d60 (old dogs), 6b2a677c567320170e74b5e4 (dogs v5), and the drafts of the OLD Chips and Stubbs files.
