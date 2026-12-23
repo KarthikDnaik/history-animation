@@ -14,9 +14,11 @@ const Header: React.FC = () => (
 );
 /** 4-frame dip through a warm white on each change of place; straight cuts inside a place */
 const flash = (f: number) => { const s = shotAt(f), p = SHOTS[s.id - 2]; if (!p || p.place === s.place) return 0; const k = f - s.a; return k < 3 ? [0.55, 0.3, 0.12][k] : 0; };
+/** captions step aside where they would cover her face or lettering in the picture */
+const CAPY: Record<string, number> = { hook: 0.79, train: 0.79, harry: 0.84 };
 export const Winnie: React.FC = () => {
   const f = useCurrentFrame(); const ref = useRef<HTMLCanvasElement>(null); const [h] = useState(() => delayRender("winnie", { timeoutInMilliseconds: 280000 }));
   useEffect(() => { render(f, W, H).then((c) => { ref.current!.getContext("2d")!.drawImage(c, 0, 0, W, H); if (f % 20 === 0) console.log("WINNIE", f, JSON.stringify(lastInfo)); continueRender(h); }).catch((e) => { console.error("WINNIE", f, e); throw e; }); }, [f]);
   const fl = flash(f);
-  return (<AbsoluteFill style={{ background: "#000" }}><canvas ref={ref} width={W} height={H} style={{ width: "100%", height: "100%" }} />{fl > 0 && <AbsoluteFill style={{ background: "#fff4e0", opacity: fl }} />}<Header /><Captions y={0.745} /></AbsoluteFill>);
+  return (<AbsoluteFill style={{ background: "#000" }}><canvas ref={ref} width={W} height={H} style={{ width: "100%", height: "100%" }} />{fl > 0 && <AbsoluteFill style={{ background: "#fff4e0", opacity: fl }} />}<Header /><Captions y={CAPY[shotAt(f).name] ?? 0.745} /></AbsoluteFill>);
 };
