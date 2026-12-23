@@ -1,3 +1,5 @@
+PARKED 23 Dec 23:10: Nuke In Action stays true history. Do not build.
+
 # The $1.50 hot dog (US business story, first of the new niche) - DRAFT, 23 Dec 2026
 Status: research and script draft only. Shots are NOT designed yet: the MagnatesMedia reference must be watched first.
 
