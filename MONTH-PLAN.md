@@ -5,6 +5,7 @@
 > - Reference: "The INSANE Truth About YouTube" (YouTube Qbe0I3X6R-o; Drive folder Empirefiles). **Nobody has watched it yet from this project.** Watch it at full frame rate and write a shot-by-shot document BEFORE building anything in this niche.
 > - **Blender from now on (Karthik, 23 Dec 18:30: "Use blender so you can achieve the level par to theirs").** `pip install bpy` works in the cloud (5.3.1, Python 3.13). Look test: blender/shot.py (Cycles, AgX, hard warm key through blinds, cool fill, shallow focus).
 >   Measured in the cloud (2 cores, no GPU): 257 s for one 1080x1920 frame at 64 samples, 72 s at half size. A 60 s video at full size would take about 5 days, so full renders need the GTX 1650 laptop; the cloud is for building scenes and stills. EEVEE without a GPU: 88 s for a near-empty 960x540 frame.
+> - First story drafted: blender/costco/story.md (the $1.50 hot dog). Do not build it before the reference has been watched.
 > - Sound: no game sound packs (Kenney, Oculus), no cartoon pops, squeaks, jingles or comedy hits. Real recordings, room tone, low restrained hits and risers only where the story turns, and silence.
 
 "For one month we post ONE video per day. It should be so detailed there is no room for error: smoother animation, good
