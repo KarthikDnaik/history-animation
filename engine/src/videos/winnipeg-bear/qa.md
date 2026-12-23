@@ -30,3 +30,7 @@ Every 6th frame of the whole film at 270 px, difference pass, loudness (-14.0 LU
 - pole: she hung in the air beside the pole with no paws in sight. Now in profile, all four paws on the pole, moving in turn.
 - promise: his fingers were in her nose. The hand now strokes the top of her head.
 The three shots were re-rendered and spliced into the first file (one extra encode at crf 16).
+
+## v4 (24 Dec, rigging pass)
+Hands closed by a measured finger curl, elbows bent, contacts aimed at the bear bones, rider astride, suitcase handle in the fist, collar skinned (off at the zoo), uniform texture smudges removed, no leaf shadow on the uniform in home/stay. Every shot looked at in the finished file; no black or frozen frames; -14.0 LUFS, -1.4 dB; sound identical to v3.
+Lesson: a long render ran out of memory and wrote BLACK frames without an error. Render at most 150 frames per run, two runs at once, and test every frame for brightness before joining.

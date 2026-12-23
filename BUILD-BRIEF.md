@@ -52,3 +52,4 @@ The first Winnipeg cut had stiff open fingers, hands beside the things they were
 7. No arms spread like a scarecrow, no sleepwalker arms, no crowd member standing dead still in the foreground.
 8. Gate: render two frames per shot at full size, crop to the people, look at every hand, elbow, foot, seat and contact, fix, repeat until clean. Then the full render. Then the same check again on the finished video.
 9. Disk: delete `/tmp/remotion-webpack-bundle-*` after every still test (they filled the disk on 23 Dec). Never while a render is running.
+10. Render at most 150 frames per run (two at once). A longer run exhausts memory and silently writes black frames. Check the brightness of every frame before joining, and run a black/freeze check on the finished file.
