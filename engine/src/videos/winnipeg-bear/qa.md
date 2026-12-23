@@ -34,3 +34,6 @@ The three shots were re-rendered and spliced into the first file (one extra enco
 ## v4 (24 Dec, rigging pass)
 Hands closed by a measured finger curl, elbows bent, contacts aimed at the bear bones, rider astride, suitcase handle in the fist, collar skinned (off at the zoo), uniform texture smudges removed, no leaf shadow on the uniform in home/stay. Every shot looked at in the finished file; no black or frozen frames; -14.0 LUFS, -1.4 dB; sound identical to v3.
 Lesson: a long render ran out of memory and wrote BLACK frames without an error. Render at most 150 frames per run, two runs at once, and test every frame for brightness before joining.
+
+## v5 (final, 24 Dec)
+v4 had 2-4 stale frames after four scene changes (232, 667, 752, 808): the new set loaded late. Re-rendered; every frame compared with v3, no outliers. Never post v4.
