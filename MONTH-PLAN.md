@@ -56,8 +56,8 @@ D. **simpson-donkey**: John Simpson Kirkpatrick, Gallipoli, 25 Apr to 19 May 191
 E. **red-ghost-camel**: the Red Ghost of Arizona, 1883-1893: a huge red camel left from the US Army Camel Corps, seen with a dead man strapped to its back; a skull fell
    off; shot in 1893 with leather straps grown into its hide. Legend mixed with fact: say "the story goes". Cast: cast/camel.glb, cast/gunslinger.glb.
 
-**Restart (23 Dec):** the parallel runs all hit the usage limit within 35 minutes. They now run one at a time: C Winnipeg (23 Dec 08:50), A Chips (14:20), E camel (19:40),
-B Stubbs (24 Dec 01:00), D donkey (06:20), all IST. See the restart notes in BUILD-BRIEF.md.
+**Restart (23 Dec):** the parallel runs all hit the usage limit within 35 minutes. They now run one at a time: C Winnipeg (running since 23 Dec 09:27), A Chips (23 Dec 18:30), E camel (24 Dec 03:00),
+B Stubbs (24 Dec 11:30), D donkey (24 Dec 20:00), all IST; times move if a build runs long. See the restart notes in BUILD-BRIEF.md.
 
 ## Calendar
 - 23 Dec: **nothing posted.** The posting run's second look failed Tama (voice says "its station." where script and caption say "stationmaster" in the hook; caption
