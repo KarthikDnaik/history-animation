@@ -33,3 +33,9 @@ All five runs of 22 Dec were stopped after about 35 minutes by the account's usa
 - Voice takes ALREADY PAID FOR: red-ghost-camel/voice.mp3 (78 s) and winnipeg-bear/voice.mp3 (58 s), with the exact script in script.txt. Use them; do not generate again.
   Check the facts in the script against two sources before building; if a line is wrong, cut it from the audio rather than buying a new take.
 - simpson-donkey has a script (script.txt) but no voice yet: check it, then make the one take.
+
+## Sound and look rules from Karthik, 23 Dec evening (all builds, including rebuilds of old sound)
+- "Sound effects are childish." No foley: no footsteps, paws, sniffs, grunts, creaks, cloth, whooshes, pops. Mix = voice, music, quiet outdoor air or room tone, plus at most one real recorded event the story is about
+  (a gunshot, a train). Model: voice/winnipeg-bear/winnie_sound_clean.py. If a build's old mix has foley, remake the mix.
+- Read rules/magnates-style.md and use what fits: light as an event, one accent colour, one hero object per shot, air between sentences. Animated true history stays the niche.
+- After the final mix, transcribe it and compare with the script AND the captions.
