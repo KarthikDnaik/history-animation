@@ -2,4 +2,4 @@
 # two workers take frame ranges from /tmp/stubbs-queue.txt and render them from one bundle: render.sh <bundle dir> <frames dir>. Deletes nothing.
 cd /home/claude/history-animation/engine; export TEMP=/home/claude/remotion-tmp TMP=/home/claude/remotion-tmp; B=$1; OUT=$2; mkdir -p $OUT $TEMP
 work() { while :; do r=$(flock /tmp/stubbs-q.lock bash -c 'head -1 /tmp/stubbs-queue.txt; sed -i 1d /tmp/stubbs-queue.txt'); [ -z "$r" ] && break; s=$(date +%s); T=$OUT/t$r-$s; npx remotion render $B Stubbs $T --sequence --image-format=jpeg --jpeg-quality=97 --frames=$r --gl=angle-egl --browser-executable=/usr/bin/google-chrome --concurrency=1 --timeout=300000 > /tmp/r_$r.log 2>&1; n=0; for f in $T/*.jpeg; do [ -f "$f" ] || continue; k=$(basename $f .jpeg | grep -o '[0-9]*$'); mv $f $OUT/f$(printf %05d $((10#$k))).jpg; n=$((n+1)); done; rmdir $T 2>/dev/null; echo "$r $n frames $(( $(date +%s)-s ))s" >> /tmp/stubbs-render.log; done; }
-work & sleep 8; work & wait; echo DONE >> /tmp/stubbs-render.log
+if [ "${WORKERS:-2}" = 1 ]; then work; else work & sleep 8; work & wait; fi; echo DONE >> /tmp/stubbs-render.log

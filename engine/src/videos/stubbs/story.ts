@@ -53,7 +53,7 @@ const DEF: [string, Place, () => number][] = [
   ["meet", "street", () => at(7, "just")],                // between the phones. morning sun
   ["tv", "street", () => ls(8)],                          // over the shoulder of a TV camera. morning sun
   ["hated", "street", () => ls(9)],                       // ears back; he walks out of the picture. morning sun
-  ["sign", "street", () => ls(10)],                       // the welcome sign and the mountains. gold sun
+  ["sign", "street", () => ls(10) + 0.1],                       // the welcome sign and the mountains. gold sun
   ["nomayor", "street", () => at(10, "Talkeetna")],       // the town board: the line for a mayor is bare. gold sun
   ["ballot", "office", () => ls(11)],                     // a pencil writes STUBBS. desk lamp
   ["noballot", "office", () => ls(12)],                   // the paper is gone. desk lamp

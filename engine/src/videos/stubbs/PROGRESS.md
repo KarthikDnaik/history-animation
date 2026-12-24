@@ -1,3 +1,3 @@
-# Stubbs rebuild, 24 Dec 2026
-Done: clean paid voice (voice.mp3), word timings, cat (cat.ts), 7 sets, 31 shots, captions, low-size motion check. Next: full render, sound, qa.md, publish.
-Stills: tools/lab.mjs with tools/t-film.ts ("shot:0.5" or frame numbers). Motion sheets: tools/seq.sh. Render: ranges from tools/shots.mjs into /tmp/stubbs-queue.txt, then tools/render.sh <bundle> <frames>.
+# Stubbs rebuild: finished 24 Dec 2026. File: videos/stubbs-3d.mp4. See qa.md (faults left) and post.md. Awaiting second look, not scheduled.
+Stills: tools/lab.mjs with tools/t-film.ts ("shot:0.5" or frame numbers). Motion sheets: tools/seq.sh. Re-render: frame ranges (60 or fewer) in /tmp/stubbs-queue.txt, `remotion bundle` of src/entry-stubbs.tsx, tools/render.sh <bundle> <frames>,
+then tools/black.py, tools/check.py, tools/finish.py. Shot list: node tools/shots.mjs list > /tmp/stubbs-shots.txt. Sound: voice/stubbs/stubbs_sound_clean.py (music: "Cattails", incompetech). Assets: tools/assets.mjs, tools/paint_cat.py.
