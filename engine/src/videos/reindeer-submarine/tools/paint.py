@@ -38,7 +38,7 @@ n='pilot-male-01';a=L(n);ha=cls(n,hand);l=lum(a);blk=((l<.25).astype(float))*(1-
 # --- wife: a wool coat in dark red
 n='business-female-03';a=L(n);ha=cls(n,lambda q:q[:,5].mean()>.75);cl=(((a.max(-1)-a.min(-1))<.17)&(yy>.02)).astype(float)
 cl=np.asarray(Image.fromarray((cl*255).astype('uint8')).filter(ImageFilter.MedianFilter(9)).filter(ImageFilter.GaussianBlur(2)),float)/255;cl*=(1-ha);cl*=1-((yy>.88)&(xx>.55)&(xx<.7)).astype(float)
-o=recol(a,cl,'#54201f',1.0);lg=((yy>.715)&((xx<.31)|(xx>.69))).astype(float);sh=((yy<.17)&(xx>.17)&(xx<.83)&~((xx>.40)&(xx<.62))).astype(float)*0;o=recol(o,lg,'#2b1e17',.35);save(o,'wife')
+o=recol(a,cl,'#54201f',1.0);lg=((yy>.715)&((xx<.31)|(xx>.69))).astype(float);sh=((yy<.17)&(xx>.17)&(xx<.83)&~((xx>.40)&(xx<.62))).astype(float)*0;o=recol(o,lg,'#2b1e17',.35);o=recol(o,cls(n,foot),'#2b1e17',.35);save(o,'wife')
 
 # --- cap: no badge, no gold strap
 im=np.asarray(Image.open('px/pilot-male-01_head.png').convert('RGB'),float)/255;o=im.copy();reg=(yy>.72)&(xx>.44);gold=reg&((im[...,0]-im[...,2])>.10);gold=np.asarray(Image.fromarray((gold*255).astype('uint8')).filter(ImageFilter.MaxFilter(9)),float)/255
