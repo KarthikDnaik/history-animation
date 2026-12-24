@@ -18,7 +18,7 @@ export const LIGHT: Record<string, Light> = {
   // flat November snow light
   snow: { hdr: "kloofendal_overcast_puresky", az: 30, el: 30, sun: "#d8e2f4", sunK: 1.5, env: 0.55, fog: "#8f9cae", near: 10, far: 130, exp: 0.78, sky: 0.5, tint: "#dbe6ff", haze: 0.30, rim: "#e0ecff", rimK: 0.3 },
   // indoors: the sun of a window, the sky only as a soft fill
-  room: { hdr: "kloofendal_48d_partly_cloudy_puresky", az: 30, el: 26, sun: "#ffd2a0", sunK: 6.5, env: 0.20, fog: "#20242c", near: 60, far: 900, exp: 1.0, sky: 0.9, tint: "#e6eeff", haze: 0.10, rim: "#ffd8a8", rimK: 0.35 },
+  room: { hdr: "kloofendal_48d_partly_cloudy_puresky", az: 30, el: 26, sun: "#ffd2a0", sunK: 6.5, env: 0.20, fog: "#aebccb", near: 60, far: 900, exp: 1.0, sky: 0.62, tint: "#dbe7ff", haze: 0.10, rim: "#ffd8a8", rimK: 0.35 },
   roomeve: { hdr: "qwantani_late_afternoon_puresky", az: 30, el: 13, sun: "#ff9f5a", sunK: 7.0, env: 0.16, fog: "#1c1c26", near: 60, far: 900, exp: 1.0, sky: 0.8, tint: "#ffd8b4", haze: 0.13, rim: "#ffb070", rimK: 0.4 },
   roomnight: { hdr: "qwantani_dusk_2_puresky", az: 200, el: 14, sun: "#8fa8e8", sunK: 1.0, env: 0.10, fog: "#10141e", near: 60, far: 900, exp: 1.0, sky: 0.12, tint: "#a8bcf0", haze: 0.12, rim: "#ffc890", rimK: 0.4 },
 };
