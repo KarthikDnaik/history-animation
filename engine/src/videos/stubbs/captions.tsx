@@ -9,7 +9,7 @@ import { FPS } from "./story";
 type W = { w: string; s: number; e: number; line: number };
 const WORDS = (WJ as unknown as { words: W[] }).words;
 const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
-import { CAP_RED, CAP_YEL } from "./story";
+import { CAP_RED, CAP_YEL, shotAt } from "./story";
 const RED = new Set(CAP_RED.map(n));
 // yellow: the listed key words, plus every number and every capitalised name that is not the first word of a sentence
 const YEL = new Set([...CAP_YEL.map(n), ...WORDS.filter((w, i) => /\d/.test(w.w) || (i > 0 && /^[A-Z]/.test(w.w) && !/[.!?]$/.test(WORDS[i - 1].w))).map((w) => n(w.w))]);
@@ -41,6 +41,7 @@ export const Captions: React.FC<{ y?: number }> = ({ y = 0.73 }) => {
   const f = useCurrentFrame(), t = f / FPS + 1 / FPS;
   const p = PHRASES.find((x) => t >= x.a && t < x.b);
   if (!p) return null;
+  { const end = p.words[p.words.length - 1].e; if (t > end && shotAt(f).id !== shotAt(Math.floor(end * FPS)).id) return null; } // a finished phrase never hangs over a cut
   const shown = p.words.filter((w) => t >= w.s);
   const big = p.solo;
   return (
@@ -54,7 +55,7 @@ export const Captions: React.FC<{ y?: number }> = ({ y = 0.73 }) => {
       }}>
         {shown.map((w, i) => {
           const k = f - Math.round((w.s - 1 / FPS) * FPS);
-          const sc = k >= 3 ? 1 : big ? [1.4, 0.93, 1.03][Math.max(0, k)] : [1.28, 1.08, 1.02][Math.max(0, k)];
+          const sc = k >= 3 ? 1 : big ? [1.4, 0.93, 1.03][Math.max(0, k)] : [0.82, 0.93, 0.98][Math.max(0, k)];
           const hot = !big && RED.has(n(w.w)); // two-size captions (2026-11-23 reel): the stakes word is set ~1.45x
           return <span key={i} style={{ display: "inline-block", color: colOf(w.w), transform: `scale(${sc})`, margin: big ? 0 : "0 0.14em", fontSize: hot ? "1.45em" : undefined, lineHeight: hot ? 1.0 : undefined }}>{w.w.replace(/[,]$/, "")}</span>;
         })}
