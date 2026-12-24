@@ -2,8 +2,8 @@
 import WJ from "./words.json";
 export const FPS = 30;
 export const HEADER = "WHY THE MILITARY TRACKS SANTA";
-export const CAP_RED: string[] = ["war", "santa", "cry"];
-export const CAP_YEL: string[] = ["1955", "military", "cold", "colorado", "springs", "colonel", "harry", "shoup", "soviet", "bombers", "red", "phone", "december", "ho", "sears", "number", "airmen", "christmas", "eve", "glass", "map", "sleigh", "radio", "unidentified", "flying", "object", "historians", "misdialed", "real", "seventyone"];
+export const CAP_RED: string[] = ["war", "santa", "cry", "red"];
+export const CAP_YEL: string[] = ["1955", "military", "cold", "colorado", "springs", "colonel", "harry", "shoup", "soviet", "bombers", "phone", "december", "ho", "sears", "number", "airmen", "christmas", "eve", "glass", "map", "sleigh", "radio", "unidentified", "flying", "object", "historians", "misdialed", "real", "seventyone"];
 type W = { w: string; s: number; e: number; line: number };
 export const WORDS = (WJ as unknown as { words: W[] }).words;
 const norm = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");

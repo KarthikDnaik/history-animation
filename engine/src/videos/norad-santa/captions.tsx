@@ -30,7 +30,7 @@ const PHRASES: P[] = (() => {
     if (SOLO.has(n(w.w))) { flush(w); cur = [w]; flush(nx); return; }
     cur.push(w);
     const len = cur.map((x) => x.w).join(" ").length;
-    const brk = !nx || /[.!?…:;]$/.test(w.w) || (/,$/.test(w.w) && len > 12) || len >= 26 || nx.s - w.e > 0.3 || nx.line !== w.line
+    const brk = !nx || (/[.!?…:;]$/.test(w.w) && w.w !== "U.S.") || (/,$/.test(w.w) && len > 12) || len >= 26 || nx.s - w.e > 0.3 || nx.line !== w.line
       || SOLO.has(n(nx.w)) || (cur.map((x) => x.w).join(" ") + " " + nx.w).length > 30;
     if (brk) flush(nx);
   });

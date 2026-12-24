@@ -72,3 +72,9 @@ for m in(top,arm):
     med=np.median(v[(m>.5)&(v>.2)]); k=np.clip(v/med,.4,1.3)[...,None]; c=(hx('#b9cdb4')*(1-dots[...,None])+hx('#f0ead8')*dots[...,None])*k; o=o*(1-m[...,None])+c*m[...,None]
 sh=uvm('female-child-01','shoe'); o=o*(1-sh[...,None])+(hx('#8a6a58')*np.clip(l*1.1,.4,1.1)[...,None])*sh[...,None]; jn=((yy>.56)&((xx<.33)|(xx>.67))).astype(float); o=tint(o,jn,'#c9d6c2',1,.7)
 S(o,'girl_body')
+
+# --- the colonel's hair: silver all the way round (the source is brown-grey at the back)
+a=L('male-adult-03_head'); l=lum(a); sat=(a.max(-1)-a.min(-1))/(a.max(-1)+1e-3)
+hair=((yy<.55)&(sat<.42)&~((xx>.34)&(xx<.66)&(yy>.11))).astype(float); hair=blur(hair,9)
+g=np.clip(l*1.42+.05,0,.92); o=a*(1-hair[...,None])+(g[...,None]*np.array([.98,.985,1.0]))*hair[...,None]; S(o,'colonel_head')
+o=Image.open(P+'male-adult-03_opacity.png').convert('RGBA'); q=np.asarray(o,float)/255; g=np.clip(lum(q[...,:3])*1.45+.06,0,.95); q=np.dstack([g*.98,g*.985,g,q[...,3]]); Image.fromarray((q*255).astype('uint8')).save(P+'out_colonel_opacity.png')
