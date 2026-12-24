@@ -48,6 +48,7 @@ const DEF: [string, Place, () => number][] = [
   ["gone", "ranch", () => ls(20)],                     // the hump, empty. morning sun
   ["straps", "ranch", () => ls(21)],                   // along the rawhide. raking sun
   ["scar", "ranch", () => at(21, "so")],               // his hand on the strap. raking sun
+  ["hide", "ranch", () => at(21, "scarred") - 0.05],     // the bare healed tracks beside the straps. raking sun
   ["paper", "desk", () => ls(22)],                     // one newspaper under a lamp. lamp
   ["who", "plain", () => ls(23)],                      // the rider, close, hat over the face. moon
   ["tied", "plain", () => ls(24)],                     // a man with rawhide in his hand watches them go. red dusk. END
