@@ -1,7 +1,7 @@
 # every finished frame: missing, black, brightness, frozen, and jumps that are not at a cut. usage: check.py <framedir>
 import sys,subprocess,numpy as np
 from PIL import Image
-D=sys.argv[1];N=2358;cuts={};
+D=sys.argv[1];N=2238;cuts={};
 for l in open('/tmp/shots.txt'):
     _,n,r,_2=l.split();cuts[int(r.split('-')[0])]=n
 P=None;df=[];br=[];miss=[]
