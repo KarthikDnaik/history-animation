@@ -13,7 +13,7 @@ const Header: React.FC = () => (
   </AbsoluteFill>
 );
 /** 3-frame flash on a change of place: warm into the home, cold into the base and the night */
-const flash = (f: number): [number, string] => { const s = shotAt(f), p = SHOTS[s.id - 2]; if (!p || p.place === s.place) return [0, "#fff"]; const k = f - s.a; return [k < 3 ? [0.26, 0.14, 0.05][k] : 0, s.place === "home" ? "#ffdcae" : "#c4dcff"]; };
+const flash = (f: number): [number, string] => { const s = shotAt(f), p = SHOTS[s.id - 2]; if (!p || p.place === s.place) return [0, "#fff"]; const k = f - s.a; return [k < 3 ? [0.15, 0.08, 0.03][k] : 0, s.place === "home" ? "#ffdcae" : "#c4dcff"]; };
 const CAPY: Record<string, number> = { ring: 0.80, desk: 0.80, alone: 0.80, his: 0.82, ad: 0.80, dates: 0.84, wire: 0.80, dial: 0.80, wrong: 0.82, drawn: 0.80, end: 0.82 };
 export const Santa: React.FC = () => {
   const f = useCurrentFrame(); const ref = useRef<HTMLCanvasElement>(null);
