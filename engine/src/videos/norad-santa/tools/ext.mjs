@@ -1,0 +1,5 @@
+// extract the source textures of the Rocketbox avatars in /tmp/pl to /tmp/px as png, list face shapes
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder} from 'meshoptimizer';import sharp from 'sharp';import fs from 'fs';
+await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});let once=0;
+for(const f of fs.readdirSync('/tmp/pl')){const n=f.replace('.glb','');const d=await io.read('/tmp/pl/'+f);if(!once++){const m=d.getRoot().listMeshes()[0];console.log((m.getExtras().targetNames||[]).filter(x=>/^AK/.test(x)).join(' '))}
+ for(const m of d.getRoot().listMaterials()){const k=m.getName().split('_').pop();const t=m.getBaseColorTexture();if(!t)continue;const s=sharp(t.getImage());const M=await s.metadata();await s.png().toFile(`/tmp/px/${n}_${k}.png`);const nt=m.getNormalTexture();console.log(n,m.getName(),M.width,!!nt,m.getAlphaMode())}}
