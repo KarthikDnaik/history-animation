@@ -7,7 +7,7 @@ import { ShaderPass } from "three/examples/jsm/postprocessing/ShaderPass.js";
 import { OutputPass } from "three/examples/jsm/postprocessing/OutputPass.js";
 import { CinePass, withDepth, RIM } from "../../lib3d/cine";
 import { V, setBase, posePerson } from "./kit";
-import { poseCat, catHead } from "./cat";
+import { poseCat, catHead, BAND } from "./cat";
 import { cast, Cast, poseDog } from "./cast";
 import { DSet, Frame, applyLight, WIND } from "./world";
 import { FPS, shotAt, Place } from "./story";
@@ -24,7 +24,7 @@ export const rig = (W = 1080, H = 1920): Rig => { if (RIG) return RIG; const can
   const grain = new ShaderPass({ uniforms: { tDiffuse: { value: null }, t: { value: 0 }, g: { value: V(1, 1, 1) } }, vertexShader: "varying vec2 v; void main(){ v = uv; gl_Position = projectionMatrix*modelViewMatrix*vec4(position,1.); }", fragmentShader: "uniform sampler2D tDiffuse; uniform float t; uniform vec3 g; varying vec2 v; float h(vec2 p){ return fract(sin(dot(p, vec2(12.9898,78.233))+t)*43758.5453); } void main(){ vec4 c = texture2D(tDiffuse, v); float d = distance(v, vec2(.5)); c.rgb *= 1. - 0.44*smoothstep(.40,.92,d); c.rgb = mix(c.rgb, c.rgb*c.rgb*(3.-2.*c.rgb), .22); c.rgb *= g; c.rgb += (h(floor(v*vec2(1080.,1920.)))-.5)*0.030; gl_FragColor = c; }" }); comp.addPass(grain);
   RIG = { r, comp, rp, cam, grain, cine, W }; return RIG; };
 
-const pose = (S: DSet, C: Cast, F: Frame) => { const sc = S.scene; C.cat.root.visible = C.dog.g.visible = false; for (const k in C.p) C.p[k].root.visible = false;
+const pose = (S: DSet, C: Cast, F: Frame) => { const sc = S.scene; BAND.value = 0; C.cat.root.visible = C.dog.g.visible = false; for (const k in C.p) C.p[k].root.visible = false;
   const blob: { p: THREE.Vector3; sx: number; sz: number; yaw: number }[] = []; const into = (o: THREE.Object3D) => { if (o.parent !== sc) sc.add(o); };
   for (const q of F.cats ?? []) { const c = C.cat; into(c.root); poseCat(c, q); if (q.ground === false || (q.lift ?? 0) > 0.03) continue; const fw = V(Math.sin(q.yaw), 0, Math.cos(q.yaw)); for (const n of ["FrontLowerLeg_L", "FrontLowerLeg_R", "BackLowerLeg_L", "BackLowerLeg_R"]) { const w = c.by[n].getWorldPosition(V()); blob.push({ p: V(w.x, q.p.y, w.z), sx: 0.13, sz: 0.15, yaw: q.yaw }); } blob.push({ p: q.p.clone().addScaledVector(fw, -0.02), sx: 0.26, sz: 0.40, yaw: q.yaw }); }
   for (const q of F.dogs ?? []) { into(C.dog.g); poseDog(C.dog, q); blob.push({ p: V(q.p.x, S.H(q.p.x, q.p.z), q.p.z), sx: 0.5, sz: 0.95, yaw: q.yaw }); }
