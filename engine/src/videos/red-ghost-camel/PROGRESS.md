@@ -1,2 +1,2 @@
-# Red Ghost camel: finished 24 Dec 2026. File: videos/red-ghost-camel-3d.mp4. See qa.md (faults left) and post.md. Waiting for the second look; nothing is scheduled.
+# Red Ghost camel: finished 24 Dec 2026. File: videos/red-ghost-camel-3d.mp4. See qa.md (faults left) and post.md. Second look done: post videos/red-ghost-camel-3d-v2.mp4, never v1.
 Stills: tools/lab.mjs with tools/t-film.ts. Re-render: put frame ranges in /tmp/queue.txt, run tools/render.sh <framedir>, then tools/check.py and tools/finish.py. Sound: voice/red-ghost-camel/camel_sound.py. Assets: tools/assets.mjs.

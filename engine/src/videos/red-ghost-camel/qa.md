@@ -27,3 +27,6 @@ People move with real clips (gunslinger's own, Rocketbox). Hands are aimed at ri
 Read: American Heritage (Froman, 1961), Arizona Highways (1935 reprint of the Mohave County Miner, 25 Feb 1893), Wikipedia, Intermountain Histories, Smithsonian, army.mil.
 - Solid (several sources): Army camels to Texas 1856-57 (counts 70 to 77; "over seventy" fits Smithsonian 75, army.mil 33+41); some wandered or were turned loose; woman killed at Eagle Creek, 1883; straps scarred the hide.
 - Only in the legend, and sources differ: number of prospectors (five: American Heritage, Wikipedia; two: the Miner), skull fell off or was shot off, Hastings rancher/farmer, turnips or tomatoes, tent before or after the woman's death. The film says "or so the story goes" in line 3 and names the single newspaper at the end.
+
+## v2 (second look, 24 Dec afternoon). File: videos/red-ghost-camel-3d-v2.mp4
+Every shot looked at twice, seven rendered again (47-103, 245-340, 566-643, 1046-1075, 1232-1309, 1567-1625, 1685-1774): tent shadows were drawn cut-outs (now rendered from two real seated actors, tools/t-shadow.ts); birds showed no wingspan; the coat blew out flat as the skull fell (`cape`); speckled fur on the muzzle in close-up (`furK`); Hastings' hand hovered over the sill. No black, frozen or stale frames; sound identical to v1; other frames unchanged.
