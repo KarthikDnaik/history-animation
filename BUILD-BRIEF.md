@@ -54,3 +54,4 @@ The first Winnipeg cut had stiff open fingers, hands beside the things they were
 9. Disk: delete `/tmp/remotion-webpack-bundle-*` after every still test (they filled the disk on 23 Dec). Never while a render is running.
 10. Render at most 150 frames per run (two at once). A longer run exhausts memory and silently writes black frames. Check the brightness of every frame before joining, and run a black/freeze check on the finished file.
 11. When a run crosses from one set to another, the first 2-4 frames can still show the old set. Start a new run at each change of set, and look at the 5 frames after every cut in the finished file.
+12. Crude shapes the second look has caught, check for them yourself: drawn cut-out silhouettes (render them from real posed actors, see red-ghost-camel/tools/t-shadow.ts), birds seen edge-on with no wingspan, cloth blown out flat like a board, speckled fur in face close-ups (shorten the fur), hands hovering above a sill or table.
