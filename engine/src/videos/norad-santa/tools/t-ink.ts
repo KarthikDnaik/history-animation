@@ -1,0 +1,6 @@
+import * as THREE from "three"; import { setBase, V, prop, loadClips } from "../kit"; import { makeDeer, poseDeer, Deer } from "../sky"; 
+setBase((u)=>"/"+u); const r=new THREE.WebGLRenderer({antialias:false,preserveDrawingBuffer:true}); const S=new THREE.Scene(); S.background=new THREE.Color("#ffffff"); const D:Deer[]=[]; let sl:THREE.Group;
+// clip:t:mode  flat colours, side view, for tracing
+(window as any).draw=async(a:string,W:number,H:number)=>{const [clip,t0,only]=a.split(":"); if(!sl){await loadClips();sl=await prop("@sleigh",1.55,"y");S.add(sl);for(let i=0;i<4;i++){const d=await makeDeer();S.add(d.root);D.push(d)}console.log(Object.keys(D[0].dur).join(" "))}
+ const flat=(o:THREE.Object3D,c:string)=>o.traverse((m:any)=>{if(m.isMesh)m.material=new THREE.MeshBasicMaterial({color:c,side:2})}); flat(sl,"#d00000"); D.forEach((d,i)=>{flat(d.root,["#204080","#206040","#604080","#806020"][i]);d.root.rotation.y=Math.PI/2;d.root.position.set(2.75+i*2.42,0.04*i+[0,.1,-.02,.08][i],0);poseDeer(d,clip,+t0+[0,.31,.17,.46][i])}); sl.rotation.y=0; if(only==="one")D.forEach((d,i)=>d.root.visible=i===0);
+ const b=new THREE.Box3().setFromObject(S,true); const w=13.4,h=w*H/W; const cam=new THREE.OrthographicCamera(-1.7,-1.7+w,h/2,-h/2,.1,50); cam.position.set(0,1.3,20); r.setSize(W,H,false); r.render(S,cam); void b; void V; return r.domElement;};

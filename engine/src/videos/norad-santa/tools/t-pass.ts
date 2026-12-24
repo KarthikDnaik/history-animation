@@ -1,0 +1,2 @@
+import { init, render, rig } from "../film"; import { shot } from "../story"; init((u) => "/" + u);
+(window as any).draw = async (a: string, W: number, H: number) => { const [n, u, off] = a.split(":"); const f = Math.round(shot(n).a + +u * (shot(n).b - 1 - shot(n).a)); await render(f, W, H); const R = rig(); R.comp.passes.forEach((p: any, i: number) => (p.enabled = !off.includes(String(i)))); return render(f, W, H); };
