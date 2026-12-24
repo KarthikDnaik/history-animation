@@ -1,5 +1,5 @@
-# norad-santa build (24 Dec evening run)
-Done: people (tools/ext.mjs, uvmask.mjs, paint.py, people.mjs -> public/santa/people), extra clips (public/santa/clips.*), Poly Haven props (tools/fetch_ph.py, assets.mjs).
-Done too: all five sets, 37 shots, first full render (frames in /home/claude/work/fr, not in git), sound (voice/norad-santa/santa_sound.py; music files frost.mp3 and angels.mp3 from incompetech into /home/claude/work/snd).
-Re-render: frame ranges in /tmp/queue.txt, tools/render.sh <framedir>; shot list: node tools/shots.mjs list > /tmp/shots.txt; then tools/check.py, tools/finish.py. Stills: tools/lab.mjs with tools/t-film.ts ("shot:0.5").
-Next: review of every 6th frame, fixes, checks, publish.
+# norad-santa: finished 24 Dec 2026. File: videos/norad-santa-3d.mp4. See qa.md (faults left) and post.md. Awaiting the main session's second look, not scheduled.
+Stills: tools/lab.mjs with tools/t-film.ts ("shot:0.5" or frame numbers; not while a render runs, memory is too small). Shot list: node tools/shots.mjs list > /tmp/shots.txt.
+Re-render: frame ranges in /tmp/queue.txt (never across a change of set), tools/render.sh <framedir>, then tools/black.py, tools/check.py, tools/finish.py <frames> <graded> <mix.wav> <out.mp4>.
+Sound: voice/norad-santa/santa_sound.py (needs frost.mp3 = "Frost Waltz" and angels.mp3 = "Angels We Have Heard" from incompetech.com, r3302.mp3 and v0032.mp3 from voice/norad-santa/snd, all in /home/claude/work/snd).
+Assets: tools/ext.mjs, uvmask.mjs, paint.py, people.mjs (people and clips), fetch_ph.py + assets.mjs (Poly Haven), map.mjs + world.mjs (outlines), t-ink.ts + ink.py (sleigh drawing).
