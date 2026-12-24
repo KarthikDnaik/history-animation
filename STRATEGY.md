@@ -101,7 +101,7 @@ Blocked until a free rigged chimp: Santino (3M), Ham the astrochimp. Human reser
 ## Results log (newest first; YouTube = Windsor unless marked B = Buffer views; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
-| 12-24 14:00 (sched.) | Winnipeg, the real Winnie the Pooh (3D) | | | | | E2 #2. 58.8 s. Line 6 is a name line at 17 s (built before this rule) |
+| 12-24 14:00 (sched.) | Winnipeg, the real Winnie the Pooh (3D, v5) | | | | | E2 #2. 58.8 s. Line 6 is a name line at 17 s (built before this rule). Posting run re-checked 24 Dec: passed |
 | 12-23 | (nothing posted) | | | | | no 3D build passed the gate |
 | 12-22 23:31 | Soviet anti-tank dogs v6 (3D) | B 1,347 @26 h | (lag) | (lag) | 1,814 / 28% / 23 | E2 #1, first 3D. 47 s. 45 likes, 5 comments |
 | 12-21 23:25 | Axeman of Stamford Bridge | 1,074 | 59 | 65 | 1,836 / 25% / 34 | Farnborough sibling, 71.5 s: not a 2x. Leaks at 15-30% and 91% |

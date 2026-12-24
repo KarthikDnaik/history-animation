@@ -76,6 +76,10 @@ B Stubbs (24 Dec 11:30), D donkey (24 Dec 20:00), all IST; times move if a build
 - **All 2D reserves fail item 9** (same 1.28 caption pop in every 2D captions.tsx). So the posting run moved the YouTube placeholders Bill 6b2a2d2663db521ce1324a93
   (24 Dec 14:00) and Nils 6b2a3dc683d86b2a4aef5d58 (25 Dec 14:03) to drafts (times kept). Re-schedule one only after its captions are re-rendered and it passes.
 - **24 Dec 14:00: Winnipeg v2 (videos/winnipeg-bear-3d-v2.mp4) was taken OFF the schedule on 23 Dec 18:28 (see NEW DIRECTION at the top) (Instagram 6b2bc16793abdf75b0ff23af + one YouTube post). Checked in full: do not replace or add to it.**
+- **24 Dec 14:00 IST: Winnipeg v5 (videos/winnipeg-bear-3d-v5.mp4) on both platforms** (YouTube 6b2c0b45bec2c2a8542e7f93, Instagram 6b2c0b4566616fbece8d08cd, both scheduled 08:30 UTC, no error).
+  Posting run 24 Dec ~10:00 IST checked it again with fresh eyes: every 6th frame at 270 px, every frame around the 6 scene changes and the season blend (no stale or black frames, no freezes),
+  -14.0 LUFS / -1.4 dB TP, small.en transcript = script.txt word for word. Passed. Note for the next builds: full-frame median brightness is 151-161 in the hook (sky), the camp walk, the snow shot and the nursery (interior); ground not blown out.
+- **25 Dec: next candidate = Red Ghost camel (videos/red-ghost-camel-3d.mp4, finished 24 Dec 09:37), needs the posting run's second look.** YouTube dueAt = 24 Dec sentAt + 24 h + 3 min (about 14:03 IST).
 - Buffer: attach videos by raw GitHub URL (assets video.url); upload_asset lacks permission.
 - From 25 Dec 14:00 both platforms: the other builds in the order they pass. Nothing is scheduled in Buffer now: Bill/Nils/Tama are drafts (see 23 Dec).
 - Buffer drafts that must never go out: 6b2953c64dfb42af070a5d60 (old dogs), 6b2a677c567320170e74b5e4 (dogs v5), and the drafts of the OLD Chips and Stubbs files.

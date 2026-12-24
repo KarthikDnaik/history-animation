@@ -37,3 +37,10 @@ Lesson: a long render ran out of memory and wrote BLACK frames without an error.
 
 ## v5 (final, 24 Dec)
 v4 had 2-4 stale frames after four scene changes (232, 667, 752, 808): the new set loaded late. Re-rendered; every frame compared with v3, no outliers. Never post v4.
+
+## Posting run check, 24 Dec ~10:00 IST (videos/winnipeg-bear-3d-v5.mp4): PASSED
+- Every 6th frame of the whole film at 270 px (17 sheets, 294 frames); every frame of 229-237, 346-354, 413-421, 664-672, 749-757, 805-813, 1077-1085, 1489-1497 (scene changes, walk, season blend).
+- Frame-difference pass over all 1764 frames: jumps only at cuts, the 3-frame flash at each change of place, gun flashes and the season blend. No black frames (darkest frame mean 61), no frozen pairs.
+- Loudness -14.0 LUFS, true peak -1.4 dB. faster-whisper small.en on the final mp4 = script.txt word for word ("$20" = "twenty dollars"). Captions match the voice on every sheet; no overlapping words seen.
+- Note: full-frame median brightness 151-161 in the hook (sky), the camp walk (354-378), the snow shot (969-1023) and the nursery (interior, 1571-1763). Ground not blown out; judged within item 7, not a fail. Future builds: keep sky-heavy day shots at or under 150.
+- Buffer: YouTube 6b2c0b45bec2c2a8542e7f93 and Instagram 6b2c0b4566616fbece8d08cd, both scheduled 24 Dec 08:30 UTC, no error. YouTube credits still name the Oculus pack, which v5 no longer uses (over-credit, harmless).
