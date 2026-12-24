@@ -4,7 +4,7 @@
 - Finished file: every 6th frame of the encoded video at 196 px (smaller than the 270 px in MONTH-PLAN item 1), plus single frames and crops at full size. The shots re-rendered after that look are listed under "Second pass".
 - Every one of the 2358 frames by script (tools/check.py): missing, black, frozen, and jumps. I did NOT look at every single frame of the shots with a start, stop or fall; those rest on the sheets and the script.
 - Final sound: -14.0 LUFS, true peak -1.6 dB. The finished mp4 was transcribed (medium.en): same words as script.txt; the only differences are spellings ("70", "Mizzou"). Captions come from the script's own words.
-- No new voice was bought: the paid take of 22-23 Dec was used (one take, 78 s). ElevenLabs stands at 9,850 of 10,000 credits, free tier.
+- No new voice was bought: the paid take of 22-23 Dec was used (one take, 78 s). ElevenLabs is on the free tier and its monthly credits had just reset (0 of 10,000 used on 24 Dec).
 ## Found and fixed
 - Five frames right after a cut showed the previous picture (new sky still loading: 953, 1232, 1513, 1567, 2282). Cause: one delayRender hold for the whole run. Now one hold per frame (Camel.tsx); the five were re-rendered and no stale or frozen frame is left.
 - Chrome ran out of memory in two ranges while the sound was being mixed; those ranges were rendered again.
