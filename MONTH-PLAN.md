@@ -1,3 +1,21 @@
+> # CHRISTMAS ONLY UNTIL 2 JAN 2027 (Karthik, 24 Dec 19:45: "Till Jan 2 i need content related to christmas santa and related items ... it should trigger seo")
+> This beats every line below about topics and order. Every video from 25 Dec to 2 Jan is a TRUE Christmas or holiday story, 3D, one a day, 14:00 IST on both platforms.
+> No Christmas video ready for a day = post nothing at 14:00, finish it and post it later that day; never fill the day with camel, Stubbs, donkey, Chips or a 2D video.
+> | Date | slug | Title (working; shape from the most-viewed Short on the topic) |
+> |---|---|---|
+> | 25 Dec | norad-santa | The Real Story of How NORAD Began Tracking Santa (a 26 s Short on this story: 643K in 2 days, "One Wrong Number Changed Christmas Forever") |
+> | 26 Dec | reindeer-submarine | The Reindeer That Served on a Submarine in WW2 |
+> | 27 Dec | santa-bones | Real Story of Santa Claus (exact title shape of a 1.8M Short; "santa claus history" +109% searches) |
+> | 28 Dec | jingle-bells-space | Two Astronauts Reported a UFO in a Red Suit (Jingle Bells, first music in space) |
+> | 29 Dec | santa-robbery | The Strangest Christmas Bank Robbery Ever (575K Short) |
+> | 30 Dec | christmas-drop | Operation Christmas Drop: The Bomber Crew That Became Santa |
+> | 31 Dec | papago-escape | 25 Prisoners Escaped at Christmas With a Boat... in the Desert |
+> | 1 Jan | eggnog-riot | The Christmas Party That Became a Mutiny (Eggnog Riot, West Point 1826) |
+> | 2 Jan | boston-tree | Why Canada Sends Boston a Christmas Tree Every Year |
+> | 3 Jan | red-ghost-camel v2 | already scheduled: YouTube 14:30, Instagram 14:00. Then Stubbs, donkey, Chips. |
+> Scripts are final in engine/src/videos/<slug>/script.txt; story.md there has facts and hedges. SEO for every post: main search phrase first in the title, again in the first sentence of the description
+> (christmas, santa claus, christmas history, true story), 3 to 5 hashtags with #christmas #santa #history #shorts, story facts and sources below. End the title with "(voice: elevenlabs.io)".
+
 # One-month plan: 22 Dec 2026 to 21 Jan 2027 (Karthik's order, 22 Dec 2026)
 > **NEW DIRECTION (Karthik, 23 Dec 18:27): "Sound effects are childish ... this lame video ... you didn't watch the MagnatesMedia video ... Stick to high rpm usa niche."**
 > - **23 Dec 23:13, Karthik: "proceed with existing flow and niche, check if blender can improve the quality".** So: animated true history, one video a day at 14:00, the builds go on. Winnipeg v3 (videos/winnipeg-bear-3d-v5.mp4, clean sound: voice, music, air, far guns, no foley) is scheduled for 24 Dec 14:00 by the main session. Do not add a second post.

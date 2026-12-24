@@ -60,3 +60,12 @@
 - Stubbs, the cat "mayor" of Talkeetna, Alaska (1997-2017: honorary, the town has no mayor; catnip water in a margarita glass, dog mauling 2013, BB gun, garbage truck, fryer vat, 2014 Senate write-in, died in his sleep July 2017 aged 20; 'Where's the mayor?') — 19:00 slot, made 22 Dec 2026 (3D, DreamNoms cat + Quaternius cast), reel 23 Dec 14:00, YouTube 27 Dec 00:05 IST (S1 'A cat ran this town for twenty years.' 8 words/2.5 s) — picture REBUILT 24 Dec 2026 (3D, build B, videos/stubbs-3d.mp4, 65.0 s), awaiting second look, not scheduled; never use the old file
 - Winnipeg/Winnie, the $20 bear cub Lt Harry Colebourn took to war (White River 1914, Salisbury Plain mascot, London Zoo, Christopher Robin's teddy) — made 23 Dec 2026 (3D, build C, videos/winnipeg-bear-3d.mp4, 58.8 s), awaiting second look, not scheduled (S1 'This soldier bought a bear on his way to war.' 9 words/2.8 s)
 - The Red Ghost of Arizona, the wild Army camel said to carry a dead rider (Eagle Creek 1883, skull on the Verde, Mizoo Hastings 1893; US Army Camel Corps; Mohave County Miner) — made 24 Dec 2026 (3D, build E, videos/red-ghost-camel-3d.mp4, 78.6 s), awaiting second look, not scheduled
+- reindeer-submarine (Christmas run, 26 Dec; claimed 24 Dec 2026)
+- santa-bones (Christmas run, 27 Dec; claimed 24 Dec 2026)
+- jingle-bells-space (Christmas run, 28 Dec; claimed 24 Dec 2026)
+- santa-robbery (Christmas run, 29 Dec; claimed 24 Dec 2026)
+- christmas-drop (Christmas run, 30 Dec; claimed 24 Dec 2026)
+- papago-escape (Christmas run, 31 Dec; claimed 24 Dec 2026)
+- eggnog-riot (Christmas run, 1 Jan; claimed 24 Dec 2026)
+- boston-tree (Christmas run, 2 Jan; claimed 24 Dec 2026)
+- norad-santa (how the US military began tracking Santa, 25 Dec 2026)
