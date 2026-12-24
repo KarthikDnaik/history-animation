@@ -1,7 +1,7 @@
 // How NORAD began tracking Santa, full 3D. Cues are narration words (words.json, from the one paid take).
 import WJ from "./words.json";
 export const FPS = 30;
-export const HEADER = "THE WRONG NUMBER THAT REACHED THE MILITARY";
+export const HEADER = "WHY THE MILITARY TRACKS SANTA";
 export const CAP_RED: string[] = ["war", "santa", "cry"];
 export const CAP_YEL: string[] = ["1955", "military", "cold", "colorado", "springs", "colonel", "harry", "shoup", "soviet", "bombers", "red", "phone", "december", "ho", "sears", "number", "airmen", "christmas", "eve", "glass", "map", "sleigh", "radio", "unidentified", "flying", "object", "historians", "misdialed", "real", "seventyone"];
 type W = { w: string; s: number; e: number; line: number };

@@ -5,7 +5,7 @@ import { V, load, prop, mesh, canvasTex, rng, shadowy, pbr, lerp, hash, clamp01 
 export const NUMBER = "555-0142";
 const d2r = Math.PI / 180;
 export const std = (color: string, roughness = 0.5, metalness = 0, extra: THREE.MeshStandardMaterialParameters = {}) => new THREE.MeshStandardMaterial({ color, roughness, metalness, ...extra });
-export const glow = (color: string, k = 1) => { const m = new THREE.MeshBasicMaterial({ color }); m.color.multiplyScalar(k); m.toneMapped = true; return m; };
+export const glow = (color: string, k = 1) => { const m = new THREE.MeshBasicMaterial({ color }); m.color.multiplyScalar(k); m.toneMapped = true; m.userData.rim = true; return m; };
 // ---------------- telephone ----------------
 /** 1955: ten holes, 1 to 0, the stop at the lower right */
 export const holeA = (digit: number) => (57 + 27 * (digit === 0 ? 9 : digit - 1)) * d2r; const STOP = -32 * d2r;
