@@ -1,4 +1,3 @@
-# reindeer-submarine: progress (25 Dec 2026)
-Done: reindeer (deer.ts), crew (cast.ts, public/xmas/people), boat outside (sub.ts) and inside (hull.ts, boatset.ts), sets sea / quay / street / under / dock / zoo, all 45 shots, low-size preview of the whole film checked.
-Next: full render (tools/frames.mjs, ranges from tools/shots.mjs), captions layer (Reindeer.tsx, clear background), tools/finish.py, checks, publish.
-Stills: node tools/lab.mjs tools/t-film.ts <prefix> <scale> "shot:0.5,..." from this folder. Preview: tools/preview.mjs. Sound: voice/reindeer-submarine/reindeer_sound.py.
+# reindeer-submarine: FINISHED (25 Dec 2026)
+Film: videos/reindeer-submarine-3d.mp4. Checks: qa.md. Text for the post: post.md. No Buffer or social post was made: the main session looks first.
+Render again: tools/shots.mjs (ranges) > tools/render.sh <framedir>; captions with Remotion composition "Reindeer" (transparent PNG); tools/finish.py puts them together. Stills: node tools/lab.mjs tools/t-film.ts <prefix> <scale> "shot:0.5,...". Sound: voice/reindeer-submarine/reindeer_sound.py.

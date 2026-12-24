@@ -15,4 +15,4 @@ def f(q):
 if __name__=='__main__':
     only=[int(x) for x in sys.argv[5].split('-')] if len(sys.argv)>5 else None
     with Pool(2) as p: p.map(f,[q for q in R if not only or only[0]<=q[0]<=only[1]],chunksize=20)
-    subprocess.check_call(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{G}/f%05d.jpg','-i',A,'-c:v','libx264','-preset','slow','-crf','15','-maxrate','9500k','-bufsize','19000k','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-shortest',O])
+    subprocess.check_call(['ffmpeg','-v','error','-y','-framerate','30','-i',f'{G}/f%05d.jpg','-i',A,'-c:v','libx264','-preset','slow','-crf','16','-maxrate','8800k','-bufsize','17600k','-pix_fmt','yuv420p','-color_primaries','bt709','-color_trc','bt709','-colorspace','bt709','-vf','scale=out_color_matrix=bt709:out_range=tv','-c:a','aac','-b:a','256k','-ar','48000','-movflags','+faststart','-shortest',O])

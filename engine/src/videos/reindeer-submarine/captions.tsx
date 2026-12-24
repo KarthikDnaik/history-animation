@@ -12,7 +12,7 @@ const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 import { CAP_RED, CAP_YEL, shotAt } from "./story";
 const RED = new Set(CAP_RED.map(n));
 // yellow: the listed key words, plus every number and every capitalised name that is not the first word of a sentence
-const YEL = new Set([...CAP_YEL.map(n), ...WORDS.filter((w, i) => /\d/.test(w.w) || (i > 0 && /^[A-Z]/.test(w.w) && !/[.!?:]$/.test(WORDS[i - 1].w))).map((w) => n(w.w))]);
+const YEL = new Set([...CAP_YEL.map(n), ...WORDS.filter((w, i) => /\d/.test(w.w) || (i > 0 && /^[A-Z]/.test(w.w) && !/^(The|So|In|She|He|They)$/.test(w.w) && !/[.!?:]["\u201d]?$/.test(WORDS[i - 1].w))).map((w) => n(w.w))]);
 const SOLO = new Set<string>([]);   // punch words, shown alone and big
 const colOf = (w: string) => (RED.has(n(w)) ? "#ff3b3b" : YEL.has(n(w)) ? "#ffd23a" : "#ffffff");
 
