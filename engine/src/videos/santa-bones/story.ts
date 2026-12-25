@@ -47,7 +47,7 @@ const DEF: [string, Place, () => number][] = [
   ["sint", "dutch", () => ls(17)],                            // Sinterklaas walks along a frozen canal, lit gables. street lanterns
   ["york", "york", () => ls(18)],                             // same walk, same face, now in New York, red suit and sack. gas lamps
   ["santa", "york", () => at(18, "became") + 0.10],           // he stops under the lamp and looks at us, a smile. gas lamp
-  ["home", "bari", () => ls(19)],                             // the ship comes into Bari at sunrise. sun
+  ["home", "map", () => ls(19)],                              // the map again: the ship runs home, its red line back to Bari. candle
   ["bari", "bari", () => at(19, "to")],                       // carried through the crowd to the white church. sun
   ["hurry", "church", () => ls(20)],                          // the broken tomb: small pieces still lie in the liquid. a torch burning out
   ["pieces", "church", () => at(20, "and")],                  // Venetians lift them out, one by one, into a casket. lantern

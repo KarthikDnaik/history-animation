@@ -1,0 +1,2 @@
+import * as THREE from "three"; import { init, getSet } from "../film"; import { deckAt } from "../ships"; init((u) => "/" + u);
+(window as any).draw = async () => { const S = await getSet("harbor"); const s = S.x.ships[0]; s.g.position.set(0, 0, 0); s.g.rotation.set(0, 0, 0); s.g.visible = true; for (const x of [0, 0.8, -0.8, 1.6]) for (const z of [-9, -7, -5, -3, -1, 1, 3, 5, 7]) console.log(x, z, JSON.stringify(deckAt(s, x, z, 30))); return document.createElement("canvas"); };

@@ -23,6 +23,15 @@ const REC: Record<string, () => Promise<Person>> = {
   s5: async () => { const P = await M("s5", "h11", "tunic"); await dye(P, "tunic", { main: "#7a3f22", legs: "#3a3128", trim: "#d0b070" }); belt(P, { buckle: "#8d8a80" }); brd(P, "red", 0.026, { n: 5200, seed: 13 }); return P; },
   s6: async () => { const P = await M("s6", "h16", "tunic"); await dye(P, "tunic", { main: "#a19274", legs: "#2f3236", trim: "#6a3022" }); belt(P, { tail: true }); brd(P, "fair", 0.02, { n: 4600, seed: 17 }); return P; },
   s7: async () => { const P = await M("s7", "h14", "tunic"); await dye(P, "tunic", { main: "#3f3a4a", legs: "#3a3026", trim: "#22202c" }); belt(P, {}); brd(P, "grey", 0.028, { n: 5000, seed: 19 }); woolCap(P, "#33424a"); return P; },
+  // more of the crew, for the wide shots
+  x1: async () => { const P = await M("x1", "h11", "tunic"); await dye(P, "tunic", { main: "#5a4a30", legs: "#33291f", trim: "#33291f" }); belt(P, {}); woolCap(P, "#7a2f22"); return P; },
+  x2: async () => { const P = await M("x2", "h14", "tunic"); await dye(P, "tunic", { main: "#3e4a4e", legs: "#3a3026", trim: "#3a3026" }); belt(P, {}); return P; },
+  x3: async () => { const P = await M("x3", "h16", "tunic"); await dye(P, "tunic", { main: "#6a3a26", legs: "#2f2a24", trim: "#2f2a24" }); belt(P, {}); woolCap(P, "#3a4a40"); return P; },
+  x4: async () => { const P = await M("x4", "h08", "tunic"); await dye(P, "tunic", { main: "#7a6c52", legs: "#3a3026", trim: "#3a3026" }); belt(P, {}); return P; },
+  x5: async () => { const P = await M("x5", "h13", "tunic"); await dye(P, "tunic", { main: "#44402e", legs: "#332c24", trim: "#332c24" }); belt(P, {}); woolCap(P, "#5b4a30"); return P; },
+  x6: async () => { const P = await M("x6", "h05", "tunic"); await dye(P, "tunic", { main: "#59302a", legs: "#2f2a24", trim: "#2f2a24" }); belt(P, {}); return P; },
+  x7: async () => { const P = await M("x7", "hbean", "tunic"); await dye(P, "tunic", { main: "#38424a", legs: "#40372b", trim: "#40372b" }); belt(P, {}); return P; },
+  x8: async () => { const P = await M("x8", "h15", "tunic"); await dye(P, "tunic", { main: "#8a7656", legs: "#3a3026", trim: "#3a3026" }); belt(P, {}); woolCap(P, "#2f3a44"); return P; },
   // the monks of Myra
   m1: async () => { const P = await M("m1", "h03", "robe"); await dye(P, "robe", { main: "#1d1814", trim: "#120e0b" }); belt(P, { y: 0.09, w: 0.045, col: "#1c120a", out: 0.006 }); brd(P, "white", 0.13, { n: 10500, seed: 23 }); brows(P, W.grey[0], W.white[1]); monkCap(P); cloak(P, wool("#2b241f"), { len: 1.10, open: [0.62, 0.62], seed: 3, flare: 0.08 }); return P; },
   m2: async () => { const P = await M("m2", "hb4", "robe"); await dye(P, "robe", { main: "#2a211a", trim: "#19130e" }); belt(P, { y: 0.09, w: 0.04, col: "#1c120a", out: 0.006 }); brd(P, "grey", 0.085, { n: 9000, seed: 29 }); monkCap(P); return P; },
@@ -55,5 +64,5 @@ const furCoat = async (P: Person) => { rest(P); const pv = wp(P.by.Pelvis); cons
 let CL: Promise<void> | null = null; const C: Cast = { p: {} };
 export const cast = async (who: string[]) => { await (CL ??= loadClips()); for (const w of who) if (!C.p[w]) { if (!REC[w]) throw new Error("no person " + w); C.p[w] = await REC[w](); } return C; };
 /** which optional things a person wears: names joined with + */
-export const wear = (P: Person, names: string) => { const L = names.split("+"); for (const [n, o] of Object.entries(P.extras)) if (o.userData.opt) o.visible = L.includes(n); };
+export const wear = (P: Person, names: string) => { const L = names.split("+"); for (const [n, o] of Object.entries(P.extras)) if (o.userData.opt) o.visible = L.includes(n); if (P.extras.hood && P.extras.hair) { const h = L.includes("hood"); P.extras.hair.visible = !h; if (P.extras.hairCore) P.extras.hairCore.visible = !h; } };
 void shadowy; void pbr;
