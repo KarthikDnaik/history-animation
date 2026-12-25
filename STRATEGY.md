@@ -95,7 +95,7 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 ## Results log (newest first; YouTube = Windsor unless B = Buffer views; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
-| 12-25 (planned) | NORAD tracks Santa (3D, 73.4 s) | | | | | E4 #1. Opens "In 1955" + hedge at 60-66 s: cut both before posting (C) |
+| 12-25 14:00 (scheduled) | NORAD tracks Santa (3D v2, 74.6 s) | | | | | E4 #1. B: IG 6b2db55f9150bd720a092ed6 14:00, YT 6b2db55e20526577bb21da2b 14:04. Final file still opens "In 1955" and keeps the hedge (main session's choice; review had suggested cutting both) |
 | 12-24 14:00 | Winnipeg, the real Winnie the Pooh (3D) | B 1,326 @11 h | (lag) | (lag) | 166 / 33% / 25 (partial) | E2 #2. 58.8 s. 74 likes |
 | 12-23 | (nothing posted) | | | | | no 3D build passed the gate |
 | 12-22 23:31 | Soviet anti-tank dogs v6 (3D) | 1,340 | 51 | 72 | 1,816 / 28% / 23 | E2 #1. 47 s. Leak 0-9 s (description line 2) |
