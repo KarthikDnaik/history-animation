@@ -5,7 +5,10 @@ import * as THREE from "three";
 import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js";
 import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
 import * as SkeletonUtils from "three/examples/jsm/utils/SkeletonUtils.js";
-import { addRim } from "../../lib3d/cine";
+import { RIM } from "../../lib3d/cine";
+/** rim light on people. As in lib3d/cine, but a normal that leans away from the camera (inside of a fold, sharp elbow) no longer gets the full rim: that showed as white shards */
+export const addRim = (root: THREE.Object3D) => root.traverse((o: any) => { if (!o.isMesh) return; const f = (m: any) => { if (m.userData.rim) return m; const c = m.clone(); c.userData.rim = true; const old = m.onBeforeCompile?.bind(m); c.onBeforeCompile = (sh: any, r: any) => { old?.(sh, r); sh.uniforms.rDir = RIM.dir; sh.uniforms.rCol = RIM.col; sh.uniforms.rK = RIM.k;
+  sh.fragmentShader = sh.fragmentShader.replace("#include <common>", "#include <common>\nuniform vec3 rDir, rCol; uniform float rK;").replace("#include <opaque_fragment>", `{ vec3 n = normalize(normal), e = normalize(vViewPosition); vec3 ld = normalize((viewMatrix*vec4(rDir, 0.)).xyz); float ne = dot(n, e); float fr = pow(1. - clamp(abs(ne), 0., 1.), 3.4)*smoothstep(-.22, .02, ne); outgoingLight += rCol*rK*fr*smoothstep(-.15, .75, dot(n, ld)); }\n#include <opaque_fragment>`); }; c.customProgramCacheKey = () => "rim2"; return c; }; o.material = Array.isArray(o.material) ? o.material.map(f) : f(o.material); });
 
 export const V = (x = 0, y = 0, z = 0) => new THREE.Vector3(x, y, z);
 export const clamp01 = (x: number) => Math.max(0, Math.min(1, x));
