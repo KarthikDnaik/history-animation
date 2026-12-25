@@ -55,3 +55,10 @@ The first Winnipeg cut had stiff open fingers, hands beside the things they were
 10. Render at most 150 frames per run (two at once). A longer run exhausts memory and silently writes black frames. Check the brightness of every frame before joining, and run a black/freeze check on the finished file.
 11. When a run crosses from one set to another, the first 2-4 frames can still show the old set. Start a new run at each change of set, and look at the 5 frames after every cut in the finished file.
 12. Crude shapes the second look has caught, check for them yourself: drawn cut-out silhouettes (render them from real posed actors, see red-ghost-camel/tools/t-shadow.ts), birds seen edge-on with no wingspan, cloth blown out flat like a board, speckled fur in face close-ups (shorten the fur), hands hovering above a sill or table.
+
+## Faults the second look keeps finding (25 Dec): check these yourself before publishing
+- Key lamp too strong on pale fur, hair or white wool in close shots: a white blob. Halve it.
+- Torn or half shadows across a sign, a face, a lip or a shaft wall: switch receiveShadow off on that object or castShadow off on the prop.
+- Hair cards that light up as pale patches when a head bends: hide them for that person.
+- A paper, sign or tool that seems to float: show fingers on its edge.
+- Sea foam that reads as snow: set the foam uniform to 0.4 to 0.6.
