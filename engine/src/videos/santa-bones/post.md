@@ -21,7 +21,7 @@ National Geographic, where Santa is buried: https://www.nationalgeographic.com/c
 
 Voice: elevenlabs.io
 Music: "The Other Side of the Door" and "Adeste Fideles (Shorter)" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0
-3D models (Sketchfab, CC BY 4.0, modified): @@SK@@
+3D models (Sketchfab, CC BY 4.0, modified): "Sant'Apollinare in Classe, Ravenna" by ZeuxisVR; "Cog 02" by gogiart; "Money Bag" by Mikołaj Michalak (Nillusion); "Skeleton" by Diego Luján García; "Early medieval nasal helmet" by SebastianSosnowski; "Byzantine Church - Agios Petros" by Panomedia; "Old wooden chest" by Yury Misiyuk; "Cypress tree" by ElectroNick; "Gondola" by mrTorch; "Old Rowboat" by TooManyDemons; "Digital Measuring Caliper" by AleixoAlonso; "Medical X-ray Image Viewer" by re1monsen; "Medieval Table" by wolfgar74; "Santa Sleigh" by PatelDev
 People: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License (modified)
 Props, skies and textures: Poly Haven (CC0). Moon: NASA. Map outlines: Natural Earth. Room tone: BigSoundBank (CC0)
 
@@ -33,5 +33,5 @@ The real story of Santa Claus: in 1087, sailors stole his bones. 🎅
 Three ships from Bari, a smashed marble tomb, and a bishop who had been dead for about 700 years. He was Saint Nicholas, the man people said threw gold through a window at night. The Dutch called him Sinterklaas. New York turned that into Santa Claus.
 (The gold story is a legend. And whether the bones in Bari and Venice are one man is still argued about.)
 .
-Music: "The Other Side of the Door" and "Adeste Fideles (Shorter)" by Kevin MacLeod (incompetech.com), CC BY 4.0. Models (Sketchfab, CC BY 4.0, modified): @@AU@@. People: Microsoft Rocketbox (MIT). Props and skies: Poly Haven.
+Music: "The Other Side of the Door" and "Adeste Fideles (Shorter)" by Kevin MacLeod (incompetech.com), CC BY 4.0. Models (Sketchfab, CC BY 4.0, modified): ZeuxisVR, gogiart, Mikołaj Michalak (Nillusion), Diego Luján García, SebastianSosnowski, Panomedia, Yury Misiyuk, ElectroNick, mrTorch, TooManyDemons, AleixoAlonso, re1monsen, wolfgar74, PatelDev. People: Microsoft Rocketbox (MIT). Props and skies: Poly Haven.
 #christmas #santa #history #saintnicholas #christmashistory

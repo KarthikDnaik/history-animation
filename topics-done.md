@@ -61,7 +61,7 @@
 - Winnipeg/Winnie, the $20 bear cub Lt Harry Colebourn took to war (White River 1914, Salisbury Plain mascot, London Zoo, Christopher Robin's teddy) — made 23 Dec 2026 (3D, build C, videos/winnipeg-bear-3d.mp4, 58.8 s), awaiting second look, not scheduled (S1 'This soldier bought a bear on his way to war.' 9 words/2.8 s)
 - The Red Ghost of Arizona, the wild Army camel said to carry a dead rider (Eagle Creek 1883, skull on the Verde, Mizoo Hastings 1893; US Army Camel Corps; Mohave County Miner) — made 24 Dec 2026 (3D, build E, videos/red-ghost-camel-3d.mp4, 78.6 s), awaiting second look, not scheduled
 - reindeer-submarine (Christmas run, 26 Dec; claimed 24 Dec 2026)
-- santa-bones (Christmas run, 27 Dec; claimed 24 Dec 2026)
+- santa-bones (how sailors stole the bones of Saint Nicholas in 1087; Christmas run, 27 Dec; built 25 Dec 2026)
 - jingle-bells-space (Christmas run, 28 Dec; claimed 24 Dec 2026)
 - santa-robbery (Christmas run, 29 Dec; claimed 24 Dec 2026)
 - christmas-drop (Christmas run, 30 Dec; claimed 24 Dec 2026)

@@ -1,0 +1,3 @@
+import {NodeIO} from '@gltf-transform/core';import {ALL_EXTENSIONS} from '@gltf-transform/extensions';import {MeshoptDecoder} from 'meshoptimizer';import sharp from 'sharp';
+await MeshoptDecoder.ready;const io=new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({'meshopt.decoder':MeshoptDecoder});
+for(const n of process.argv.slice(2)){const d=await io.read(`/home/claude/pl/${n}.glb`);for(const m of d.getRoot().listMaterials()){const k=m.getName().split('_').pop();const t=m.getNormalTexture();if(t)await sharp(t.getImage()).removeAlpha().png().toFile(`px/${n}_${k}_n.png`);console.log(n,k,t&&(await sharp(t.getImage()).metadata()).width,m.getAlphaMode())}}
