@@ -1,3 +1,6 @@
+# FINAL FILE: videos/reindeer-submarine-3d-v2.mp4 (main session, 25 Dec 14:15 to 15:30). Never use reindeer-submarine-3d.mp4
+Full second look: two frames per shot, five at every cut, black, frozen, loudness, words. Eight shots (444 frames) rendered again: torn white shadows inside the hatch shaft, blown-out fur (named, ranout, left), the zoo sign half in shadow, foam that looked like snow and a hard wake edge (dived, end). Sound identical, other frames unchanged.
+
 # QA, 25 Dec 2026 (2184 frames, 72.8 s, 1080x1920, 30 fps, 45 shots). File: videos/reindeer-submarine-3d.mp4
 Script, voice take and word timings unchanged. Seven sets: open sea, inside the submarine, Arctic quay, British street, under water, home dock, zoo.
 ## What was checked

@@ -1,9 +1,9 @@
 # Post text (nothing scheduled: the main session gives it a second look and posts it)
-**File:** videos/reindeer-submarine-3d.mp4 (for 26 Dec 2026, 14:00 IST)
-**YouTube title:** The Reindeer That Served on a Submarine in WW2 (voice: elevenlabs.io)
+**File:** videos/reindeer-submarine-3d-v2.mp4 (for 26 Dec 2026, 14:00 IST)
+**YouTube title:** The Reindeer That Lived on a Submarine in WW2 (voice: elevenlabs.io)
 
 **YouTube description:**
-The reindeer that served on a submarine in WW2 is a true Christmas history story: in 1941 the crew of HMS Trident were given a live reindeer, named her Pollyanna, and took her on a six-week war patrol.
+The reindeer that lived on a submarine in WW2 is a true story: in 1941 the crew of HMS Trident were given a live reindeer, named her Pollyanna, and took her on a six-week war patrol.
 
 What the sources agree on: HMS Trident, under Commander Geoffrey Sladen, was working with the Soviet Northern Fleet. The reindeer was a gift from a Soviet admiral. Her moss ran out, so she lived on kitchen scraps and condensed milk and ate a navigation chart. She preferred the captain's cabin to the torpedo room. By the end she was too fat to leave easily and had to be tied and hauled out through the hatch. She went to a zoo in London.
 
@@ -25,7 +25,7 @@ Props, skies and textures: Poly Haven (CC0). Siren: BigSoundBank (CC0)
 
 **Instagram caption:**
 Voice: elevenlabs.io
-A true Christmas history story: the reindeer that served on a submarine in WW2. 🦌
+A true story for Christmas week: the reindeer that lived on a submarine in WW2. 🦌
 In 1941 a Soviet admiral gave HMS Trident a live reindeer. The crew named her Pollyanna. She ate their leftovers, their condensed milk and a navigation chart, and by the time they got home she no longer fit through the hatch.
 (The gift came in summer; the snow is ours. And the ending is a story people tell, not a record.)
 .
