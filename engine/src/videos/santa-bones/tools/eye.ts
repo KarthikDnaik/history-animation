@@ -1,0 +1,4 @@
+// look round inside a model: path|x,y,z|x,y,z|fov|k   (commas written as ;)
+import * as THREE from "three"; import { GLTFLoader } from "three/examples/jsm/loaders/GLTFLoader.js"; import { MeshoptDecoder } from "three/examples/jsm/libs/meshopt_decoder.module.js";
+const r=new THREE.WebGLRenderer({antialias:true,preserveDrawingBuffer:true}); const L=new GLTFLoader(); L.setMeshoptDecoder(MeshoptDecoder as any); const C=new Map<string,any>();
+(window as any).draw=async(a:string,W:number,H:number)=>{const [u,p,l,fov,k]=a.split("|"); const S=new THREE.Scene(); S.background=new THREE.Color("#223"); S.add(new THREE.HemisphereLight("#fff","#ccc",+(k??3))); if(!C.has(u))C.set(u,(await L.loadAsync(u)).scene); S.add(C.get(u)); const f=(s:string)=>new THREE.Vector3(...s.split(";").map(Number)); const c=new THREE.PerspectiveCamera(+fov,W/H,.05,300); c.position.copy(f(p)); c.lookAt(f(l)); r.setSize(W,H,false); r.render(S,c); return r.domElement;};
