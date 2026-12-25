@@ -1,3 +1,6 @@
+# FINAL FILE: videos/norad-santa-3d-v2.mp4 (main session, 25 Dec 05:15 to 06:00). Never use norad-santa-3d.mp4
+Full check of the first file: two frames per shot, five frames at every cut, black, frozen, loudness (-14.0 LUFS), words = script = captions. Fixed and re-rendered 10 shots (496 frames): the receiver's hard shadow under his lip, the pale hair patches when he bends (hair cards off), the mother now holds the newspaper by its edge with the cord behind her arm. Sound identical, all other frames unchanged.
+
 # QA, 24 Dec 2026 (2238 frames, 74.6 s, 1080x1920, 37 shots). File: videos/norad-santa-3d.mp4
 Script, voice take and word timings unchanged. Five sets: command centre, living room, snowy town, night sky, modern control room.
 ## What was checked

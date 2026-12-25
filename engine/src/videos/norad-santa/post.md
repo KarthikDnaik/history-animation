@@ -1,6 +1,6 @@
 # Post text (nothing scheduled: the main session gives it a second look and posts it)
-**File:** videos/norad-santa-3d.mp4 (for 25 Dec 2026, 14:00 IST)
-**YouTube title:** The Real Story of How NORAD Began Tracking Santa (voice: elevenlabs.io)
+**File:** videos/norad-santa-3d-v2.mp4 (for 25 Dec 2026, 14:00 IST)
+**YouTube title:** The Secret Phone That Rang for Santa: How NORAD Began Tracking Him (voice: elevenlabs.io)
 
 **YouTube description:**
 In 1955, a child called Santa Claus and reached the U.S. military instead. Seventy-one years later, the military still tracks Santa every Christmas Eve.
