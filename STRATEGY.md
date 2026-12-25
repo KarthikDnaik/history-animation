@@ -13,9 +13,9 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 ### A. Shipping (details in MONTH-PLAN.md; CHRISTMAS ONLY 25 Dec - 2 Jan, its table decides the topic and order)
 - One video a day at 14:00 IST on YouTube AND Instagram. YouTube dueAt = previous sentAt + 24 h + 3 min (Winnipeg sent 24 Dec 08:30:26 UTC,
   so NORAD no earlier than 25 Dec 08:33 UTC = 14:03 IST); never later than 14:30.
-- Buffer YouTube at 25 Dec 01:50 IST: **nothing scheduled for 25 Dec**; Red Ghost camel v2 6b2cd8eff3f624c49fcba128 = 3 Jan 09:00 UTC.
-  NORAD (videos/norad-santa-3d.mp4) awaits the main session's second look. Drafts that never go out: Bill 6b2a2d2663db521ce1324a93,
-  Nils 6b2a3dc683d86b2a4aef5d58, 6b2bc17db7d50c6fa2b5e870, 6b2953c64dfb42af070a5d60, 6b2a677c567320170e74b5e4, Chips 6b29d7b48ce2727aa1119795, Stubbs 6b2a5eb2706b0a7980895a2d.
+- Buffer YouTube at 26 Dec 01:50 IST: NORAD sent 25 Dec 08:34:02 UTC; **reindeer-submarine 26 Dec 08:38 UTC (14:08 IST)**, IG 14:00;
+  Red Ghost camel v2 6b2cd8eff3f624c49fcba128 = 3 Jan 09:00 UTC. So santa-bones (27 Dec) no earlier than reindeer's sentAt + 24 h 3 min.
+  Old 2D drafts in Buffer (Bill, Nils, Chips, Stubbs etc.) never go out.
 - Only a finished 3D build that passed the gate and a second look. None ready = post nothing. Commit full source of every build (never a token).
 
 ### B. Topic: MONTH-PLAN's Christmas table until 2 Jan (Karthik's order); then E2 animals (camel, Stubbs, donkey, Chips)
@@ -34,11 +34,16 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 - **Middle = a ticking stake**, then the payoff. **End = outcome, then ONE line that reopens the story.** Never settle the result before the last 20 s.
 - **No hedge or "nobody knows / historians argue / the story goes" line in the last 20 s** (Stamford lost 10% of the remaining viewers in 1 s
   at 91% right after one). Hedges go in the description and in a short clause mid-story.
-- **Pre-post cuts for builds already voiced (do these in the posting run if the cut is clean; check the frames around each cut):**
-  - norad-santa: cut 0.00-0.75 s ("In 1955,": line 1 becomes "A child called Santa Claus.") and cut 59.9-66.4 s ("Historians still argue
-    over the details. Some say it was just one call, from a child who misdialed."): "It looks like a sleigh. But the announcement was real."
-    reads on. Put the hedge in the description. If a cut breaks a shot or the music, post uncut rather than broken.
-  - reindeer-submarine (not rendered yet): cut "In 1941," (5.7-6.3 s) in the edit; line 20 "But the story goes" is the last line, keep it.
+- **PRE-RENDER CUTS, ORDERED 26 Dec (voiced, not rendered; cut the voice track at these words.json times before building shots):**
+  - **jingle-bells-space (28 Dec): cut 5.8-22.7 s** ("Wally Schirra and Tom Stafford were about to fall back to Earth. They had just
+    flown ... seventeen thousand miles an hour. Nobody had ever done that. Now came the dangerous part. Going home."). That is 17 s of
+    backstory exactly where dogs lost 42% of starters. Line 3 becomes "Then Stafford called Houston." (23.1 s -> ~6 s). Video ~59 s.
+    The rendezvous fact goes in the description (first lines after the SEO sentence). Re-check lines 1-8 after the cut.
+  - **santa-robbery (29 Dec): cut 10.6-14.3 s** ("He used to live here, and somebody might know his face."). "Under the beard was
+    Marshall Ratliff." runs straight into "Three men came in behind him with guns." The hometown fact goes in the description.
+  - santa-bones (27 Dec, rendered): no cut; "in what is now Turkey" (6.9-7.8 s) is inside an action line, allowed.
+  - Any later Christmas script (christmas-drop, papago-escape, eggnog-riot, boston-tree): run the pre-render check below and cut
+    every 3-30 s line that is backstory before voicing. If a cut breaks a shot or the music, re-voice rather than post broken.
 - Pre-render check (mandatory): print lines 1-8 with times from words.json; rewrite any line with "was a", "this was", "it was the",
   "her/his name was", "named", "came from", "in <place>", "Not a", "had a problem", "wanted", "it started", "back in", a bare year,
   or a description. Paste it in the commit message.
@@ -48,41 +53,55 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 - Concrete "who did what impossible thing", copied in shape from the most-viewed Short on the topic (Christmas titles: MONTH-PLAN table).
   HEADER (<= 8 words) + word-by-word captions. Real music, restrained sound (MONTH-PLAN). No CTA.
 
-## What the data says (25 Dec, 02:00 IST; Windsor YouTube to ~23 Dec, Buffer 24 Dec 19:14 UTC, IG to 24 Dec)
-- **Winnipeg (3D, 58.8 s, 24 Dec 14:00): Buffer 1,326 views + 74 likes at ~11 h** (5.6% like rate, our best). Dogs needed 26 h for
-  1,347. On track for ~1.6-2K; 2x median (2,204) not reached yet. Windsor engaged %/curve tomorrow.
-- **Dogs v6 (3D, 47 s) final: 1,340 views / 50.7% engaged / 72% viewed.** Avg % viewed is good, engaged is only baseline: the loss is in the
-  first 9 s (curve 1/5/10/15/20/50/80/100%: 1.53/1.19/1.06/0.88/0.82/0.68/0.61/0.54). Fix = section C hard block 3-30 s.
-- Stamford final 1,102 / 59% / 65%. 30-day median (27 Shorts with a feed test): **1,102 views, 51% engaged**; 2x = 2,204.
-- Top 3 (30 d): Farnborough 2,910 (55%), Champions 1,632 (56%), Dogs 1,340 (51%) [Cat 1,332 at 37%]: an insane deliberate act in line 1
-  that the next 10 s shows happening. Bottom 3: Pigeon 106, Cat Drop 251, Cher Ami 293: premise/context openings, explainer titles.
-  Christmas Truce (14 Dec) got only 691 / 49%: a Christmas topic alone does not carry a Short; the hook does.
-- Traffic (last 7 d): Shorts feed 2,795 of 3,088 (90.5%), search 107 (3.5%), related 101 (3.3%). Search is the SEO KPI for the Christmas block.
-- **Instagram:** Winnipeg 166 / 32.8% skip / 25 s (partial, first hours), Dogs 1,816 / 28.2% / 23 s, Bill 1,866 / 21.7% / 30 s,
-  Farnborough 1,858 / 24.1% / 52 s, Stamford 1,836 / 25.2% / 34 s. IG reach is flat at ~1.8K; the lever there is the 3-s skip.
+## What the data says (26 Dec, 02:00 IST; Windsor YouTube to ~23 Dec, Buffer 24 Dec 19:14 UTC, IG to 25 Dec evening)
+- **NORAD (3D, 74.6 s, 25 Dec 14:04): YouTube no data yet** (Buffer metrics not refreshed, Windsor 48 h lag). **IG 1,655 views / 72 likes
+  in ~12 h, best first day of any 3D reel; but 3-s skip 35.4%, the worst of the month.** It opened "In 1955, a child called Santa" (year
+  first, the 1.1b failure) and the topic carried it anyway on Christmas Day. Avg watch 36.9 s of 74.6 s (49%).
+- **Winnipeg (3D, 58.8 s, 24 Dec): YouTube B 1,326 @11 h (no fresher number), IG only 168 views / 33% skip after 2 days** (IG flop; reach
+  never started, like the 1-8 Dec IG slump). No Windsor curve yet for Winnipeg or NORAD.
+- **Dogs v6 final: 1,419 views / 50.5% engaged / 72% viewed** (curve 1/5/15/50/100%: 1.53/1.19/0.88/0.68/0.54; leak = line 2 description).
+- **Farnborough curve = the target: 1.66 at 1%, 1.10 at 15%, 1.02 at 25%, 0.87 at 50%, 0.82 at 90%, 0.67 at the end.** Its first 25% never
+  dips below 1.0 (rewatches/replays); dogs was 0.88 at 15%. The gap between our best and our median is the first 15%, not the ending.
+- 30-day median (28 Shorts with a feed test): **1,106 views, 51% engaged**; 2x = 2,212. No 2x Short since Farnborough (17 Dec).
+- Top 3 (30 d): Farnborough 2,910 (55%), Champions 1,632 (56%), Dogs 1,419 (51%): an insane deliberate act in line 1 that the next 10 s
+  shows happening, 47-73 s, evening slot. Bottom 3: Pigeon 106, Cat Drop 251, Cher Ami 293: premise/context openings, explainer titles
+  ("How/Why ..."). Christmas Truce 691 / 49%: a Christmas topic alone does not carry a YouTube Short; the hook does.
+- Traffic (last 7 d): Shorts feed 2,412 of 2,694 (89.5%), search 105 (3.9%, was 3.5%), related 111, other pages 49. E4 needs > 10%.
+- **Instagram (30 d):** reach is flat at ~1.3K per good reel; winners have skip <= 25% (Capybara 19.6%, Itter 21.4%, Bill 21.7%, Farnborough
+  24.1%). 3D reels: Dogs 28.2%, Winnipeg 33.1%, NORAD 35.4%: every 3D opener so far is worse than the 2D ones on the 3-s test.
 
-## Competitor scan (vidIQ 0 credits until 6 Jan: no scan since 23 Dec; Christmas proof is in MONTH-PLAN's table)
-- NORAD "One Wrong Number Changed Christmas Forever" 643K in 2 days at 26 s; Santa Claus real-story 1.8M; Christmas bank robbery 575K.
-- Animal war heroes: Stubby 7.7M (2:59) and 1.9M, "A Stray Dog Outranked His Own Owner" 5.9M, Reckless 1.7M, Santino 3M (0:52).
-- WarTable (3D WW2, 3.8K subs) 510-590K per Short at ~80 s: titles = an order/obstacle + the defiant act.
+## Competitor scan (vidIQ 26 Dec, Shorts this month, >= 300K; 0 credits left until 6 Jan)
+- **Christmas: "Real Story of Santa Claus!" (Rabbiit Hole, 5.2K subs) 2.3M, 719x, 1:11** = santa-bones' title shape (27 Dec): keep it.
+  "One Wrong Number Changed Christmas Forever" (NORAD, 26 s) 757K, 25x. "The Candy Made To Keep Silence In Church" 944K (candy cane, a legend).
+- **Animated history: "He Walked 1,600 Miles for a Haircut" (Wobble Works, 1K subs) 5.1M, 177x, 1:00**; "They Ran Away and Left the Army
+  Their Honey" 603K, 13x, 1:16 (mad honey, 2nd proof); "The Queen Who Read Her Own Arrest Warrant" (Catherine Parr) 1.2M, 17x, 0:45;
+  "The Soldier Who Aimed Guns At His OWN ARMY" 3M; "He Built a 5-Foot-Wide House Just to Block Their Windows" 466K (spite house).
+- Pattern: tiny channels (1-10K subs) hit 0.5-5M with **He/They + one absurd act + its consequence**, 45-76 s. Same shape as Farnborough.
 
 ## Topic queue
-- 25 Dec - 2 Jan: MONTH-PLAN's Christmas table, in its order (norad-santa, reindeer-submarine, santa-bones, jingle-bells-space,
-  santa-robbery, christmas-drop, papago-escape, eggnog-riot, boston-tree). 3 Jan: Red Ghost camel v2 (scheduled), then Stubbs, donkey, Chips.
-- After that (fact-check again): 1. Sergeant Stubby 3D remake ("This stray dog caught a German spy by the seat of his pants.") 7.7M proven.
-  2. Reckless 3D, quote first ("'Sell her for glue,' the Marines were told.") 1.7M. 3. Mad honey trap vs Pompey (382K).
-  4. Unsinkable Sam (hedge mid-story). 5. Bamse, the navy dog who took the bus. Blocked (no rigged chimp): Santino, Ham.
+- 26 Dec - 2 Jan: MONTH-PLAN's Christmas table, in its order (reindeer-submarine today, santa-bones, jingle-bells-space, santa-robbery,
+  christmas-drop, papago-escape, eggnog-riot, boston-tree). 3 Jan: Red Ghost camel v2 (scheduled), then Stubbs, donkey, Chips.
+- After that (fact-check against two sources first):
+  1. **Mad honey vs Pompey's army** ("They ran away and left the army their honey." 603K + 382K, two proofs).
+  2. **Catherine Parr reads her own arrest warrant** ("The queen found her own arrest warrant on the floor." 1.2M).
+  3. **Sergeant Stubby 3D remake** ("This stray dog caught a German spy by the seat of his pants." 7.7M).
+  4. **The Skinny House / spite house** ("He built a ten-foot-wide house just to block his brother's view." 466K).
+  5. **Reckless 3D**, quote first ("'Sell her for glue,' the Marines were told." 1.7M).
+  Then Unsinkable Sam (hedge mid-story), Bamse. Blocked (no rigged chimp): Santino, Ham.
 
 ## Experiment in progress
 - **E4 = the Christmas/SEO block, 25 Dec - 2 Jan (Karthik's order, measured not tested).** Success test after the 9 Christmas Shorts:
-  median views > 1,500 OR YouTube search share of 7-day views > 10% (now 3.5%). If both fail, no more topic-by-calendar blocks.
-- **Hook rule (lever 1) measured on every Short from today:** audience_watch_ratio at 15% of the video >= 0.95 (dogs 0.88) and IG skip
-  <= 25%. Two Shorts in a row below that = the opening (frame 0 + lines 1-3) is rewritten before render, not after.
-- **E2 (animal-led) PAUSED at 2 of 10** (dogs 1,340 / 51%; Winnipeg B 1,326 @11 h). Resumes 3 Jan with camel, Stubbs, donkey, Chips;
-  same test: WIN after 10 = median views > 1,500 OR median engaged > 62%; early stop after 4 = median < 900 AND engaged < 50%.
-- E3 (3D style, Karthik's order): flag if 3D is >40% below 2D after 4 each; never revert. YouTube 3D: 1,340 and 1,326 @11 h vs 2D
-  median 1,102: not below. IG 3D skip is worse (28-33% vs 22-25%): fix through the opening, not the style.
-- Next after E4: one unbroken shot for the first 6 s; open-question titles; 45-55 s length.
+  median views > 1,500 OR YouTube search share of 7-day views > 10% (now 3.9%). If both fail, no more topic-by-calendar blocks.
+  So far: NORAD IG 1,655 @12 h (good), YouTube pending.
+- **Hook rule (lever 1), per Short:** audience_watch_ratio at 15% >= 0.95 (Farnborough 1.10, dogs 0.88) and IG 3-s skip <= 25%.
+  **TRIGGERED 26 Dec: Winnipeg 33.1% and NORAD 35.4% skip, two in a row over 25%.** Consequence (now in force): the opening of every
+  unrendered build is cut/rewritten before render (section C orders for jingle-bells-space and santa-robbery). Judge the fix on
+  jingle-bells-space + santa-robbery: IG skip <= 28% and YouTube ratio at 15% >= 0.95 on both = the 3-30 s block works.
+- **E2 (animal-led) PAUSED at 2 of 10** (dogs 1,419 / 51%; Winnipeg B 1,326 @11 h). Resumes 3 Jan with camel, Stubbs, donkey, Chips;
+  WIN after 10 = median views > 1,500 OR median engaged > 62%; early stop after 4 = median < 900 AND engaged < 50%.
+- E3 (3D style, Karthik's order): flag if 3D is >40% below 2D after 4 each; never revert. YouTube 3D 1,419 / 1,326 vs 2D median 1,106:
+  not below. IG 3D skip is worse (28-35% vs 20-25%): fix through the opening, not the style.
+- Next after E4: one unbroken shot for the first 6 s; "He/They + absurd act" titles (competitor pattern); 45-60 s length.
 
 ## Rules for the review
 - Change ONE lever at a time; keep a change for at least 4 Shorts unless it is clearly worse (>40% below baseline).
@@ -95,10 +114,11 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 ## Results log (newest first; YouTube = Windsor unless B = Buffer views; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
-| 12-25 14:00 (scheduled) | NORAD tracks Santa (3D v2, 74.6 s) | | | | | E4 #1. B: IG 6b2db55f9150bd720a092ed6 14:00, YT 6b2db55e20526577bb21da2b 14:04. Final file still opens "In 1955" and keeps the hedge (main session's choice; review had suggested cutting both) |
-| 12-24 14:00 | Winnipeg, the real Winnie the Pooh (3D) | B 1,326 @11 h | (lag) | (lag) | 166 / 33% / 25 (partial) | E2 #2. 58.8 s. 74 likes |
+| 12-26 14:08 (scheduled) | Reindeer on a submarine (3D v2) | | | | | E4 #2. Opens "She was a gift. In 1941, a British captain told..." (backstory at 3-10 s) |
+| 12-25 14:04 | NORAD tracks Santa (3D v2, 74.6 s) | (lag) | | | 1,655 / 35% / 37 (12 h) | E4 #1. Year opener + hedge kept. IG 72 likes |
+| 12-24 14:00 | Winnipeg, the real Winnie the Pooh (3D) | B 1,326 @11 h | (lag) | (lag) | 168 / 33% / 25 | E2 #2. 58.8 s. IG never took off |
 | 12-23 | (nothing posted) | | | | | no 3D build passed the gate |
-| 12-22 23:31 | Soviet anti-tank dogs v6 (3D) | 1,340 | 51 | 72 | 1,816 / 28% / 23 | E2 #1. 47 s. Leak 0-9 s (description line 2) |
+| 12-22 23:31 | Soviet anti-tank dogs v6 (3D) | 1,419 | 51 | 72 | 1,816 / 28% / 23 | E2 #1. 47 s. Leak 0-9 s (description line 2) |
 | 12-21 23:25 | Axeman of Stamford Bridge | 1,102 | 59 | 65 | 1,836 / 25% / 34 | Farnborough sibling, 71.5 s. Leaks 15-30%, 91% |
 | 12-20 | long-form "6 Animals That Secretly Changed History" | 111 | 77 | 15 | - | 5:32. Not repeated |
 | 12-17 | HMS Farnborough, let a torpedo hit his own ship | **2,910** | 55 | 91 | 1,858 / 24% / 52 | E1 #6, 73 s. 2.64x median |
@@ -111,15 +131,15 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 | earlier | Kentucky meat shower 2,681 (80%), Lal Bihari 2,638 (67%), Lawn chair 1,883 (62%) | | | | | all-time best three |
 
 ## Decisions log
-- 2026-12-25 (night review): **Lever 1 (hook) tightened; topic lever locked by Karthik's Christmas order.** (1) Hard block on
-  place/date/backstory/description lines now starts at 3 s, not 10 s: dogs' curve lost 42% of starters by 7 s (1.53 -> 0.88) and bottomed
-  at 0.33 relative retention at 9 s over its equipment-description line 2, then held (0.70 relative at the end); 3D IG skip 28-33% vs 22-25%.
-  (2) Line 1 may not contain a year or "In <place>" (1.1b: year openers lost half in 3 s). (3) Pre-post cuts for NORAD ("In 1955," and the
-  6.5 s "historians argue" hedge at 60-66 s, the Stamford failure) and reindeer ("In 1941,"). (4) E2 paused at 2/10 for the Christmas
-  block; E4 (Christmas/SEO) measured: median > 1,500 or search > 10%. (5) New per-Short KPI: watch ratio at 15% >= 0.95. Median now
-  1,102 / 51%. No 2x this week (Winnipeg 1,326 @11 h may still get there). vidIQ 0 credits. No trigger changes (14:00 is MONTH-PLAN's).
-- 2026-12-24: no lever change; 10-30 s place/date/backstory hard block; no hedge in last 20 s; Stubby/Reckless top of queue.
-- 2026-12-23: Section A = one-a-day 14:00. Topic rule = "proven topic only". 12-22: no change. 12-21: Stamford sibling; Karthik: 3D standard.
+- 2026-12-26 (night review): **No new lever; the hook rule's consequence fired and is now applied to builds.** IG 3-s skip 33.1% (Winnipeg)
+  and 35.4% (NORAD) = two in a row over 25%, so the openings of the unrendered builds are cut before render: jingle-bells-space loses
+  5.8-22.7 s (17 s of Gemini backstory over the dogs leak zone), santa-robbery loses 10.6-14.3 s ("He used to live here..."). Farnborough's
+  curve (1.10 at 15%, never < 1.0 before 25%) is now the stated target vs dogs 0.88. Median 1,106 / 51%; no 2x. Search share 3.9%
+  (E4 needs 10%). Topic queue refreshed from vidIQ: mad honey (2nd proof, 603K), Catherine Parr (1.2M), spite house (466K). vidIQ now
+  0 credits to 6 Jan. No trigger changes (14:00 is MONTH-PLAN's; both triggers' crons untouched).
+- 2026-12-25: hook hard block moved to 3-30 s (dogs lost 42% of starters by 7 s over a description line); no year or "In <place>" in
+  line 1; NORAD/reindeer pre-post cuts (not applied by the posting runs); E2 paused 2/10; E4 Christmas/SEO measured; KPI ratio@15% >= 0.95.
+- 2026-12-24: 10-30 s backstory hard block; no hedge in last 20 s. 12-23: one-a-day 14:00; "proven topic only". 12-21: Stamford sibling; 3D standard.
 - 2026-12-18: STORY LOOP rule. E1 closed, KEPT (median 1,199 views, 55% engaged vs 1,082 / 50%). E2 (animals) started.
 - 2026-12-17: YouTube = one post a day. Ending rule: outcome goes last. 12-16: "Not a X. Not a Y." banned. 12-09: E1 (hook <= 9 words / 3 s).
 
