@@ -3,7 +3,7 @@
 > No Christmas video ready for a day = post nothing at 14:00, finish it and post it later that day; never fill the day with camel, Stubbs, donkey, Chips or a 2D video.
 > | Date | slug | Title (working; shape from the most-viewed Short on the topic) |
 > |---|---|---|
-> | 25 Dec | norad-santa | The Real Story of How NORAD Began Tracking Santa (a 26 s Short on this story: 643K in 2 days, "One Wrong Number Changed Christmas Forever") |
+> | 25 Dec | norad-santa. DONE: videos/norad-santa-3d-v2.mp4 scheduled by the main session (YouTube 6b2db55e20526577bb21da2b 14:04, Instagram 6b2db55f9150bd720a092ed6 14:00). Add no post today | The Real Story of How NORAD Began Tracking Santa (a 26 s Short on this story: 643K in 2 days, "One Wrong Number Changed Christmas Forever") |
 > | 26 Dec | reindeer-submarine | The Reindeer That Served on a Submarine in WW2 |
 > | 27 Dec | santa-bones | Real Story of Santa Claus (exact title shape of a 1.8M Short; "santa claus history" +109% searches) |
 > | 28 Dec | jingle-bells-space | Two Astronauts Reported a UFO in a Red Suit (Jingle Bells, first music in space) |
