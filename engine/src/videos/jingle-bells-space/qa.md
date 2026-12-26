@@ -2,18 +2,18 @@
 Script, voice take and word timings unchanged. No new voice take was made.
 ## What was checked
 - Before the render: a low-size preview of all frames, looked at every 6th frame; about 14 full-size stills and many smaller ones.
-- Full-size render: every 6th frame looked at. Eight ranges were rendered again after fixes; those were looked at again as samples and at their cuts, not again at every 6th frame.
-- Not done as ordered: two full-size frames of every shot. About 14 stills were seen at full size, the rest reduced.
-- Frame before and six frames from every cut: clean. tools/check.py: no frame missing or frozen. It flags 795 to 814 as black: that is the dark space shot, meant so. blackdetect and freezedetect on the mp4: nothing.
+- Full-size render: every 6th frame looked at. Then two frames of every shot at 900 px wide (last shot included). That look found the second list below; 1142 frames in 20 shots were rendered again and looked at again at every 6th frame, with 12 of them at 900 px.
+- Frame before and five or more frames after every cut, on the final file: clean. tools/check.py: no frame missing or frozen. It flags 795 to 814 as black: that is the dark space shot, meant so. blackdetect and freezedetect on the mp4: nothing.
 - Sound measured on the final mp4: -14.0 LUFS, true peak -1.5 dB. Transcript = script.txt except the last line, heard as "It's still played". Captions = script.txt word for word. Nobody has listened to the mix.
 ## Found and fixed
 - Shards at suit gloves and shirt cuffs; a doubled shirt on Elliot See; mirrored lettering on the hull.
 - Earth missing from the cabin windows; parachute out of frame; consoles hiding the men in Mission Control.
 - Head snapping in one frame ("weeks", 1230); radar scope flicker; frost too white; harmonica washed out.
 - Captions covering the bells, a mouth and the museum label; a single "BY." left alone on a line.
+- Second look: gap between helmet ring and suit; eyes not quite closing at the harmonica; curator's glasses without a lower rim; the radio man's tie was only painted on (now a real one); flotation collar sinking under the water and the diver's feet in it; a hard edge in the sky above the re-entry; hoses ending in mid-air; white-hot table and papers; harmonica black against the mouth; Stafford's face too bright ("see something"); empty black hall behind the museum case (now the spacecraft hangs there).
 ## Still weak
 - Hands are low in detail and look large in the close-ups ("bells", "sleigh bells", "finger"). Faces are game quality with small, stiff smiles. No likeness of Schirra, Stafford or See is claimed.
-- Schirra looks too young in the museum scenes. The museum is very dark behind the case and the boy's striped top looks like pajamas.
+- Schirra looks too young in the museum scenes. The museum hall is still dark, and the boy's striped top looks like pajamas.
 - The carrier is a USS Midway model standing in for USS Wasp. The parachute is smaller and closer than in life. Mission Control is simplified.
 - Some caption words stay 2 or 3 frames past their cut.
 - The harmonica and bells are made from sampled notes and may sound a little clean.
