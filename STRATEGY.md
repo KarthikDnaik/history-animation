@@ -114,8 +114,8 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 ## Results log (newest first; YouTube = Windsor unless B = Buffer views; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
-| 12-26 14:08 (scheduled) | Reindeer on a submarine (3D v2) | | | | | E4 #2. Opens "She was a gift. In 1941, a British captain told..." (backstory at 3-10 s) |
-| 12-25 14:04 | NORAD tracks Santa (3D v2, 74.6 s) | (lag) | | | 1,655 / 35% / 37 (12 h) | E4 #1. Year opener + hedge kept. IG 72 likes |
+| 12-26 14:08 (scheduled) | Reindeer on a submarine (3D v2) | | | | | E4 #2 Second look 26 Dec 09:50 passed. Opens "She was a gift. In 1941, a British captain told..." (backstory at 3-10 s) |
+| 12-25 14:04 | NORAD tracks Santa (3D v2, 74.6 s) | B 240 @15 h, 21 likes | 8.8 | (lag) | 1,658 / 35% / 37 (reach 1,177; 72 likes, 3 shares, 5 saves) | E4 #1. Year opener + hedge kept. IG flat after 12 h |
 | 12-24 14:00 | Winnipeg, the real Winnie the Pooh (3D) | B 1,326 @11 h | (lag) | (lag) | 168 / 33% / 25 | E2 #2. 58.8 s. IG never took off |
 | 12-23 | (nothing posted) | | | | | no 3D build passed the gate |
 | 12-22 23:31 | Soviet anti-tank dogs v6 (3D) | 1,419 | 51 | 72 | 1,816 / 28% / 23 | E2 #1. 47 s. Leak 0-9 s (description line 2) |
