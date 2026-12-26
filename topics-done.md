@@ -62,7 +62,7 @@
 - The Red Ghost of Arizona, the wild Army camel said to carry a dead rider (Eagle Creek 1883, skull on the Verde, Mizoo Hastings 1893; US Army Camel Corps; Mohave County Miner) — made 24 Dec 2026 (3D, build E, videos/red-ghost-camel-3d.mp4, 78.6 s), awaiting second look, not scheduled
 - reindeer-submarine (Christmas run, 26 Dec; claimed 24 Dec 2026)
 - santa-bones (how sailors stole the bones of Saint Nicholas in 1087; Christmas run, 27 Dec; built 25 Dec 2026)
-- jingle-bells-space (Christmas run, 28 Dec; claimed 24 Dec 2026)
+- jingle-bells-space (first musical instruments in space, Gemini 6 prank; finished 26 Dec 2026, for 28 Dec)
 - santa-robbery (Christmas run, 29 Dec; claimed 24 Dec 2026)
 - christmas-drop (Christmas run, 30 Dec; claimed 24 Dec 2026)
 - papago-escape (Christmas run, 31 Dec; claimed 24 Dec 2026)

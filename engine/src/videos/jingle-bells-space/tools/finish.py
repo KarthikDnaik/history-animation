@@ -3,7 +3,7 @@ import sys,subprocess,os,numpy as np
 from PIL import Image
 from multiprocessing import Pool
 D,K,A,O=sys.argv[1:5];G=D.rstrip('/')+'_out';os.makedirs(G,exist_ok=True)
-GM=dict(night=1.18,father=1.12,tied=1.12,threw=1.12,swing=1.08,smash=1.05,steal=1.08,run=1.06,glance=1.08,dark=1.06)
+GM=dict(silence=1.08,tense=1.12,answer=1.18,give=1.15,test=1.10,case=1.12,weeks=1.10,nobody=1.05,toomuch=1.08)
 R=[]
 for l in open('/tmp/shots.txt'):
     _,n,r,_2=l.split();a,b=map(int,r.split('-'));R+=[(i,GM.get(n,1.0)) for i in range(a,b+1)]
