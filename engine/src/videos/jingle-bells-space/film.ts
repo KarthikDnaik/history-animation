@@ -11,10 +11,13 @@ import { cast, Cast, wear } from "./cast";
 import { DSet, Frame, applyLights, MISS } from "./stage";
 import { FPS, shotAt, Place } from "./story";
 import { bases } from "./cast"; import { buildOrbit } from "./orbit";
+import { buildCabin } from "./cabin";
+import { buildMocr } from "./mocr"; import { buildPrep } from "./prep";
+import { buildSea } from "./sea"; import { buildMuseum } from "./museum";
 /*SETS*/
 let assetRoot = (u: string) => u;
 export const init = (base: (u: string) => string) => { assetRoot = base; bases(base); };
-const BUILD: Partial<Record<Place, () => Promise<DSet>>> = { orbit: buildOrbit };
+const BUILD: Partial<Record<Place, () => Promise<DSet>>> = { orbit: buildOrbit, cabin: buildCabin, mocr: buildMocr, prep: buildPrep, sea: buildSea, museum: buildMuseum };
 const SETS: Partial<Record<Place, Promise<DSet>>> = {}; let FONT: Promise<any> | null = null;
 export const getSet = async (p: Place) => { await (FONT ??= (async () => { const f = new FontFace("Patrick Hand", `url(${assetRoot("fonts/PatrickHand.woff2")})`); (document as any).fonts.add(await f.load()); })()); return (SETS[p] ??= (async () => { const S = await BUILD[p]!(); if (S.env) { const g = new THREE.PMREMGenerator(rig().r); S.scene.environment = g.fromScene(S.env(), 0.03).texture; g.dispose(); } return S; })()); };
 type Rig = { r: THREE.WebGLRenderer; comp: EffectComposer; rp: RenderPass; cam: THREE.PerspectiveCamera; grain: ShaderPass; cine: CinePass; bloom: UnrealBloomPass };
