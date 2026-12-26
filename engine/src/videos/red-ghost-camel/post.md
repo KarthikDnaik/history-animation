@@ -1,6 +1,6 @@
 # Post text (nothing scheduled: second look first)
 **File:** videos/red-ghost-camel-3d.mp4
-**YouTube title:** The Wild Camel That Carried a Dead Man Across Arizona (voice: elevenlabs.io)
+**YouTube title:** The Wild Camel That Carried a Dead Man Across Arizona
 
 **YouTube description:**
 In the 1850s the U.S. Army shipped camels to Texas to haul supplies. After the Civil War some were left to wander, and in the 1880s Arizona began telling stories about one of them: a huge red camel with a dead man tied to its back. They called it the Red Ghost.
@@ -11,7 +11,6 @@ This is an animated retelling of the legend. Faces, clothes, places and the news
 
 Sources: Robert Froman, "The Red Ghost", American Heritage (April 1961); Arizona Highways (July 1935 reprint of the Miner report); Smithsonian Magazine; Intermountain Histories; U.S. Army (army.mil) on the Camel Corps.
 
-Voice: elevenlabs.io
 Music: "Southern Gothic" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0
 3D models (Sketchfab, CC BY 4.0, modified): "Camel" by eb78; "Gunnar the Gunslinger" by tegnemaskin; "Human Skull" by egelsky; "Winchester Carbine model 1866" by Andywoodhead; "Cowboy Hat" by wolfgar74; "Leather cowboy hat" by weedlog; "Wild West - Carriage" by ta.holovan; "Schooner" by Tobias.De.Maine; "Cabbage" by FFT_kedar
 Other people: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License (modified)
@@ -20,7 +19,6 @@ Skies, plants, props and textures: Poly Haven (CC0). Sound: Oculus Audio Pack, f
 #history #wildwest #arizona #camel #shorts
 
 **Instagram caption:**
-Voice: elevenlabs.io
 A dead man rode this camel across Arizona. Or so the story goes. 🐪
 The camel part is real: the U.S. Army shipped over seventy of them to Texas in the 1850s. The rest comes mostly from one newspaper, in 1893. It never said who the rider was.
 .

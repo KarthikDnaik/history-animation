@@ -1,6 +1,6 @@
 # Post text (nothing scheduled: the main session gives it a second look and posts it)
 **File:** videos/norad-santa-3d-v2.mp4 (for 25 Dec 2026, 14:00 IST)
-**YouTube title:** The Secret Phone That Rang for Santa: How NORAD Began Tracking Him (voice: elevenlabs.io)
+**YouTube title:** The Secret Phone That Rang for Santa: How NORAD Began Tracking Him
 
 **YouTube description:**
 In 1955, a child called Santa Claus and reached the U.S. military instead. Seventy-one years later, the military still tracks Santa every Christmas Eve.
@@ -17,7 +17,6 @@ Sources: Military Times, "The real story of how NORAD began tracking Santa Claus
 NPR / StoryCorps (19 Dec 2014): https://www.npr.org/2014/12/19/371647099/norads-santa-tracker-began-with-a-typo-and-a-good-sport
 Also: PBS NewsHour; Army Times (2018); Wikipedia, "NORAD Tracks Santa".
 
-Voice: elevenlabs.io
 Music: "Frost Waltz" and "Angels We Have Heard on High" by Kevin MacLeod (incompetech.com), licensed under CC BY 4.0
 3D models (Sketchfab, CC BY 4.0, modified): "Realistic Animated Elk" by WildMesh 3D; "Rotary Phone" by sara El-sisi; "Santa Sleigh" by PatelDev; "F86" by manilov.ap; "DuMont Lab Oscilloscope" by eastcoastinteractive; "Antique Office Desk" by Mkky; "American House" by AleixoAlonso; "XMas Tree" by anybody; "Neptun tv set" by Virtual Museums of Malopolska
 People: Microsoft Rocketbox Avatar Library, (c) 2020 Microsoft, MIT License (modified)
@@ -26,7 +25,6 @@ Moon: NASA's Scientific Visualization Studio. Map: Natural Earth. Props and text
 #history #christmas #santa #norad #shorts
 
 **Instagram caption:**
-Voice: elevenlabs.io
 In 1955, a child called Santa Claus. The U.S. military picked up. 🎅☎️
 His children say the colonel took a breath and said "Ho, ho, ho." Historians still argue over the details, but the announcement on Christmas Eve was real. And seventy-one years later, they are still tracking him.
 .

@@ -14,7 +14,10 @@
 > | 2 Jan | boston-tree | Why Canada Sends Boston a Christmas Tree Every Year |
 > | 3 Jan | red-ghost-camel v2 | already scheduled: YouTube 14:30, Instagram 14:00. Then Stubbs, donkey, Chips. |
 > Scripts are final in engine/src/videos/<slug>/script.txt; story.md there has facts and hedges. SEO for every post: main search phrase first in the title, again in the first sentence of the description
-> (christmas, santa claus, christmas history, true story), 3 to 5 hashtags with #christmas #santa #history #shorts, story facts and sources below. End the title with "(voice: elevenlabs.io)".
+> (christmas, santa claus, christmas history, true story), 3 to 5 hashtags with #christmas #santa #history #shorts, story facts and sources below. 
+> **NO TOOL NAMES (Karthik, 26 Dec 17:03: "Don't mention eleven labs or anything, improve your seo").** Never put ElevenLabs or any other voice/AI tool in a title, description, caption or on screen. This beats every older line in this repo about a voice credit. Music and 3D model credits (CC BY) stay, at the very bottom of the description.
+> **SEO recipe:** title = the searched phrase first, then the strange act, under 60 characters so nothing is cut off, no brackets. Description: sentence 1 = the searched phrase + the event; sentence 2 = two more real searches in plain words; then one or two short answers that start with a question people type ("Where is Santa buried?"). Credits last. Never list bare keywords.
+> Searches a month (vidIQ 26 Dec, growth): christmas story 1.9M +75%, christmas stories 702K (competition 42) +48%, christmas history 649K +40%, christmas traditions 411K +38%, history of christmas 276K +90%, christmas facts 221K, saint nicholas 159K, santa claus history 94K (competition 43) +139%, christmas true story 72K (competition 44). Use the ones that are true of the video.
 
 # One-month plan: 22 Dec 2026 to 21 Jan 2027 (Karthik's order, 22 Dec 2026)
 > **NEW DIRECTION (Karthik, 23 Dec 18:27): "Sound effects are childish ... this lame video ... you didn't watch the MagnatesMedia video ... Stick to high rpm usa niche."**
@@ -66,9 +69,7 @@ Heavy models: simplify with `npx @gltf-transform/cli simplify`; log renderer.inf
 
 ## Voice
 ElevenLabs "Declan Sage" kqVT88a5QfII1HNAEPTJ, eleven_v4, ONE take (about 640-1,000 credits). Call account_get_usage first.
-- On the FREE tier: 10,000 credits a month, no commercial licence, and published audio must carry "elevenlabs.io" in the TITLE. So while the
-  tier is "free": end the YouTube title with "(voice: elevenlabs.io)" and put "Voice: elevenlabs.io" first in the credits/caption.
-- On a paid tier: no title credit.
+- 10,000 free credits a month. Do not name the voice tool in any title, description or caption (Karthik, 26 Dec).
 - Credits too low for the script: use the Qwen narrator (voice/design/vdesign.py), one take, never a cut-down script.
 
 ## The five builds of 22-23 Dec (one separate run each, all at the same time; do not take another run's topic)
