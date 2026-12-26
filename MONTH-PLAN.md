@@ -5,7 +5,7 @@
 > |---|---|---|
 > | 25 Dec | norad-santa. DONE: videos/norad-santa-3d-v2.mp4 scheduled by the main session (YouTube 6b2db55e20526577bb21da2b 14:04, Instagram 6b2db55f9150bd720a092ed6 14:00). Add no post today. Posting run 25 Dec 09:50 IST: both posts scheduled, no error, raw file = repo file (92,020,658 B); second look passed (every 6th frame, -14.0 LUFS / -1.6 dBTP, whisper = script). Weak, not failing: Santa hat sits high on the airman's head (~1170-1210) | The Real Story of How NORAD Began Tracking Santa (a 26 s Short on this story: 643K in 2 days, "One Wrong Number Changed Christmas Forever") |
 > | 26 Dec | reindeer-submarine. DONE: videos/reindeer-submarine-3d-v2.mp4 scheduled by the main session (YouTube 6b2e3334b153ef714d190d9e 14:08, Instagram 6b2e33356a8dfd2bf7b4d01c 14:00). Add no post on 26 Dec | The Reindeer That Lived on a Submarine in WW2 |
-> | 27 Dec | santa-bones | Real Story of Santa Claus (exact title shape of a 1.8M Short; "santa claus history" +109% searches) |
+> | 27 Dec | santa-bones. DONE: videos/santa-bones-3d-v2.mp4, scheduled by the main session (YouTube 14:12, Instagram 14:00). Add no post on 27 Dec | Real Story of Santa Claus (exact title shape of a 1.8M Short; "santa claus history" +109% searches) |
 > | 28 Dec | jingle-bells-space | Two Astronauts Reported a UFO in a Red Suit (Jingle Bells, first music in space) |
 > | 29 Dec | santa-robbery | The Strangest Christmas Bank Robbery Ever (575K Short) |
 > | 30 Dec | christmas-drop | Operation Christmas Drop: The Bomber Crew That Became Santa |

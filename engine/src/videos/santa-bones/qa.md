@@ -23,3 +23,7 @@ Script, voice take and word timings unchanged. Nine sets: church, harbour, map, 
 - Softened in post.md, because the script says it flatly: "Same man" is the examiner's view; National Geographic says "could have come from the same skeleton". The gold story is a legend.
 - The broken nose comes from the 2014 face reconstruction, not from the 1992 comparison.
 - The two halves of a thigh bone fitting together is a picture of "same man", not a recorded event.
+
+## Second look, 26 Dec: videos/santa-bones-3d-v2.mp4 is the final file (never use santa-bones-3d.mp4)
+472 frames in eight shots rendered again: father and nothing (pale rim round the hair and a glowing beard: wool cap, brown beard), back (white-hot beard), secret (face was out of focus), lab, compare, same (bones floated above the table: they now lie at their lowest, fingers touch), both (white blob instead of a face).
+Checked: sound identical (MD5), 2382 frames, nothing black or frozen, untouched frames unchanged, new cuts clean. Still weak: tunic stretches at the shoulders in the hammer swing (19 frames).
