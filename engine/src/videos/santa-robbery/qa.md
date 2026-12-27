@@ -28,3 +28,8 @@ Script, voice take and word timings unchanged. Seven sets: bank, main street, al
 - Differ between sources: cash $12,000 to $12,400; one source says the children were sent away before the bank door; Carmichael died 7 or 8 January 1928; whose Santa suit it was. post.md says "about $12,000" and "some details differ".
 - "Half of Cisco" is a figure of speech. The reward poster is a prop; the wording "not one cent for live ones" follows the bankers' offer as quoted by Mental Floss.
 - Left out on purpose: the two girls taken as shields, the shot officers, the mob that killed Ratliff (the last is one line in the description).
+
+# Second look, 27 Dec night: videos/santa-robbery-3d-v2.mp4 (all 2097 frames rendered again)
+Changed: contact shade, sunset sky and low sun on the road, winter-low sun in street and alley, film colour, bounce light on faces, reflective headlamps, no edge light on cars (bonnets had gone cream), nearer frame in "noticed", bigger hook, STOLEN counter ($0 -> $12,000 -> $0).
+Checked: about 150 frames from all shots on contact sheets, two captioned frames of 8 shots at 510 px, frame before and five after 20 of the 34 cuts, sound MD5 same as v1 (-14.0 LUFS, -1.6 dBTP), 2097 frames, no black or frozen stretch, biggest jumps are the car passing the lens and the door.
+Weak: game-quality faces; the counter and header cross the first robber's face for the last half second of "three"; "wounded" is the darkest day shot (lifted).
