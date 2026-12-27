@@ -110,7 +110,7 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 ## Results log (newest first; YouTube = Windsor unless B = Buffer views; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
-| 12-27 14:12 (scheduled) | Santa's bones stolen (3D v2) | | | | | E4 #3. No pre-render cut needed |
+| 12-27 14:12 (scheduled) | Santa's bones stolen (3D v2, 79.4 s) | | | | | E4 #3. No pre-render cut needed. Posting run 27 Dec: second look passed |
 | 12-26 14:08 | Reindeer on a submarine (3D v2, 72 s) | B 7 @3 h | (lag) | (lag) | 2,048 / 25% / 42 | E4 #2. Best IG reel of the month |
 | 12-25 14:04 | NORAD tracks Santa (3D v2, 74.6 s) | B 289 @27 h | (lag) | (lag) | 1,662 / 36% / 37 | E4 #1. Year opener + "It was the Cold War." YouTube flop |
 | 12-24 14:00 | Winnipeg, the real Winnie the Pooh (3D, 58.8 s) | 2,012 | 50 | 86 | 169 / 34% / 24 | E2 #2. 1.82x median. Ratio@15% 1.03; leak 0-8 s (line 2) |
