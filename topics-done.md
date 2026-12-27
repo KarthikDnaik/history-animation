@@ -63,6 +63,7 @@
 - reindeer-submarine (Christmas run, 26 Dec; claimed 24 Dec 2026)
 - santa-bones (how sailors stole the bones of Saint Nicholas in 1087; Christmas run, 27 Dec; built 25 Dec 2026)
 - jingle-bells-space (first musical instruments in space, Gemini 6 prank; finished 26 Dec 2026, for 28 Dec)
+- santa-robbery (Santa Claus Bank Robbery, Cisco, Texas 1927; built 27 Dec 2026, for 29 Dec)
 - santa-robbery (Christmas run, 29 Dec; claimed 24 Dec 2026)
 - christmas-drop (Christmas run, 30 Dec; claimed 24 Dec 2026)
 - papago-escape (Christmas run, 31 Dec; claimed 24 Dec 2026)

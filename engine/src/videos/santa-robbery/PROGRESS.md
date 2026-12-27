@@ -1,0 +1,3 @@
+# santa-robbery: FINISHED 27 Dec 2026. Final file: videos/santa-robbery-3d.mp4. Nothing scheduled: the main session looks and posts (29 Dec, 14:00 IST).
+Render: from engine/, put ranges of at most 119 frames in /tmp/queue.txt, then tools/render.sh <framedir> (two workers; needs ~6 GB, run nothing heavy beside it). It skips frames that exist, so delete a range first.
+Captions: remotion bundle of src/entry-robbery.tsx with an empty --public-dir, render as png, name c00000.png. Sound: voice/santa-robbery/robbery_sound.py 0.05 0.05 57.5 (start points in the two music files). Then tools/finish.py <frames> <captions> <mix.wav> <out.mp4>, tools/check.py <frames>.
