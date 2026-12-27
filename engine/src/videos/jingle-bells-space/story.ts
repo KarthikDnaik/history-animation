@@ -13,7 +13,7 @@ export const DUR = 64.6; export const TOTAL = Math.round(DUR * FPS);
 export type Place = "cabin" | "orbit" | "mocr" | "prep" | "sea" | "museum";
 // [name, place, start]; the light named is the one the viewer can see
 const DEF: [string, Place, () => number][] = [
-  ["hook", "cabin", () => 0],                              // between the two helmets, out of the windows: a red spark comes over the Earth. sun on the Earth
+  ["hook", "orbit", () => 0],                              // the sleigh sweeps past the spacecraft in full sun over the Earth: first frame = the strange thing. sun
   ["ufo", "orbit", () => at(0, "UFO") - 0.25],             // the thing against the rising sun: a sleigh shape, bells of light. sun. (what they reported)
   ["red", "orbit", () => ls(1)],                           // it goes by close: reins, a red suit. sun behind. HERO
   ["wally", "cabin", () => ls(2)],                         // Schirra looks up from the panel. window light

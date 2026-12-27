@@ -22,3 +22,8 @@ Script, voice take and word timings unchanged. No new voice take was made.
 - "Planned it for weeks": Stafford's words are "two or three times before we took off"; post.md uses his words.
 - The number of bells differs: the museum record says six, the magazine five.
 - The sleigh with Santa pictures the joke. The agency badge and the harmonica maker's name are left out on purpose.
+
+## Second look, 27 Dec: videos/jingle-bells-space-3d-v2.mp4 is the final file (never use jingle-bells-space-3d.mp4)
+260 frames rendered again. hook: was a dim cabin with a red smudge in the window; now Santa's sleigh sweeps past the spacecraft in full sun from frame 0. see: helmet no longer glows pink. float, finger, still: harmonica was white-hot or looked mouldy; the engraving is readable now.
+Checked: sound identical (MD5), 1938 frames, nothing black or frozen, other frames unchanged, new cuts clean, script = captions = voice.
+Narration says "planned it for weeks"; Stafford said they practised two or three times before the flight (the description gives his words).

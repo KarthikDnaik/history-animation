@@ -62,3 +62,7 @@ The first Winnipeg cut had stiff open fingers, hands beside the things they were
 - Hair cards that light up as pale patches when a head bends: hide them for that person.
 - A paper, sign or tool that seems to float: show fingers on its edge.
 - Sea foam that reads as snow: set the foam uniform to 0.4 to 0.6.
+
+## First frame (27 Dec, from the skip numbers: 35% left NORAD within 3 seconds, the worst of the month)
+Frame 0 must already show the strange thing itself, large, bright and moving, readable at thumbnail size: Santa with a gun sack at the bank counter, not a street, a room or a face that leads up to it. No dim interior, no small spark in the distance. Look at frame 0 at 200 px wide before rendering the rest.
+Polished metal close-ups: keep the key light low and bloomT at 0.95, or the engraving burns out.

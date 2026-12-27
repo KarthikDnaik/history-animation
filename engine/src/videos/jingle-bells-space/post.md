@@ -1,9 +1,9 @@
 # Post text (nothing scheduled: the main session gives it a second look and posts it)
-**File:** videos/jingle-bells-space-3d.mp4 (for 28 Dec 2026, 14:00 IST)
-**YouTube title:** Christmas True Story: The UFO That Played Jingle Bells
+**File:** videos/jingle-bells-space-3d-v2.mp4 (for 28 Dec 2026, 14:00 IST)
+**YouTube title:** Two Astronauts Reported a UFO... Then Played Jingle Bells
 
 **YouTube description:**
-A Christmas true story: in December 1965, two astronauts reported a UFO, and then Jingle Bells came over the radio. It is a piece of Christmas history and space history at once: the prank that put the first musical instruments in space.
+Jingle Bells in space: in December 1965, two Gemini 6 astronauts reported a UFO, and then Jingle Bells came over the radio. It is a true Christmas story, and a piece of Christmas history and space history at once: the first song played in space on real instruments.
 
 What was the UFO? A joke about Santa Claus. On 16 December 1965, shortly before coming home on Gemini 6, Tom Stafford told Houston about an object moving from north to south, very low, that looked as if it might re-enter soon. Then came a harmonica and bells. Elliot See in Mission Control answered: "You're too much." Stafford later said it was Wally Schirra's idea and that they practiced two or three times before the flight, "but of course we didn't tell the guys on the ground."
 
