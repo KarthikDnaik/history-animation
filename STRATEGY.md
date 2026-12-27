@@ -83,7 +83,7 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
   | 5 Jan | **The hippo who lived through the Siege of Leningrad** (keeper Yevdokia Dashina hauled river water for her on a sled) | Film "Bella: The Last Hippo" is due on US digital 5 Jan | two-ton hippo "Beauty"; about 400 l of water a day (russianlife.com, gw2ru.com); she survived (historytoday.com). Hedge: 40 kg food, death year. No propaganda, no graphic hunger |
   | 7-8 Jan | **The Soviet officer who said no** (Vasili Arkhipov, submarine B-59, 27 Oct 1962) | Cuba leads US news | NOT checked yet; accounts differ on how close it came: hedge. Nothing on today's politics |
   | 14-15 Jan | **He tried to jump a mile-wide river in a rocket Lincoln** (Kenny Powers for Ken Carter, 5 Oct 1979) | Film "The Stunt Driver" is listed for the US on 15 Jan | flew 506 ft of about a mile, broke 8 vertebrae and 3 ribs, survived (imdb, jalopnik, hagerty). Moving number: feet flown |
-  Check each release date again 3 days before. If a date moves, move the video. New scripts need a voice: the credits come back about 23 Jan (see MONTH-PLAN.md, Voice).
+  Check each release date again 3 days before. If a date moves, move the video. Voice until about 23 Jan: the free Qwen narrator (MONTH-PLAN.md, Voice).
 
 ## Topic queue (after the Christmas table and the E2 animals; fact-check against two sources first)
   1. **Mad honey vs Pompey's army** ("They ran away and left the army their honey." 663K + 382K, two proofs).
