@@ -1,6 +1,6 @@
 # Brief for one Short (every build run follows this)
 Karthik's order: so detailed there is no room for error; smooth animation, good voice, proper light; never save effort or cost.
-1. Clone (--depth 1) to /home/claude/history-animation. Read MONTH-PLAN.md (quality gate + your topic), rules/cinema-light.md, STRATEGY.md (script shape, title rules),
+1. Clone (--depth 1) to /home/claude/history-animation. Read MONTH-PLAN.md (quality gate + your topic), rules/cinema-light.md, **rules/look-ladder.md (27 Dec, must be used in every build)**, STRATEGY.md (script shape, title rules),
    engine/public/cast/CREDITS.md, then engine/src/videos/dogs/{Dogs.tsx,story.ts,captions.tsx,qa.md} and engine/src/lib3d/cine.ts. Run setup.sh. ln -s the engine to
    /home/claude/shorts (the scripts use that path).
 2. Work ONLY on your own topic. Your code: engine/src/videos/<slug>/ plus its own entry file and its own copies of the dogs-stills/dogs-seq scripts. Do not edit dogs/ or
@@ -66,3 +66,6 @@ The first Winnipeg cut had stiff open fingers, hands beside the things they were
 ## First frame (27 Dec, from the skip numbers: 35% left NORAD within 3 seconds, the worst of the month)
 Frame 0 must already show the strange thing itself, large, bright and moving, readable at thumbnail size: Santa with a gun sack at the bank counter, not a street, a room or a face that leads up to it. No dim interior, no small spark in the distance. Look at frame 0 at 200 px wide before rendering the rest.
 Polished metal close-ups: keep the key light low and bloomT at 0.95, or the engraving burns out.
+
+## Look ladder and moving number (27 Dec, Karthik's reference reel)
+Before the first full render go through rules/look-ladder.md: ShadePass and GRADE (engine/src/lib3d/look2.ts), a sky with real colour, reflective lamps, bounce light on faces, and one true moving number under the header. Newest reference build: engine/src/videos/santa-robbery (film.ts, road.ts, Robbery.tsx).

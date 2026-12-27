@@ -76,6 +76,15 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
   "The Queen Who Read Her Own Arrest Warrant" 1.2M; "Tanks Fired On Their Own Parliament" 549K, 9x, 0:57.
 - Pattern unchanged: tiny channels (1-10K subs) hit 0.5-6M with **He/They + one absurd act + its consequence**, 45-97 s.
 
+## Trend calendar (Karthik, 27 Dec: "be aware of trend and what people are searching most now"). This beats the topic queue below
+  Rule: a TRUE story, not news. It must share its subject with something Americans are searching that week. Post on the day or the day before, never two weeks later. Trend first, then proof of demand, then two sources.
+  | Post | True story | Why that week | Facts so far |
+  |---|---|---|---|
+  | 5 Jan | **The hippo who lived through the Siege of Leningrad** (keeper Yevdokia Dashina hauled river water for her on a sled) | Film "Bella: The Last Hippo" is due on US digital 5 Jan | two-ton hippo "Beauty"; about 400 l of water a day (russianlife.com, gw2ru.com); she survived (historytoday.com). Hedge: 40 kg food, death year. No propaganda, no graphic hunger |
+  | 7-8 Jan | **The Soviet officer who said no** (Vasili Arkhipov, submarine B-59, 27 Oct 1962) | Cuba leads US news | NOT checked yet; accounts differ on how close it came: hedge. Nothing on today's politics |
+  | 14-15 Jan | **He tried to jump a mile-wide river in a rocket Lincoln** (Kenny Powers for Ken Carter, 5 Oct 1979) | Film "The Stunt Driver" is listed for the US on 15 Jan | flew 506 ft of about a mile, broke 8 vertebrae and 3 ribs, survived (imdb, jalopnik, hagerty). Moving number: feet flown |
+  Check each release date again 3 days before. If a date moves, move the video. New scripts need a voice: the credits come back about 23 Jan (see MONTH-PLAN.md, Voice).
+
 ## Topic queue (after the Christmas table and the E2 animals; fact-check against two sources first)
   1. **Mad honey vs Pompey's army** ("They ran away and left the army their honey." 663K + 382K, two proofs).
   2. **Xu Fu and the elixir of life** ("He sold China's first emperor a cure for death." 2M, 340x; hedge the Japan legend mid-story).
@@ -99,6 +108,7 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 - Next after E4: one unbroken shot for the first 6 s; "He/They + absurd act" titles; question titles for holiday topics.
 
 ## Rules for the review
+- **Trend check every night (Karthik, 27 Dec):** search the web for the top US Google searches today, films, series and games out in the next 3 weeks, anniversaries in the next 3 weeks and the weather or news event everybody is on. Keep only what a true, animatable story fits; no victims of recent crimes, no party politics. Keep the Trend calendar above at 3 to 5 dated rows, drop rows whose moment is gone, and say in the report which one is next. Until 2 Jan this only fills January.
 - Change ONE lever at a time; keep a change for at least 4 Shorts unless it is clearly worse (>40% below baseline).
 - Data: Windsor `youtube` (views, engaged views, avg % viewed, curve; ~48 h lag; traffic_source works without channel_id),
   Buffer list_posts includeMetrics = same-day views (refresh lags a day). Windsor `instagram`: timestamp (not media_timestamp), media_views,
