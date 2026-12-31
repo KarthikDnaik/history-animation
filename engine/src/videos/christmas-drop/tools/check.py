@@ -1,6 +1,6 @@
 import sys,numpy as np
 from PIL import Image
-D=sys.argv[1];N=2097;cuts={}
+D=sys.argv[1];N=2460;cuts={}
 for l in open('/tmp/shots-christmas-drop.txt'):
     _,n,r,_2=l.split();cuts[int(r.split('-')[0])]=n
 P=None;df=[];br=[];miss=[]
