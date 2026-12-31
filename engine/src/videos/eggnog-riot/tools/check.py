@@ -1,7 +1,7 @@
 import sys,numpy as np
 from PIL import Image
 D=sys.argv[1];N=2097;cuts={}
-for l in open('/tmp/shots.txt'):
+for l in open('/tmp/shots-eggnog-riot.txt'):
     _,n,r,_2=l.split();cuts[int(r.split('-')[0])]=n
 P=None;df=[];br=[];miss=[]
 for i in range(N):

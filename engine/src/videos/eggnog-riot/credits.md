@@ -1,0 +1,12 @@
+# eggnog-riot: assets and licences
+**Voice:** the recorded take in this folder (voice.mp3), used unchanged. Not generated again.
+**Music (CC BY 4.0), Kevin MacLeod (incompetech.com):** "Deck the Halls B" (0 to 27.3 s, cut when the captain's officer is knocked down), "Prelude and Action" (28.6 to 49 s), "It Came Upon a Midnight Clear" (54 s to the end). Licence: https://creativecommons.org/licenses/by/4.0/
+**Sound (CC0):** real flintlock shot, freesound.org 675618 "S20-04 Flintlock rifle fire" (craigsmith), only on the pistol; real drum cadence, freesound.org 457210 "13 drum cadences" (kiddpark), only under the drummers.
+**Models (Sketchfab, CC BY 4.0, modified):** "Flintlock Musket (no hands)" by Andy Woodhead (https://sketchfab.com/3d-models/534ede346b2d46c18804260e0799631a) | "Flintlock pistol" by Cyril43 (https://sketchfab.com/3d-models/d2b82ab60b6a4960bf859953bb933595) | "East Kent Local Militia Bass Drum" by artfletch (https://sketchfab.com/3d-models/acc19a79473b4e15a4875f583fb12762)
+**Loaded, not seen:** "Dragoon Officer's Sabre mod. 1881/1909 Award", Arms Museum (CC0, https://sketchfab.com/3d-models/d300828cfd274b9fa289cf4d5b1021ec).
+**From earlier builds:** "Old Rowboat" by TooManyDemons (https://sketchfab.com/3d-models/9922d5678af84adeb1c9b479856446ca, CC BY 4.0, modified); cannon_01, vintage_grandfather_clock_01, round_spectacles (Poly Haven, CC0).
+(The Sketchfab files come from the Objaverse mirror on Hugging Face; licence fields "by" and "cc0" were checked in its metadata.)
+**People (MIT):** Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT License. GLB copies: https://huggingface.co/datasets/codepawl/rocketbox-avatars-glb and .../rocketbox-motions-glb. Walk cycle: three.js example model (Mixamo).
+**CC0, Poly Haven:** wooden_candlestick, WoodenTable_01, wooden_table_02, painted_wooden_chair_01, gallinera_chair, wooden_stool_01, wooden_barrels_01, wooden_bookshelf_worn, fancy_picture_frame_01, textures painted_plaster_wall, stone_wall, stone_block_wall, granite_wall, rock_wall_08, sky qwantani_moonrise_puresky, and shared grounds, cloth and wood of earlier builds. Moon: NASA (public domain).
+**Made here:** the cadet uniforms, coats, shakos, collars and epaulettes of 1826 (painted from written descriptions), punch bowl, mugs, ladle, whiskey jug, candles, windows, barracks rooms and hall, parade ground, office, field, flags, broken glass, snow.
+**Not real:** the paintings and papers are props. No logos.

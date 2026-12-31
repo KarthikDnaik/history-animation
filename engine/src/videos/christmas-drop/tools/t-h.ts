@@ -1,0 +1,1 @@
+import { HT } from "../air"; (window as any).draw = async () => { console.log(JSON.stringify([[-1350, -260], [-300, -900], [0, 0], [300, 0], [330, -330], [250, -560], [760, 0], [1700, 1700]].map(([x, z]) => [x, z, HT(x, z).toFixed(2)]))); return document.createElement("canvas"); };

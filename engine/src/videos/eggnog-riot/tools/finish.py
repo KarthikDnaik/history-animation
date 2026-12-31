@@ -5,7 +5,7 @@ from multiprocessing import Pool
 D,K,A,O=sys.argv[1:5];G=D.rstrip('/')+'_out';os.makedirs(G,exist_ok=True)
 GM=dict(caps=1.18,hook=1.06)
 R=[]
-for l in open('/tmp/shots.txt'):
+for l in open('/tmp/shots-eggnog-riot.txt'):
     _,n,r,_2=l.split();a,b=map(int,r.split('-'));R+=[(i,GM.get(n,1.0)) for i in range(a,b+1)]
 def f(q):
     i,g=q;o=f'{G}/f{i:05d}.jpg';im=Image.open(f'{D}/f{i:05d}.jpg').convert('RGB')
