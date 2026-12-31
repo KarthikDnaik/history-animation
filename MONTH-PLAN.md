@@ -10,7 +10,7 @@
 > | 29 Dec | santa-robbery. DONE: videos/santa-robbery-3d-v2.mp4, second look passed, scheduled by the main session (Instagram 14:00, YouTube 14:22). Add no post on 29 Dec | Christmas True Story: The Santa Claus Bank Robbery |
 > | 30 Dec | christmas-drop | Operation Christmas Drop: The Bomber Crew That Became Santa |
 > | 31 Dec | papago-escape. DONE: videos/papago-escape-3d.mp4. Instagram posted 31 Dec 16:47. YouTube: Karthik said (31 Dec 16:49) "You can post this Tommorow" | goes on YouTube on 1 Jan 14:00, by the MAIN session |
-> | 1 Jan | papago-escape on YouTube (main session, Windsor). eggnog-riot on Instagram only. Post NOTHING else on YouTube on 1 Jan | |
+> | 1 Jan | papago-escape on YouTube (main session, Windsor). eggnog-riot on Instagram only (READY: videos/eggnog-riot-3d.mp4, built 31 Dec, waits for the second look of the main session). Post NOTHING else on YouTube on 1 Jan | |
 > | 2 Jan | eggnog-riot on YouTube; Instagram: christmas-drop if finished and checked, else nothing | The Christmas Party That Became a Mutiny (Eggnog Riot, West Point 1826) |
 > **31 Dec 16:50: Buffer refuses automatic YouTube posts on the free plan ("not available on the Free plan right now"); Instagram still works. YouTube goes through Windsor upload_video, account 171547, 1 upload a day for the whole team (shared with ball_simulator), reset 13:30 IST. The camel post of 3 Jan in Buffer may fail on YouTube. vidIQ is linked to a different channel (@nukeinaction-real): never publish there.**
 > | 3 Jan | red-ghost-camel v2 | already scheduled: YouTube 14:30, Instagram 14:00. Then Stubbs, donkey, Chips. |
