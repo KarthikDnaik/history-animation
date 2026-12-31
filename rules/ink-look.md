@@ -14,3 +14,8 @@ Learn the grammar. Never copy their characters, drawings, stories or sentences.
 ## How we do it
 - Render: tools/frames-ink.mjs. Faces: drawnFace() in the film file (nose size, eyelids, stubble, beard per person). Camera: MOVES table (pull or push on a named face, t0 on the word). Transitions, grade, captions, sound: tools/ink_finish.py (T table).
 - About 21 to 25 frames a minute in the cloud: 74 s of film is about 1 h 45.
+
+## Shaking (Karthik, 31 Dec 15:10: "Every character is shaking for no reason")
+- Cause 1: outlines, hatching and the mask were drawn at picture size without smoothing, so they boiled. Now drawn at double size and scaled down, mask decided once, no moving grain, then tools/steady.py on the frames before captions. ~14 frames a minute.
+- Cause 2: poses averaged from a few far-apart moments made zigzags. Average every frame from -9 to +9, hips included.
+- Before any render: tools/bones.mjs + bones.py (joint jumps, zigzags). After it: compare shimmer with the 3D version of the same shot.
