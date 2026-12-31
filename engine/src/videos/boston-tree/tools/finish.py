@@ -3,7 +3,7 @@ import sys,subprocess,os,numpy as np
 from PIL import Image
 from multiprocessing import Pool
 D,K,A,O=sys.argv[1:5];G=D.rstrip('/')+'_out';os.makedirs(G,exist_ok=True)
-GM=dict()
+GM=dict(cargo=1.10,leaving=1.22,back=1.18,halt=1.08,boston=1.12,crowd=1.18)
 R=[]
 for l in open('/tmp/shots-boston-tree.txt'):
     _,n,r,_2=l.split();a,b=map(int,r.split('-'));R+=[(i,GM.get(n,1.0)) for i in range(a,b+1)]

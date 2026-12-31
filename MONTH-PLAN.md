@@ -13,6 +13,7 @@
 > | 1 Jan | papago-escape on YouTube (main session, Windsor). eggnog-riot on Instagram only (READY: videos/eggnog-riot-3d.mp4, built 31 Dec, waits for the second look of the main session). Post NOTHING else on YouTube on 1 Jan | |
 > | 2 Jan | eggnog-riot on YouTube; Instagram: christmas-drop (READY: videos/christmas-drop-3d.mp4, built 31 Dec, waits for the second look of the main session) | The Christmas Party That Became a Mutiny (Eggnog Riot, West Point 1826) |
 > **31 Dec 16:50: Buffer refuses automatic YouTube posts on the free plan ("not available on the Free plan right now"); Instagram still works. YouTube goes through Windsor upload_video, account 171547, 1 upload a day for the whole team (shared with ball_simulator), reset 13:30 IST. The camel post of 3 Jan in Buffer may fail on YouTube. vidIQ is linked to a different channel (@nukeinaction-real): never publish there.**
+> | spare | boston-tree (READY: videos/boston-tree-3d.mp4, built 1 Jan, waits for the second look of the main session; no date given, it is a Christmas story) | Christmas True Story: Why Canada Sends Boston a Tree |
 > | 3 Jan | red-ghost-camel v2 | already scheduled: YouTube 14:30, Instagram 14:00. Then Stubbs, donkey, Chips. |
 > Scripts are final in engine/src/videos/<slug>/script.txt; story.md there has facts and hedges. SEO for every post: main search phrase first in the title, again in the first sentence of the description
 > (christmas, santa claus, christmas history, true story), 3 to 5 hashtags with #christmas #santa #history #shorts, story facts and sources below. 
