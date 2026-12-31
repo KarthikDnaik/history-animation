@@ -87,7 +87,7 @@ Object.assign(REC, {
   // the others
   p1: () => pw("p1", "#people/h08", "#people/overall", "#dcd4c8", (P) => watch(P, "#2c3440")), p2: () => pw("p2", "#people/h20", "~people/shirtC", "#b8c4cc"), p3: () => pw("p3", "#people/h07", "#people/overall", "#f0f0ff"), p4: () => pw("p4", "#people/h14", "#people/navy", "#d8d8e0"), p5: () => pw("p5", "#people/hb4", "#people/overall", "#d0d8e0", (P) => newsboy(P, "#4a4640")), p6: () => pw("p6", "&people/hbm3", "~people/shirtC", "#9cb0c4"), p7: () => pw("p7", "&people/hbm1", "#people/overall", "#ffffff"), p8: () => pw("p8", "#people/h03", "~people/sweater", "#c8c0b0"),
   // the road and the town
-  cw1: async () => { const P = await M("cw1", "&people/hgard", "&people/plaid", { tint: "#f0d8c8" }); await stetson(P, "%hat1", "#cdb48c"); return P; }, cw2: async () => { const P = await M("cw2", "#people/h13", "~people/shirtA", { tint: "#c09870" }); await stetson(P, "%hat2", "#8a6a48"); return P; },
+  cw1: async () => { const P = await M("cw1", "&people/hgard", "&people/plaid", { tint: "#f0d8c8" }); await stetson(P, "%hat1", "#cdb48c"); return P; }, cw2: async () => { const P = await M("cw2", "#people/h13", "~people/shirtA", { tint: "#8e3a34" }); await stetson(P, "%hat2", "#8a6a48"); return P; },
   sweep: async () => { const P = await M("sweep", "&people/hma2", "#people/overall", { tint: "#c8a878" }); field(P, "#6a5a40"); return P; },
 } as typeof REC);
 export const TOWNSMEN = TOWN.map((x) => x[0]);
