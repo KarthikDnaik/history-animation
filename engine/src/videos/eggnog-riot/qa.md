@@ -1,3 +1,12 @@
+# Second look, posting run 1 Jan 2027 ~10:00 IST. File: videos/eggnog-riot-3d-v2.mp4 (v1 = videos/eggnog-riot-3d.mp4)
+- Every 6th frame of all 2439 looked at; "shoes" (1648-1703) and "drunk" (1700-1760) frame by frame at 360-720 px.
+- FAILED point 4 in v1: "shoes" was a close-up of a home-made bare foot with flat orange skin, bead toes and a slab sole: it read as a plastic toy foot for 1.9 s.
+  Fixed: camera pulled back and higher (yard.ts shots.shoes: cam 1.55/0.62/z0+1.55, look -0.15/0.30/z0-0.35, fov 38, ap 5), cold paler skin with sheen (cast.ts bareFeet).
+  Bare feet now small in frame under the torn trousers, planted in the snow. Only 1648-1703 re-rendered (frames.mjs), captions rendered for that range and overlaid, spliced into v1 (other frames unchanged, mean diff < 0.5/255).
+  A stocking-foot version was tried and dropped: it read as white slippers, against "no shoes".
+- Sound on v2: -14.0 LUFS, true peak -1.4 dB; blackdetect, freezedetect, silencedetect clean. faster-whisper small.en = script.txt word for word (numbers as digits).
+- 12 points: pass on v2. Weak, not failing: the shako slides over the drunk cadet's eyes in "drunk" (reads as a slipped hat, close to a gag); Davis in 1861 has a full white beard (reconstruction); bare feet are still simple up close.
+
 # QA, 31 Dec 2026 (2439 frames, 81.3 s, 1080x1920, 30 fps, 37 shots). File: videos/eggnog-riot-3d.mp4
 Script, voice take and word timings unchanged. Six sets: a barracks room, the hall, the yard with the North Barracks, the Hudson at night, the superintendent's office, a field in 1861.
 ## What was checked
