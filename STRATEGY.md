@@ -119,6 +119,7 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 ## Results log (newest first; YouTube = Windsor; IG = views / 3-s skip / avg watch s)
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
+| 01-01 (IG 13:59) | Eggnog riot (3D v2, 81 s) | YT 2 Jan | | | | IG only today; v1 failed the second look (bare-foot close-up), fixed shot |
 | 12-31 (IG 16:47) | Papago escape (3D) | YT 1 Jan 14:00 | | | 207 / 22% / 33 | IG only so far. E4 #6 |
 | 12-30 | (nothing posted) | | | | | christmas-drop built 31 Dec, no slot |
 | 12-29 14:22 | Santa Claus bank robbery (3D v2) | **11** | 36 | 55 | 171 / 28% / 31 | E4 #5. NOT DISTRIBUTED on YouTube: check Studio |
