@@ -34,7 +34,7 @@ const DEF: [string, Place, () => number][] = [
   ["bullets", "valley", () => at(7, "but") - 0.1],          // R a water tin full of holes. sun
   ["name", "valley", () => ls(8) - 0.1],                    // S John Simpson, and the donkey behind his shoulder. low sun
   ["map", "desk", () => at(8, "he") - 0.1],                 // Q a paper boat sets off from Australia for England. lamp
-  ["gallipoli", "cove", () => at(9, "gallipoli") - 0.1],    // H the cliffs. hard sun, shell smoke
+  ["gallipoli", "cove", () => at(9, "gallipoli") + 0.32],    // H the cliffs. hard sun, shell smoke
   ["days", "valley", () => ls(10) - 0.15],                  // S one more morning, going up. first light
   ["mg", "valley", () => at(10, "a") - 0.4],               // H the machine gun on the ridge. flash
   ["alone", "valley", () => at(10, "found") - 0.02],        // H the donkey alone on the track, its rope on the ground, a cap. low sun
