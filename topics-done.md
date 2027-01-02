@@ -70,3 +70,4 @@
 - eggnog-riot (Christmas run, 1 Jan; claimed 24 Dec 2026)
 - boston-tree (Christmas run, 2 Jan; claimed 24 Dec 2026)
 - norad-santa (how the US military began tracking Santa, 25 Dec 2026)
+- simpson-donkey (John Simpson and the Gallipoli donkeys; built 2 Jan 2027, not scheduled: waits for a second look)

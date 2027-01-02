@@ -7,7 +7,9 @@ import WJ from "./words.json";
 import { FPS } from "./story";
 
 type W = { w: string; s: number; e: number; line: number };
-const WORDS = (WJ as unknown as { words: W[] }).words;
+// first words of a line whose sound starts earlier than the transcript said (measured on the voice); the shots keep the transcript times
+const ON: Record<string, number> = { "0this": 0.95, "2Bullets": 9.76, "3Shells": 14.28, "6they": 33.66, "7Historians": 40.66, "10a": 56.6 };
+const WORDS = ((WJ as unknown as { words: W[] }).words).map((w) => { const q = ON[`${w.line}${w.w}`]; return q !== undefined && Math.abs(q - w.s) < 0.5 ? { ...w, s: q } : w; });
 const n = (s: string) => s.toLowerCase().replace(/[^a-z0-9]/g, "");
 import { CAP_RED, CAP_YEL, shotAt } from "./story";
 const RED = new Set(CAP_RED.map(n));

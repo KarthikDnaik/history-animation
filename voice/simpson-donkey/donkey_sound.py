@@ -25,7 +25,7 @@ def put(y, at, db, ln, pan=0.):
 far = lambda x, hz: ss.sosfilt(ss.butter(2, hz, "low", fs=SR, output="sos"), x, axis=0).astype(np.float32)
 fire = [o["s"] for o in W if o["line"] == 0 and o["w"].startswith("fire")][0] - .02
 r = st(O + "rifle.mp3"); on = int(np.argmax(np.abs(r).max(1) > .3 * np.abs(r).max())); put(far(r[max(0, on - 40):], 7000), fire, -7, 1.3, -.1)
-g = st(O + "fs205901.mp3"); on = int(np.argmax(np.abs(g).max(1) > .35 * np.abs(g).max())); put(far(g[max(0, on - 60):], 6500), MG, -5, AL - MG + .75, .1)
+g = st(O + "fs205901.mp3"); on = int(np.argmax(np.abs(g).max(1) > .35 * np.abs(g).max())); put(far(g[max(0, on - 60):], 6500), MG, -6.5, AL - MG + .22, .1)
 rt = np.random.default_rng(4).normal(0, .1, (N, 2)); rt = ss.sosfilt(ss.butter(1, 240, "low", fs=SR, output="sos"), rt, axis=0); rt = ss.sosfilt(ss.butter(2, [70, 2000], "band", fs=SR, output="sos"), rt, axis=0).astype(np.float32); rt *= G(Lv - 31 - L(rt)) * G(1.5 * np.sin(tt * .9) + 1.2 * np.sin(tt * .37 + 1))[:, None]; f = int(.1 * SR); rt[:f] *= np.linspace(0, 1, f)[:, None]
 def comp(x, thr=-18., ratio=2.2, att=.008, rel=.12):
     lv = 20 * np.log10(np.abs(x) + 1e-7) - 20 * np.log10(np.abs(x).max()); gr = np.minimum(0, (thr - lv) * (1 - 1 / ratio)); a1, r1 = np.exp(-1 / (att * SR)), np.exp(-1 / (rel * SR)); out = np.empty_like(gr); q = 0.
