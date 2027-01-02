@@ -128,7 +128,7 @@ the run's own prompt, this file wins (MONTH-PLAN.md beats both).
 | Posted | Short | Views | Eng % | Avg % | IG | Notes |
 |---|---|---|---|---|---|---|
 | 01-02 14:00 | Christmas Drop (3D v2, 82 s), IG only | | | | due | Christmas is over for YouTube: no YouTube slot |
-| 01-02 (YT 14:00) | Eggnog riot (3D v2, 81 s) | due | | | 1,999 / 24% / 38 (IG 1 Jan 13:59) | 2nd-best IG of the month in 11 h. Opening 5-10 s = backstory ("man in charge had banned alcohol") |
+| 01-02 (YT not posted) | Eggnog riot (3D v2, 81 s) | not on YouTube: Windsor limit taken by the marble channel at 08:00:18 UTC | | | 1,999 / 24% / 38 (IG 1 Jan 13:59) | 2nd-best IG of the month in 11 h. Opening 5-10 s = backstory ("man in charge had banned alcohol") |
 | 01-01 14:00 | Papago escape (3D) wu5a3z4WBeE | no data yet | | | 327 / 25% / 33 (IG 31 Dec) | First Windsor upload. Distribution check on 3 Jan |
 | 12-29 14:22 | Santa Claus bank robbery (3D v2) | **16** | 25 | 55 | 171 / 28% / 31 | NOT DISTRIBUTED on YouTube: Studio check still owed |
 | 12-28 14:16 | Jingle Bells in space (3D v2, ~68 s) | 1,031 | 56.5 | 102 | 1,434 / 25% / 20 | Ratio@15% 1.18 (best); rel. low 0.565 @5-7 s (names line) |
