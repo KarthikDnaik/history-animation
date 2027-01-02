@@ -1,0 +1,10 @@
+# Simpson's donkey: assets and licences
+**Voice (internal note, never in public text):** Qwen3-TTS VoiceDesign, run here, free (Apache 2.0), seed 500, one take used. The planned ElevenLabs take was not made: the script needs about 1,012 credits and the account had 325 left on 2 Jan 2027 (next reset 23 Jan). 0 credits spent.
+**Donkey (CC BY 4.0):** "Realistic Animated Donkey 3D Model" by WildMesh 3D (Sketchfab), https://sketchfab.com/3d-models/realistic-animated-donkey-3d-model-2b4086035df94d9e88fd0f18d34b3872 (13 of its 117 clips used; new materials, fur, planted hooves, halter, blanket, band, tins and medal added here). The mules are the same animal, bigger and recoloured.
+**Boats (CC BY 4.0):** "Old Rowboat" by TooManyDemons (Sketchfab), https://sketchfab.com/3d-models/9922d5678af84adeb1c9b479856446ca (modified)
+**People (MIT):** Microsoft Rocketbox Avatar Library, Copyright (c) 2020 Microsoft, MIT License (re-dyed; caps, slouch hats, turban, bandages and armbands made here). Walk and idle clips: the repo's shared sets (santa/, winnie/).
+**CC0 (Poly Haven):** bolt_action_rifle_7_62 (its modern telescope removed), wooden_lantern_01, wooden_crate_01, vintage_oil_lamp, spade, pick, namaqualand rocks, stones and boulders, shrub_02, shrub_03, searsia_lucida; textures sparse_grass, gravel_floor_02, snow_02, dry_ground_rocks, cliff_side, weathered_planks, hessian, rough_linen, dark_wood, plastered_wall; skies qwantani_sunset, qwantani_dusk_2, qwantani_moonrise, qwantani_late_afternoon.
+**Map (public domain):** coastlines from Natural Earth through the world-atlas package; drawn here.
+**Made here:** the gully, the cove, sandbags, dugouts, water tins, signs, machine gun, ships, cross, photograph (a render of our own scene, not the real picture), medal cases and the medal (an impression, not a copy of the real Purple Cross).
+**Music (CC BY 4.0):** "Heavy Heart" and "Reawakening" by Kevin MacLeod (incompetech.com).
+**Sound (CC0):** rifle shot freesound.org 49513 (Jon285); machine gun freesound.org 205901 (Cymeon). Outdoor air: filtered noise made here.
