@@ -1,5 +1,5 @@
 # Post text
-**File:** videos/christmas-drop-3d.mp4
+**File:** videos/christmas-drop-3d-v2.mp4 (v1 failed the second look, 2 Jan)
 **YouTube title:** Christmas True Story: The Bomber That Became Santa
 
 (Title in the calendar: Operation Christmas Drop: The Bomber Crew That Became Santa. 58 characters, also fine.)
