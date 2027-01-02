@@ -17,7 +17,7 @@ def lay(x, t0, off): x = x[int(off * SR):]; i = int(t0 * SR); y = np.zeros((N, 2
 seg = lambda x, p, q: x[int(p * SR):int(q * SR)]
 MG = SH["mg"] + .22; AL = SH["alone"]
 a = lay(st(O + "HeavyHeart.mp3"), 0, 1.75); a *= G(Lv - 8.0 - L(seg(a, 0.3, MG))); A = [(0, -14), (.15, 0), (SH["tally"], 0), (SH["name"], -2), (SH["map"], 0), (MG - .03, 0), (MG + .04, -60), (T, -70)]
-B0 = AL + 1.35; b = lay(st(O + "Reawakening.mp3"), B0, 1.0); b *= G(Lv - 8.5 - L(seg(b, B0 + 1, T - .2))); Bn = [(0, -70), (B0 - .05, -70), (B0 + .6, 0), (SH["case"], 0), (SH["donkey"], 2), (T, 2)]
+B0 = AL + 1.35; b = lay(st(O + "Reawakening.mp3"), B0, 88.0); b *= G(Lv - 8.5 - L(seg(b, B0 + 1, T - .2))); Bn = [(0, -70), (B0 - .05, -70), (B0 + .6, 0), (SH["case"], 0), (SH["donkey"], 2), (T, 2)]
 bed = (a * env(A) + b * env(Bn)) * G(-4.0 * sp)[:, None]
 fx = np.zeros((N, 2), np.float32)
 def put(y, at, db, ln, pan=0.):

@@ -23,5 +23,5 @@ const hud = (f: number): H | null => {
 };
 const Hud: React.FC = () => { const f = useCurrentFrame(); const h = hud(f); if (!h) return null; const k = f - h.from; const pop = Math.min(1, k / 5); const sc = (0.85 + 0.15 * pop) * (h.red && k < 8 ? [1.3, 1.26, 1.18, 1.11, 1.06, 1.03, 1.01, 1][Math.floor(k)] : 1);
   return (<AbsoluteFill style={{ alignItems: "center", pointerEvents: "none" }}><div style={{ position: "absolute", top: "15.2%", opacity: h.red ? 1 : pop, transform: `scale(${sc})`, background: h.red ? "#b5121b" : "rgba(12,10,14,0.82)", border: `4px solid ${h.red ? "#ffffff" : "#ffd23a"}`, borderRadius: 18, padding: "8px 26px 9px", display: "flex", gap: 16, alignItems: "baseline", fontFamily: "'Inter Display', 'Inter', sans-serif", fontWeight: 900, textTransform: "uppercase", color: "#ffffff", fontSize: 34, letterSpacing: 1, whiteSpace: "nowrap" }}><span>{h.label}</span><span style={{ color: h.red ? "#ffffff" : "#ffd23a", fontSize: 48, fontVariantNumeric: "tabular-nums", minWidth: 62, textAlign: "right" }}>{h.v}</span></div></AbsoluteFill>); };
-const CAPY: Record<string, number> = { bullets: 0.80 };
+const CAPY: Record<string, number> = { bullets: 0.80, photo: 0.85 };
 export const SimpsonDonkey: React.FC = () => { const f = useCurrentFrame(); return (<AbsoluteFill><Header /><Hud /><Captions y={CAPY[shotAt(f).name] ?? 0.79} /></AbsoluteFill>); };
